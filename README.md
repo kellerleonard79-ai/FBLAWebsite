@@ -33,8 +33,13 @@ js/
   forgot-password.js  "Forgot password?" pop-up on the login page
   reset-password.js   Choose a new password page
   join.js             Join page
-  archives.js         Archives page
-supabase/             Database, login function, made-up members, and tests
+  archives.js         Archives page: loads the items and opens files
+  archive-list.js     Archives cards, search, and filters
+  archive-form.js     Archives pop-up form to add or edit an item
+  archive-save.js     Saves an archive item and uploads its file
+  archive-delete.js   Asks before deleting an archive item
+supabase/             Database, file storage rules, login function, made-up
+                      members and archive items, and tests
 assets/images/        Pictures (example/ is for the made-up school)
 assets/fonts/         Fonts and their licenses
 vendor/               Code from other people, saved so it works offline
@@ -62,3 +67,15 @@ one. You need Colima, Docker, and the Supabase CLI.
    Everyone's password is `test-password`.
 4. Read the emails the site sends at http://localhost:54324. None are really sent.
 5. Run `supabase stop`, then `colima stop` when you are done.
+
+After someone adds a new file to `supabase/migrations/`, run
+`supabase db reset --local`. This erases your local changes and puts the made-up
+members and archive items back. If uploading a file then fails, run
+`supabase stop`, then `supabase start`.
+
+## Run the tests
+
+Start the local Supabase first.
+
+1. Run `supabase test db --local` to test the access rules.
+2. Run `node --test supabase/tests/*.test.js` to test login and file storage.

@@ -15,6 +15,14 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/archive-list.js" defer></script>
+  <script src="/js/archive-form.js" defer></script>
+  <script src="/js/archive-save.js" defer></script>
+  <script src="/js/archive-delete.js" defer></script>
+  <!-- Last, because it uses the four files above. -->
+  <script src="/js/archives.js" defer></script>
 </head>
 <body class="dashboard-page">
   <!-- Lets keyboard and screen reader users jump past the menu -->
@@ -26,10 +34,157 @@
   <!-- tabindex lets the skip link move keyboard focus here -->
   <main id="main-content" tabindex="-1">
     <h1 class="page-title">Archives</h1>
-    <p>This page is not built yet.</p>
+    <p>Files and links that SGA shares.</p>
+
+    <!-- js/archives.js shows this to members who may add items -->
+    <div id="add-item" class="section" hidden>
+      <button class="button" type="button" id="add-button" data-opens="item-dialog">Add item</button>
+    </div>
+
+    <section class="section">
+      <h2>Search and filter</h2>
+      <form id="filter-form" role="search">
+        <div class="columns">
+          <div class="field">
+            <label for="filter-search">Search</label>
+            <input id="filter-search" type="search">
+          </div>
+
+          <!-- js/archive-list.js adds the other choices -->
+          <div class="field">
+            <label for="filter-folder">Folder</label>
+            <select id="filter-folder"><option value="">All folders</option></select>
+          </div>
+
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category"><option value="">All categories</option></select>
+          </div>
+
+          <div class="field">
+            <label for="filter-tag">Tag</label>
+            <select id="filter-tag"><option value="">All tags</option></select>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a save or delete -->
+      <h2 id="items-title" tabindex="-1">Files and links</h2>
+      <div id="archives-message" role="alert"></div>
+      <p id="item-count" role="status"></p>
+      <!-- js/archive-list.js adds one card for each item. The style breaks up very
+           long words, such as file names, so they stay inside the card. -->
+      <div id="item-list" class="columns" style="overflow-wrap: anywhere"></div>
+    </section>
   </main>
 
   <!-- js/layout.js adds the footer here -->
   <footer id="site-footer"></footer>
+
+  <!-- Used to add an item and to edit one -->
+  <dialog id="item-dialog" aria-labelledby="item-dialog-title">
+    <h2 id="item-dialog-title">Add an item</h2>
+    <form id="item-form" novalidate>
+      <div class="field">
+        <label for="item-title">Title</label>
+        <input id="item-title" type="text" required pattern=".*\S.*"
+          aria-describedby="item-title-error" data-error="enter a title.">
+        <p class="field-error" id="item-title-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="item-description">Description (optional)</label>
+        <textarea id="item-description" rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="item-category">Category</label>
+        <!-- "list" suggests the categories that are already used -->
+        <input id="item-category" type="text" list="category-choices" required pattern=".*\S.*"
+          aria-describedby="item-category-hint item-category-error"
+          data-error="enter a category.">
+        <p class="field-hint" id="item-category-hint">Such as Minutes or Flyers.</p>
+        <p class="field-error" id="item-category-error"></p>
+        <datalist id="category-choices"></datalist>
+      </div>
+
+      <div class="field">
+        <label for="item-folder">Folder</label>
+        <input id="item-folder" type="text" list="folder-choices" required pattern=".*[^\s\/].*"
+          aria-describedby="item-folder-hint item-folder-error"
+          data-error="enter a folder, such as 2025/Minutes.">
+        <p class="field-hint" id="item-folder-hint">Use a slash for a folder inside a folder, such
+          as 2025/Minutes.</p>
+        <p class="field-error" id="item-folder-error"></p>
+        <datalist id="folder-choices"></datalist>
+      </div>
+
+      <div class="field">
+        <label for="item-tags">Tags (optional)</label>
+        <input id="item-tags" type="text" aria-describedby="item-tags-hint item-tags-error">
+        <p class="field-hint" id="item-tags-hint">Put a comma between tags, such as fall, budget.</p>
+        <p class="field-error" id="item-tags-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="item-lowest-role">Lowest role that can see it</label>
+        <!-- js/archive-form.js adds the roles this member may choose -->
+        <select id="item-lowest-role" required
+          aria-describedby="item-lowest-role-hint item-lowest-role-error"
+          data-error="choose a role."></select>
+        <p class="field-hint" id="item-lowest-role-hint">Higher roles can see it too.</p>
+        <p class="field-error" id="item-lowest-role-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="item-source">What are you sharing?</label>
+        <select id="item-source" aria-describedby="item-source-error">
+          <option value="file">A file</option>
+          <option value="link">A link</option>
+        </select>
+        <p class="field-error" id="item-source-error"></p>
+      </div>
+
+      <!-- js/archive-form.js shows only one of the next two fields -->
+      <div class="field" id="file-field">
+        <label for="item-file">File</label>
+        <input id="item-file" type="file" aria-describedby="item-file-hint item-file-error"
+          data-error="choose a file that is 20 MB or smaller.">
+        <p class="field-hint" id="item-file-hint"></p>
+        <p class="field-error" id="item-file-error"></p>
+      </div>
+
+      <div class="field" id="link-field">
+        <label for="item-link">Link</label>
+        <input id="item-link" type="url" required pattern="https://.*"
+          aria-describedby="item-link-hint item-link-error"
+          data-error="enter a link that starts with https://.">
+        <p class="field-hint" id="item-link-hint">Such as a Google Drive link. It must start with
+          https://.</p>
+        <p class="field-error" id="item-link-error"></p>
+      </div>
+
+      <div id="item-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit" id="item-save">Save item</button>
+        <button class="button button-secondary" type="button" id="item-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this item?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p>Its file or link will be gone for everyone. You cannot undo this.</p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Keep item</button>
+        <button class="button" type="submit">Delete item</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

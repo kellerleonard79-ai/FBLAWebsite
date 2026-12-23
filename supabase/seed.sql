@@ -45,3 +45,32 @@ update public.members set position = 'Executive President' where student_number 
 update public.members set position = 'Junior Class President' where student_number = '900004';
 update public.members set position = 'Executive Treasurer' where student_number = '900008';
 update public.members set position = 'Executive Secretary' where student_number = '900009';
+
+-- Made-up archive items. They are all links, because a file has to be uploaded
+-- on the website. The links do not lead to real documents.
+insert into public.archive_items
+  (added_by, title, description, category, tags, folder, lowest_role, link, added_at)
+select
+  members.id, new_item.title, new_item.description, new_item.category, new_item.tags,
+  new_item.folder, new_item.lowest_role, new_item.link, new_item.added_at::timestamptz
+from (values
+  ('900009', 'September general meeting minutes', 'What we decided at the first meeting.',
+    'Minutes', array['general meeting', 'fall'], '2025/Minutes', 'General Member',
+    'https://example.com/september-minutes', '2025-09-09 15:00-05'),
+  ('900009', 'October general meeting minutes', '',
+    'Minutes', array['general meeting', 'fall'], '2025/Minutes', 'General Member',
+    'https://example.com/october-minutes', '2025-10-14 15:00-05'),
+  ('900005', 'Spirit week flyer', 'Ready to print. Change the dates before using it again.',
+    'Flyers', array['spirit week'], '2025/Events', 'General Member',
+    'https://example.com/spirit-week-flyer', '2025-10-20 12:00-05'),
+  ('900004', 'Junior class fundraiser plan', 'Ideas and prices for the spring fundraiser.',
+    'Plans', array['fundraiser', 'spring'], '2026/Class Officers', 'Class Officer',
+    'https://example.com/fundraiser-plan', '2026-01-12 12:00-06'),
+  ('900003', 'Executive board notes', 'Notes from the January planning meeting.',
+    'Minutes', array['planning'], '2026/Executive Board', 'Executive Officer',
+    'https://example.com/board-notes', '2026-01-15 12:00-06'),
+  ('900001', 'Adviser contact list', 'Phone numbers for school staff.',
+    'Contacts', '{}', '2026/Adviser', 'Admin',
+    'https://example.com/contact-list', '2026-01-20 12:00-06')
+) as new_item (student_number, title, description, category, tags, folder, lowest_role, link, added_at)
+join public.members on members.student_number = new_item.student_number;
