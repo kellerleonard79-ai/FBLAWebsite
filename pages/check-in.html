@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Check-in page: the QR code at a meeting opens this. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check In</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/check-in.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title">Check in</h1>
+    <!-- js/check-in.js says here if it worked. The style breaks up very long words. -->
+    <div id="check-in-message" role="alert" style="overflow-wrap: anywhere"></div>
+    <div class="button-row">
+      <!-- The box is what hides, because the .button style would show the button anyway -->
+      <div id="retry" hidden>
+        <button class="button" type="button" id="retry-button">Try again</button>
+      </div>
+      <a class="button button-secondary" href="/pages/meetings.html">See all meetings</a>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+</body>
+</html>

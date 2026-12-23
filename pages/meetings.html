@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<!-- Meetings page: shows meetings, agendas, check-in, and attendance. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meetings</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/vendor/qrcode.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/meeting-helpers.js" defer></script>
+  <script src="/js/meeting-list.js" defer></script>
+  <script src="/js/meeting-form.js" defer></script>
+  <script src="/js/meeting-agenda.js" defer></script>
+  <script src="/js/meeting-agenda-form.js" defer></script>
+  <script src="/js/meeting-attendance.js" defer></script>
+  <script src="/js/meeting-check-in.js" defer></script>
+  <script src="/js/meeting-mark.js" defer></script>
+  <script src="/js/meeting-delete.js" defer></script>
+  <!-- Last, because it uses the nine files above. -->
+  <script src="/js/meetings.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their boxes. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+    <h1 class="page-title">Meetings</h1>
+    <p>When SGA meets, and what each meeting is about.</p>
+
+    <!-- js/meetings.js shows this to members who may add meetings -->
+    <div id="add-meeting" class="section" hidden>
+      <button class="button" type="button" id="add-meeting-button"
+        data-opens="meeting-dialog">Add meeting</button>
+    </div>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a save or delete -->
+      <h2 id="meetings-title" tabindex="-1">Upcoming meetings</h2>
+      <div id="meetings-message" role="alert"></div>
+      <p id="no-upcoming" hidden>There are no upcoming meetings.</p>
+      <!-- js/meeting-list.js adds one card for each meeting -->
+      <div id="upcoming-list" class="columns"></div>
+    </section>
+
+    <section class="section">
+      <h2>Past meetings</h2>
+      <p id="no-past" hidden>There are no past meetings.</p>
+      <div id="past-list" class="columns"></div>
+    </section>
+
+    <!-- js/meeting-agenda.js shows this after someone presses "Agenda" -->
+    <section class="section" id="agenda-section" hidden>
+      <h2 id="agenda-title" tabindex="-1">Agenda</h2>
+      <div id="agenda-message" role="alert"></div>
+      <div id="add-agenda-item" hidden>
+        <p><button class="button" type="button" id="add-item-button"
+          data-opens="item-dialog">Add agenda item</button></p>
+      </div>
+      <p id="agenda-count" role="status"></p>
+      <div id="agenda-list"></div>
+    </section>
+
+    <!-- js/meeting-attendance.js shows this after an officer presses "Attendance" -->
+    <section class="section" id="attendance-section" hidden>
+      <h2 id="attendance-title" tabindex="-1">Attendance</h2>
+      <div id="attendance-message" role="alert"></div>
+      <p id="quorum" role="status"></p>
+
+      <div id="attendance-details" hidden>
+        <div class="card" style="margin-bottom: 1.5rem">
+          <h3>QR code check-in</h3>
+
+          <!-- js/meeting-check-in.js shows only one of the next two parts -->
+          <div id="check-in-closed">
+            <p>Check-in is closed. Opening it closes check-in for every other meeting.</p>
+            <form id="open-check-in-form" novalidate>
+              <div class="field">
+                <label for="check-in-minutes">Close by itself after</label>
+                <select id="check-in-minutes"
+                  aria-describedby="check-in-minutes-hint check-in-minutes-error">
+                  <option value="5">5 minutes</option>
+                  <option value="10" selected>10 minutes</option>
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+                <p class="field-hint" id="check-in-minutes-hint">Keep this short. A photo of the
+                  QR code works for anyone until check-in closes.</p>
+                <p class="field-error" id="check-in-minutes-error"></p>
+              </div>
+              <button class="button" type="submit">Open check-in</button>
+            </form>
+          </div>
+
+          <div id="check-in-open" hidden>
+            <p>Members scan this with their phone's camera, then log in if asked.</p>
+            <!-- The pixelated style keeps the squares sharp, so phones can read them -->
+            <p><img id="qr-code" alt="QR code for checking in to this meeting"
+              style="display: block; width: 24rem; image-rendering: pixelated"></p>
+            <p id="closing-time"></p>
+            <form id="close-check-in-form">
+              <button class="button" type="submit">Close check-in</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- tabindex lets keyboard users scroll a wide table with arrow keys -->
+        <div class="table-box" tabindex="0" role="region" aria-labelledby="roster-caption">
+          <table>
+            <caption id="roster-caption">Attendance for each member</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Status</th>
+                <th scope="col">Change</th>
+                <th scope="col">How</th>
+                <th scope="col">Time</th>
+              </tr>
+            </thead>
+            <tbody id="roster-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add a meeting and to edit one -->
+  <dialog id="meeting-dialog" aria-labelledby="meeting-dialog-title">
+    <h2 id="meeting-dialog-title">Add a meeting</h2>
+    <form id="meeting-form" novalidate>
+      <div class="field">
+        <label for="meeting-title">Title</label>
+        <input id="meeting-title" type="text" required pattern=".*\S.*"
+          aria-describedby="meeting-title-error" data-error="enter a title.">
+        <p class="field-error" id="meeting-title-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="meeting-date">Date</label>
+        <input id="meeting-date" type="date" required
+          aria-describedby="meeting-date-error" data-error="enter a date.">
+        <p class="field-error" id="meeting-date-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="meeting-start">Start time</label>
+        <input id="meeting-start" type="time" required
+          aria-describedby="meeting-start-error" data-error="enter a start time.">
+        <p class="field-error" id="meeting-start-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="meeting-end">End time (optional)</label>
+        <input id="meeting-end" type="time"
+          aria-describedby="meeting-end-error" data-error="enter a time after the start time.">
+        <p class="field-error" id="meeting-end-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="meeting-leader">Who leads it (optional)</label>
+        <input id="meeting-leader" type="text" aria-describedby="meeting-leader-error">
+        <p class="field-error" id="meeting-leader-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="meeting-summary">Summary (optional)</label>
+        <textarea id="meeting-summary" rows="3" aria-describedby="meeting-summary-hint"></textarea>
+        <p class="field-hint" id="meeting-summary-hint">Every member can read this.</p>
+      </div>
+
+      <div class="field">
+        <label for="meeting-next">Next meeting date (optional)</label>
+        <input id="meeting-next" type="date"
+          aria-describedby="meeting-next-error" data-error="enter a full date, or leave it empty.">
+        <p class="field-error" id="meeting-next-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="meeting-quorum">Quorum</label>
+        <select id="meeting-quorum" aria-describedby="meeting-quorum-hint meeting-quorum-error">
+          <option>Half of active members</option>
+          <option>Half of officers</option>
+          <option>A set number</option>
+        </select>
+        <p class="field-hint" id="meeting-quorum-hint">How many people must be present to hold a
+          vote.</p>
+        <p class="field-error" id="meeting-quorum-error"></p>
+      </div>
+
+      <!-- js/meeting-form.js shows this only for "A set number" -->
+      <div class="field" id="quorum-number-field">
+        <label for="meeting-quorum-number">Number of people needed</label>
+        <input id="meeting-quorum-number" type="number" required min="1" max="1000"
+          aria-describedby="meeting-quorum-number-error"
+          data-error="enter a whole number from 1 to 1000.">
+        <p class="field-error" id="meeting-quorum-number-error"></p>
+      </div>
+
+      <div id="meeting-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save meeting</button>
+        <button class="button button-secondary" type="button" id="meeting-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Used to add an agenda item and to edit one -->
+  <dialog id="item-dialog" aria-labelledby="item-dialog-title">
+    <h2 id="item-dialog-title">Add an agenda item</h2>
+    <form id="item-form" novalidate>
+      <div class="field">
+        <label for="item-section">Section</label>
+        <!-- js/meeting-agenda-form.js adds the choices -->
+        <select id="item-section" aria-describedby="item-section-error"></select>
+        <p class="field-error" id="item-section-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="item-content">Item</label>
+        <input id="item-content" type="text" required pattern=".*\S.*"
+          aria-describedby="item-content-hint item-content-error" data-error="enter the item.">
+        <p class="field-hint" id="item-content-hint">Such as Vote on the spirit week theme.</p>
+        <p class="field-error" id="item-content-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="item-status">Status</label>
+        <select id="item-status" aria-describedby="item-status-error">
+          <option>Not started</option>
+          <option>In progress</option>
+          <option>Done</option>
+          <option>Approved</option>
+          <option>Tabled</option>
+          <option>Failed</option>
+        </select>
+        <p class="field-error" id="item-status-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="item-notes">Notes (optional)</label>
+        <textarea id="item-notes" rows="3" aria-describedby="item-notes-hint"></textarea>
+        <p class="field-hint" id="item-notes-hint">Every member can read these.</p>
+      </div>
+
+      <div id="item-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save item</button>
+        <button class="button button-secondary" type="button" id="item-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="mark-dialog" aria-labelledby="mark-title">
+    <h2 id="mark-title" style="overflow-wrap: anywhere">Mark attendance</h2>
+    <form id="mark-form" novalidate>
+      <div class="field">
+        <label for="mark-status">Status</label>
+        <select id="mark-status" aria-describedby="mark-status-hint mark-status-error">
+          <option>Present</option>
+          <option>Excused absence</option>
+          <option>Unexcused absence</option>
+          <option value="" id="mark-clear">Not marked</option>
+        </select>
+        <p class="field-hint" id="mark-status-hint">Your name is saved with this.</p>
+        <p class="field-error" id="mark-status-error"></p>
+      </div>
+
+      <div id="mark-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save</button>
+        <button class="button button-secondary" type="button" id="mark-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Used to delete a meeting and to delete an agenda item -->
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Delete?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-warning"></p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
+        <button class="button" type="submit">Delete</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
