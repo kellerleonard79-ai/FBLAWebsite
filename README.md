@@ -13,8 +13,11 @@ pages/                Other pages
   dashboard.html      Dashboard home, with sample cards
   style-guide.html    Every shared design part, to copy from
   archives.html       Shared files and links
+  assignments.html    Tasks for members, and the work they turn in
   bookkeeping.html    Accounts, money in, and money out
+  candidates.html     Who is running in the election, for everyone
   committees.html     Who is on each committee
+  elections.html      Admins run an election here
   homecoming-court.html  Admins run the homecoming vote here
   homecoming-vote.html   Students vote here on the voting laptop, without logging in
   members.html        Member list, and approving sign-ups
@@ -26,6 +29,7 @@ pages/                Other pages
   edit-site.html      Admins change the public pages here
   join.html           Sign up for an account
   login.html          Log in, or ask for a password reset email
+  vote.html           Members apply for a position, book an interview, and vote
   reset-password.html Choose a new password from the email link
 css/
   base.css            Colors, fonts, headings, links, and focus
@@ -58,6 +62,14 @@ js/
   archive-form.js     Archives pop-up form to add or edit an item
   archive-save.js     Saves an archive item and uploads its file
   archive-delete.js   Asks before deleting an archive item
+  assignments.js      Assignments page: loads the tasks
+  assignment-helpers.js   Small jobs that the other assignment files share
+  assignment-list.js      Task cards, and which tasks are finished or overdue
+  assignment-details.js   Who is on one task, their work, and opening files
+  assignment-people.js    Picks people by name, committee, or grade
+  assignment-form.js      Pop-up form to add or edit a task
+  assignment-work.js      Pop-up form to turn in text or a file
+  assignment-delete.js    Asks before deleting a task or someone's work
   bookkeeping.js      Bookkeeping page: checks permission and reloads after changes
   bookkeeping-accounts.js      Account cards and balances
   bookkeeping-transactions.js  Table of one account's transactions
@@ -76,11 +88,28 @@ js/
   meeting-form.js       Pop-up form to add or edit a meeting
   meeting-agenda.js     One meeting's agenda, and moving its items
   meeting-agenda-form.js  Pop-up form to add or edit an agenda item
+  meeting-links.js      Shows and opens the archive items on an agenda
+  meeting-links-form.js   Pop-up that links archive items to an agenda item
   meeting-attendance.js   Who is at one meeting, and the quorum
   meeting-check-in.js   Opens and closes check-in, and shows the QR code
   meeting-mark.js       Pop-up form to mark someone present or absent
   meeting-delete.js     Asks before deleting a meeting or agenda item
   check-in.js         Check-in page: checks in whoever scanned the QR code
+  elections.js        Elections page: checks permission and loads one election
+  election-helpers.js     Small jobs that the election, vote, and candidate files share
+  election-details.js     One election's details, and opening and closing its voting
+  election-form.js        Pop-up form to add or edit an election
+  election-races.js       Race cards, and the pop-up form to add or edit a race
+  election-candidates.js  Candidates in each race, and approving or rejecting them
+  election-score.js       Pop-up form for an interview score
+  election-interviews.js  Interview times, and the pop-up form to add one
+  election-results.js     Votes, winners, and who voted
+  election-confirm.js     Asks before every big change to an election
+  candidates.js       Candidates page
+  vote.js             Apply and Vote page: shows the parts a member can use
+  vote-application.js     Applying for a position, and uploading the endorsement
+  vote-interview.js       Booking an interview time
+  vote-ballot.js          The ballot, checking the choices, and sending the vote
   homecoming-court.js   Homecoming Court page: checks permission and loads everything
   court-voting.js       Opens and closes voting, and shows the voting code
   court-candidates.js   Homecoming candidate cards
@@ -97,6 +126,7 @@ js/
   member-actions.js   Saves changes to other people's accounts
   profile.js          Profile page: loads one member's details
   profile-shirt.js    Saves your own shirt size
+  profile-attendance.js   How many meetings a member attended and missed
   profile-edit.js     Pop-up form to change a member's details
   profile-password.js Sends a reset email, or sets a temporary password
 supabase/             Database, file storage rules, login function, function for

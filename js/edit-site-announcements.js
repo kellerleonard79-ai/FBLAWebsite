@@ -114,16 +114,9 @@ function openAnnouncementForm(announcement, button) {
 }
 
 async function saveAnnouncement() {
-  // js/forms.js does not check text boxes this big, so check it here.
-  bodyField.value = bodyField.value.trim();
-  if (!checkField(bodyField)) {
-    showMessage(announcementMessage, "error", "Error: enter the text of the announcement.");
-    return false;
-  }
-
   const row = {
     title: titleField.value.trim(),
-    body: bodyField.value,
+    body: bodyField.value.trim(),
     is_published: statusField.value === "published",
   };
   const table = database.from("announcements");

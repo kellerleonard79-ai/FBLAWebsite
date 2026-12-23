@@ -1,5 +1,6 @@
 // Shows the agenda of one meeting, and moves its items up and down.
-// js/meeting-agenda-form.js adds and edits the items.
+// js/meeting-agenda-form.js adds and edits the items, and js/meeting-links.js shows
+// the archive items linked to them.
 
 const agendaSection = document.querySelector("#agenda-section");
 const agendaTitle = document.querySelector("#agenda-title");
@@ -33,6 +34,7 @@ function makeAgendaRow(item, itemsInSection) {
     // Keeps the new lines that the officer typed.
     addText(row, "p", `Notes: ${item.notes}`).style.whiteSpace = "pre-wrap";
   }
+  addArchiveItems(row, item);
 
   if (can("edit_agendas")) {
     const buttons = addText(row, "div", "");
@@ -40,6 +42,8 @@ function makeAgendaRow(item, itemsInSection) {
     buttons.style.marginBottom = "1rem";
     addMoveButtons(buttons, item, itemsInSection);
     addButton(buttons, "Edit", item.content, (button) => openItemForm(item, button));
+    // js/meeting-links-form.js uses this id to find the button again.
+    addButton(buttons, "Archive items", item.content, () => openLinks(item)).id = `links-${item.id}`;
     addButton(buttons, "Delete", item.content, (button) => askToDeleteAgendaItem(item, button));
   }
   return row;
@@ -74,26 +78,29 @@ function showAgenda() {
 
 // ---------- Loading ----------
 
+// Returns true if it worked.
 async function loadAgenda() {
   const meetingId = agendaMeetingId;
   const { data, error } = await database
     .from("agenda_items")
-    .select("*")
+    .select("*, archive_items(id, title, lowest_role, file_path, link)")
     .eq("meeting_id", meetingId)
-    .order("sort_order");
+    .order("sort_order")
+    .order("title", { referencedTable: "archive_items" });
 
   // Someone may have opened a different agenda while this one was loading.
   if (meetingId !== agendaMeetingId) {
-    return;
+    return false;
   }
   if (error) {
     showMessage(agendaMessage, "error",
       "Error: the agenda could not load. Check your internet and reload the page.");
     document.querySelector("#agenda-count").textContent = "";
-    return;
+    return false;
   }
   agendaItems = data;
   showAgenda();
+  return true;
 }
 
 // Runs when someone presses "Agenda" on a meeting's card.

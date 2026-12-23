@@ -23,11 +23,13 @@
   <script src="/js/meeting-form.js" defer></script>
   <script src="/js/meeting-agenda.js" defer></script>
   <script src="/js/meeting-agenda-form.js" defer></script>
+  <script src="/js/meeting-links.js" defer></script>
+  <script src="/js/meeting-links-form.js" defer></script>
   <script src="/js/meeting-attendance.js" defer></script>
   <script src="/js/meeting-check-in.js" defer></script>
   <script src="/js/meeting-mark.js" defer></script>
   <script src="/js/meeting-delete.js" defer></script>
-  <!-- Last, because it uses the nine files above. -->
+  <!-- Last, because it uses the files above. -->
   <script src="/js/meetings.js" defer></script>
 </head>
 <body class="dashboard-page">
@@ -265,6 +267,33 @@
       <div class="button-row">
         <button class="button" type="submit">Save item</button>
         <button class="button button-secondary" type="button" id="item-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Used to link archive items to an agenda item -->
+  <dialog id="links-dialog" aria-labelledby="links-title" style="overflow-wrap: anywhere">
+    <!-- tabindex lets the page move keyboard focus here after a link is removed -->
+    <h2 id="links-title" tabindex="-1">Archive items</h2>
+    <p id="links-item"></p>
+    <div id="links-message" role="alert"></div>
+    <p id="no-links">Nothing is linked yet.</p>
+    <ul id="links-list"></ul>
+
+    <form id="links-form" novalidate>
+      <div class="field">
+        <label for="new-link">Link an archive item</label>
+        <select id="new-link" required aria-describedby="new-link-hint new-link-error"
+          data-error="choose an item.">
+          <option value="">Choose an item</option>
+        </select>
+        <p class="field-hint" id="new-link-hint">Members only see the items that their role can
+          open.</p>
+        <p class="field-error" id="new-link-error"></p>
+      </div>
+      <div class="button-row">
+        <button class="button" type="submit" id="links-add">Add link</button>
+        <button class="button button-secondary" type="button" id="links-close">Close</button>
       </div>
     </form>
   </dialog>

@@ -26,6 +26,7 @@
   <script src="/js/member-actions.js" defer></script>
   <script src="/js/member-delete.js" defer></script>
   <script src="/js/profile-shirt.js" defer></script>
+  <script src="/js/profile-attendance.js" defer></script>
   <script src="/js/profile-edit.js" defer></script>
   <script src="/js/profile-password.js" defer></script>
   <!-- After the two files above, so a form is filled in before it opens. -->
@@ -54,6 +55,18 @@
         </table>
       </div>
     </div>
+
+    <!-- js/profile-attendance.js fills this in -->
+    <section id="attendance" class="section" hidden>
+      <h2>Meetings</h2>
+      <div id="attendance-message" role="alert"></div>
+      <div id="attendance-counts" hidden>
+        <p id="attended-count"></p>
+        <p id="missed-count"></p>
+        <p class="field-hint">Excused absences count as missed. Meetings from before this account
+          was made do not count.</p>
+      </div>
+    </section>
 
     <div id="own-tools" hidden>
       <p>Other members see only your name, grade, and position. If something here is wrong,

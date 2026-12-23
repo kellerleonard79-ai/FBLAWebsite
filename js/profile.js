@@ -1,7 +1,7 @@
 // Starts the profile page. Members see their own profile. Admins can also open
 // another member's, with an address like profile.html?member=THE-ID.
-// The rest is in profile-shirt.js, profile-edit.js, profile-password.js,
-// member-delete.js, and member-actions.js.
+// The rest is in profile-shirt.js, profile-attendance.js, profile-edit.js,
+// profile-password.js, member-delete.js, and member-actions.js.
 
 const profileMessage = document.querySelector("#profile-message");
 const statusNames = { pending: "Pending", active: "Active", graduated: "Graduated" };
@@ -73,6 +73,8 @@ async function loadProfile(memberId) {
 async function showChanges(messageText) {
   showMessage(profileMessage, "success", messageText);
   await loadProfile(shownMember.id);
+  // A new role or status can change which meetings count.
+  await showMeetingCounts(shownMember.id);
 }
 
 // js/member-delete.js calls this.
@@ -121,6 +123,11 @@ async function startProfile() {
     showOwnProfile();
   } else {
     await showOtherProfile();
+  }
+
+  // Someone whose role cannot see meetings has no attendance.
+  if (currentMember.permissions.includes("view_meetings")) {
+    await showMeetingCounts(memberId);
   }
 }
 

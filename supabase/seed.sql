@@ -224,3 +224,110 @@ join public.meetings on meetings.title = new_row.meeting_title
 join public.members on members.student_number = new_row.student_number
 -- "left join" keeps the rows that no officer marked.
 left join public.members as officers on officers.student_number = new_row.officer_number;
+
+-- Pretend every account was made before the made-up meetings, so profiles can count
+-- the ones that each member missed.
+update auth.users set created_at = '2025-08-20 12:00-05';
+
+-- Made-up archive links on agendas. Only executive officers and admins see the last one.
+insert into public.agenda_links (agenda_item_id, archive_item_id)
+select agenda_items.id, archive_items.id
+from (values
+  ('Vote on the spirit week theme', 'Spirit week flyer'),
+  ('Treasurer''s report', 'October general meeting minutes'),
+  ('Treasurer''s report', 'Executive board notes')
+) as new_link (agenda_content, archive_title)
+join public.agenda_items on agenda_items.content = new_link.agenda_content
+join public.archive_items on archive_items.title = new_link.archive_title;
+
+-- Made-up assignments. One is due soon, one is overdue, and one is finished.
+insert into public.tasks
+  (title, description, due_date, committee_id, everyone_must_submit, added_by)
+select
+  new_task.title, new_task.description, new_task.due_date, committees.id,
+  new_task.everyone_must_submit, members.id
+from (values
+  ('Make a spirit week poster', 'Each person makes one poster. Turn in a photo of it.',
+    current_date + 5, 'Spirit Committee', true, '900004'),
+  ('Call food banks', 'Ask when they can take our cans.',
+    current_date - 3, 'Community Service Committee', false, '900003'),
+  ('Turn in the budget form', '', current_date - 10, null, false, '900003')
+) as new_task (title, description, due_date, committee_name, everyone_must_submit, student_number)
+join public.members on members.student_number = new_task.student_number
+-- "left join" keeps the task that has no committee.
+left join public.committees on committees.name = new_task.committee_name;
+
+insert into public.task_people (task_id, member_id)
+select tasks.id, members.id
+from (values
+  ('Make a spirit week poster', '900004'),
+  ('Make a spirit week poster', '900005'),
+  ('Make a spirit week poster', '900009'),
+  ('Call food banks', '900005'),
+  ('Call food banks', '900008'),
+  ('Turn in the budget form', '900005'),
+  ('Turn in the budget form', '900008')
+) as new_person (task_title, student_number)
+join public.tasks on tasks.title = new_person.task_title
+join public.members on members.student_number = new_person.student_number;
+
+insert into public.task_submissions (task_id, member_id, body, submitted_at)
+select tasks.id, members.id, new_work.body, now() - new_work.age::interval
+from (values
+  ('Make a spirit week poster', '900009', 'My poster is hanging by the gym.', '1 day'),
+  ('Turn in the budget form', '900008', 'I gave it to the front office.', '11 days')
+) as new_work (task_title, student_number, body, age)
+join public.tasks on tasks.title = new_work.task_title
+join public.members on members.student_number = new_work.student_number;
+
+-- A made-up election that is taking applications. The deadline is always two weeks
+-- away. The endorsement files do not exist, because a file has to be uploaded on the
+-- website, so opening one gives an error.
+insert into public.elections (name, filing_deadline, rules, changes_allowed) values
+  ('Spring officer election', now() + interval '14 days',
+    'Keep posters inside the approved areas. Be kind to the other candidates. ' ||
+    'Your endorsement needs a signature from a teacher.', 1);
+
+-- An empty grade means everyone votes. 9th graders vote for next year's sophomores.
+insert into public.races (election_id, position, voting_grade)
+select elections.id, new_race.position, new_race.voting_grade
+from public.elections
+cross join (values
+  ('Executive President', null),
+  ('Executive Secretary', null),
+  ('Junior Class President', 10),
+  ('Sophomore Class President', 9)
+) as new_race (position, voting_grade);
+
+insert into public.candidates
+  (election_id, race_id, member_id, status, rules_accepted, endorsement_path)
+select races.election_id, races.id, members.id, new_candidate.status, true,
+  members.id || '/made-up-endorsement.pdf'
+from (values
+  ('900003', 'Executive President', 'Approved'),
+  ('900008', 'Executive President', 'Submitted'),
+  ('900002', 'Executive Secretary', 'Submitted'),
+  ('900009', 'Executive Secretary', 'Approved')
+) as new_candidate (student_number, position, status)
+join public.members on members.student_number = new_candidate.student_number
+join public.races on races.position = new_candidate.position;
+
+insert into public.interview_times
+  (election_id, interview_date, start_time, end_time, candidate_id)
+select elections.id, current_date + 15, new_time.start_time::time, new_time.end_time::time,
+  candidates.id
+from (values
+  ('15:00', '15:10', '900003'),
+  ('15:10', '15:20', null),
+  ('15:20', '15:30', null)
+) as new_time (start_time, end_time, student_number)
+cross join public.elections
+-- "left join" keeps the times that nobody has booked.
+left join public.members on members.student_number = new_time.student_number
+left join public.candidates on candidates.member_id = members.id;
+
+insert into public.interview_scores (candidate_id, score, notes)
+select candidates.id, 88, 'Clear plans for spirit week.'
+from public.candidates
+join public.members on members.id = candidates.member_id
+where members.student_number = '900003';

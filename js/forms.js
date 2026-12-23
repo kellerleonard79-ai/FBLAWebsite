@@ -2,9 +2,16 @@
 // button from being pressed twice.
 //
 // Each field needs a data-error with its error text, and an empty paragraph
-// whose id is the field's id plus "-error".
+// whose id is the field's id plus "-error". A text box (textarea) needs these only
+// if it is required.
 
 function checkField(field) {
+  // "required" accepts spaces, and a text box cannot have a pattern. Removing the
+  // spaces at the ends makes a text box with only spaces count as empty.
+  if (field.tagName === "TEXTAREA") {
+    field.value = field.value.trim();
+  }
+
   const isValid = field.checkValidity();
   const errorText = document.getElementById(`${field.id}-error`);
 
@@ -14,7 +21,7 @@ function checkField(field) {
 }
 
 function checkAllFields(form) {
-  const fields = [...form.querySelectorAll("input, select")];
+  const fields = [...form.querySelectorAll("input, select, textarea[required]")];
   const wrongFields = fields.filter((field) => !checkField(field));
 
   // Screen readers read a field's error when the field gets focus.
