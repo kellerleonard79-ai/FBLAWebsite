@@ -9,20 +9,26 @@ backend, and Cloudflare Pages hosts the site.
 ```text
 index.html            Home page
 pages/                Other pages
-  archives.html       Lucy
-  sources.html        Lucy
+  dashboard.html      Dashboard home, with sample cards
+  style-guide.html    Every shared design part, to copy from
+  archives.html       Shared files and links
+  sources.html        Sources and credits
 css/
-  base.css            Peyton
-  layout.css          Peyton
+  base.css            Colors, fonts, headings, links, and focus
+  layout.css          Header, sidebar, main area, footer, and phone layout
+  components.css      Buttons, cards, forms, tables, messages, and pop-ups
 js/
-  layout.js           Peyton
-  supabase.js         Keller
-  login.js            Keller
-  permissions.js      Keller
-  archives.js         Lucy
-supabase/migrations/  Database setup files (Keller)
-assets/images/        Pictures
-assets/fonts/         Fonts
+  site-config.js      Our school's name, colors, and images
+  site-config.example.js  The same file for a made-up school
+  layout.js           Adds the title, colors, banner, menu, and footer
+  dialogs.js          Opens pop-ups
+  supabase.js         Connects to Supabase
+  login.js            Logging in and out
+  permissions.js      What each role can see and do
+  archives.js         Archives page
+supabase/migrations/  Database setup files
+assets/images/        Pictures (example/ is for the made-up school)
+assets/fonts/         Fonts and their licenses
 vendor/               Code from other people, saved so it works offline
 ```
 

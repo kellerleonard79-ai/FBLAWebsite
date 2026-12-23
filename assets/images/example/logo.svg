@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="102" viewBox="0 0 416 102">
+  <g fill="#1f4e79" font-family="Arial, sans-serif" font-weight="bold">
+    <text x="4" y="42" font-size="25" textLength="310">EXAMPLE HIGH SCHOOL</text>
+    <rect x="4" y="52" width="310" height="3"/>
+    <text x="4" y="80" font-size="20" textLength="310">STUDENT GOVERNMENT</text>
+    <circle cx="366" cy="51" r="38"/>
+  </g>
+</svg>

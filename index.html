@@ -3,37 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PHS SGA</title>
-  <!-- Empty icon so browsers do not report a missing favicon.ico -->
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <!-- defer makes the script wait until the page has been read -->
-  <script src="js/layout.js" defer></script>
+  <title>Home</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
 </head>
-<body>
+<body class="public-page home-page">
   <!-- Lets keyboard and screen reader users jump past the menu -->
-  <a href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header>
-    <p>PHS SGA</p>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="pages/archives.html">Archives</a></li>
-        <li><a href="pages/sources.html">Sources</a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
 
   <!-- tabindex lets the skip link move keyboard focus here -->
   <main id="main-content" tabindex="-1">
-    <h1>Welcome</h1>
-    <p>Our new website is being built.</p>
+    <!-- js/layout.js adds the banner image and main heading here -->
+    <div class="banner" id="site-banner"></div>
+
+    <div class="page-content">
+      <section class="section">
+        <h2>Our topic</h2>
+        <p>Our topic will go here.</p>
+      </section>
+
+      <div class="columns">
+        <section class="section">
+          <h2>The problem</h2>
+          <p>The problem will go here.</p>
+        </section>
+
+        <section class="section">
+          <h2>Our solution</h2>
+          <p>Our solution will go here.</p>
+        </section>
+      </div>
+
+      <div class="columns">
+        <section class="section">
+          <h2>Announcements</h2>
+          <p>There are no announcements yet.</p>
+        </section>
+
+        <section class="section">
+          <h2>Calendar</h2>
+          <p>There are no events yet.</p>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <p>PHS SGA</p>
-  </footer>
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
 </body>
 </html>

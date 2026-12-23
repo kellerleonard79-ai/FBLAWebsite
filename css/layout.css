@@ -1,1 +1,324 @@
-/* Layout styles: header, menu, main area, and footer. Written by Peyton. */
+/* Layout styles: header, sidebar, main area, footer, and phone layout. */
+
+/* Hidden above the page until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Header and menu (every page) ---------- */
+
+/* js/layout.js fills in the header. The height saves its space until then. */
+#site-header {
+  min-height: 5rem;
+  background: var(--white);
+}
+
+.logo-full {
+  display: block;
+  width: 13rem;
+}
+
+/* Only the home page on phones shows the crest. */
+.logo-crest {
+  display: none;
+  width: auto;
+  height: 3.5rem;
+}
+
+#menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#menu a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--corner);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#menu a:hover {
+  background: var(--main-light);
+  color: var(--main-color);
+}
+
+/* The menu button only shows on phones. Naming the header here makes this rule
+   win over the .button rule in components.css. */
+#site-header .menu-button {
+  display: none;
+}
+
+/* ---------- Public pages: menu across the top ---------- */
+
+.public-page {
+  /* Space at the left and right. It grows on wide screens, so the header,
+     content, and footer line up and never get wider than 69rem. */
+  --side-space: max(1.5rem, calc(50% - 34.5rem));
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.public-page #site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem var(--side-space);
+}
+
+.public-page #menu ul {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.public-page #menu a[aria-current="page"] {
+  color: var(--main-color);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4rem;
+}
+
+/* Login is the last link, and it looks like a button. */
+.public-page #menu li:last-child a {
+  background: var(--main-color);
+  color: var(--white);
+}
+
+.public-page #menu li:last-child a:hover {
+  background: var(--main-dark);
+}
+
+/* Growing to fill the page keeps the footer at the bottom. */
+.public-page main {
+  flex: 1;
+}
+
+/* ---------- Dashboard pages: menu down the left side ---------- */
+
+.dashboard-page {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+}
+
+/* The sidebar stays in view, and scrolls by itself on short screens. */
+.dashboard-page #site-header {
+  position: sticky;
+  top: 0;
+  grid-row: 1 / 3;
+  height: 100vh;
+  padding: 1rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--gray-line);
+}
+
+.dashboard-page #menu {
+  margin-top: 1rem;
+}
+
+.dashboard-page #menu a[aria-current="page"] {
+  background: var(--main-color);
+  color: var(--white);
+}
+
+/* A line sets Sign Out apart from the page links. */
+.dashboard-page #menu li:last-child {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--gray-line);
+}
+
+.dashboard-page main {
+  padding: 2rem;
+  background: var(--gray-light);
+}
+
+/* ---------- Page content ---------- */
+
+.banner {
+  padding: 2.5rem 1.5rem;
+  background: var(--main-color);
+  text-align: center;
+}
+
+.banner h1 {
+  margin: 0;
+}
+
+.banner-image {
+  display: block;
+  width: 56rem;
+  margin: 0 auto;
+}
+
+.page-content {
+  padding: 3rem var(--side-space) 0;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+/* The thick line under a heading matches the line in the SGA logo. */
+.section h2,
+.page-title {
+  padding-bottom: 0.5rem;
+  border-bottom: 4px solid var(--main-color);
+}
+
+/* Fits as many equal columns as there is room for. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* The gap adds the other 1.5rem, so all sections end up 3rem apart. */
+.columns .section {
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Footer ---------- */
+
+#site-footer {
+  padding: 1.5rem;
+  background: var(--main-color);
+  color: var(--white);
+  font-size: 0.875rem;
+}
+
+.public-page #site-footer {
+  padding: 1.5rem var(--side-space);
+}
+
+.footer-logo {
+  display: block;
+  width: 13rem;
+}
+
+#site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+#site-footer p {
+  margin: 0;
+}
+
+#site-footer a {
+  color: var(--white);
+}
+
+/* The normal outline color would not show on this background. */
+#site-footer :focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 760px) {
+  .public-page {
+    --side-space: 1rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+  }
+
+  /* Both kinds of page get the same header: a logo and a menu button. */
+  .public-page #site-header,
+  .dashboard-page #site-header {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--gray-line);
+  }
+
+  /* Leaves room for the menu button on the smallest phones. */
+  .logo-full {
+    width: 12rem;
+  }
+
+  /* The home page banner already shows the full name right below. */
+  .home-page .logo-full {
+    display: none;
+  }
+
+  .home-page .logo-crest {
+    display: block;
+  }
+
+  #site-header .menu-button {
+    display: block;
+  }
+
+  /* js/layout.js changes aria-expanded, and that shows or hides the menu. */
+  #menu {
+    display: none;
+    width: 100%;
+  }
+
+  .menu-button[aria-expanded="true"] + #menu {
+    display: block;
+    margin-top: 1rem;
+  }
+
+  #menu a {
+    padding: 0.75rem;
+  }
+
+  .public-page #menu ul {
+    display: block;
+  }
+
+  .dashboard-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dashboard-page main {
+    flex: 1;
+    padding: 1.5rem 1rem;
+  }
+
+  .banner {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .page-content {
+    padding-top: 2rem;
+  }
+
+  #site-footer {
+    padding: 1.5rem 1rem;
+  }
+}

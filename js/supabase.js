@@ -1,1 +1,1 @@
-// Connects the site to Supabase. Written by Keller.
+// Connects the site to Supabase.

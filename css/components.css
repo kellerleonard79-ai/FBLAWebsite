@@ -1,0 +1,248 @@
+/* Reusable parts: buttons, cards, forms, tables, labels, messages, pop-ups. */
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--main-color);
+  border-radius: var(--corner);
+  background: var(--main-color);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: var(--main-dark);
+  color: var(--white);
+}
+
+.button-secondary {
+  background: var(--white);
+  color: var(--main-color);
+}
+
+.button-secondary:hover {
+  background: var(--main-light);
+  color: var(--main-color);
+}
+
+.button-small {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.button:disabled {
+  border-color: var(--gray-line);
+  background: var(--gray-line);
+  color: var(--gray-text);
+  cursor: not-allowed;
+}
+
+/* Keeps buttons in a row, and wraps them on small screens. */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--gray-line);
+  border-radius: var(--corner);
+  background: var(--white);
+}
+
+.card h2 {
+  font-size: 1.25rem;
+}
+
+/* The last item should not add extra space inside the card. */
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Forms ---------- */
+
+.field {
+  max-width: 32rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 0.25rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--gray-border);
+  border-radius: var(--corner);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+
+.field input:disabled {
+  background: var(--gray-light);
+  color: var(--gray-text);
+}
+
+.field input[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.field-hint,
+.field-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.field-hint {
+  color: var(--gray-text);
+}
+
+.field-error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* A checkbox or radio button sits beside its label, not under it. */
+.field .choice {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.field .choice input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  min-height: 1.25rem;
+  margin: 0;
+  accent-color: var(--main-color);
+}
+
+/* ---------- Tables ---------- */
+
+/* Wide tables scroll inside this box, so the page itself never does. */
+.table-box {
+  overflow-x: auto;
+  border: 1px solid var(--gray-line);
+  border-radius: var(--corner);
+  background: var(--white);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 1rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--gray-line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead th {
+  background: var(--gray-light);
+}
+
+/* Lines up the digits, so amounts are easy to compare. */
+.number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------- Status labels ---------- */
+
+.label {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--corner);
+  background: var(--gray-line);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.label-success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.label-error {
+  background: var(--error-light);
+  color: var(--error);
+}
+
+.label-main {
+  background: var(--main-color);
+  color: var(--white);
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--gray-border);
+  border-radius: var(--corner);
+  background: var(--gray-light);
+}
+
+.message-success {
+  border-color: var(--success);
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.message-error {
+  border-color: var(--error);
+  background: var(--error-light);
+  color: var(--error);
+}
+
+/* ---------- Pop-ups ---------- */
+
+dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-top: 8px solid var(--main-color);
+  border-radius: var(--corner);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}

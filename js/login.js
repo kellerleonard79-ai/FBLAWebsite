@@ -1,1 +1,1 @@
-// Handles logging in and logging out. Written by Keller.
+// Handles logging in and logging out.

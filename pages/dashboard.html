@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title">Dashboard</h1>
+    <p>These cards are samples. Real information will replace them later.</p>
+
+    <div class="columns">
+      <section class="card">
+        <h2>Next meeting</h2>
+        <p>General meeting<br>Tuesday, January 12, at 3:00 PM</p>
+        <a href="/pages/meetings.html">See all meetings</a>
+      </section>
+
+      <section class="card">
+        <h2>Assignments</h2>
+        <p>Design the spirit week flyer <span class="label">Due Friday</span></p>
+        <p>Turn in the budget form <span class="label label-error">Overdue</span></p>
+        <a href="/pages/assignments.html">See all assignments</a>
+      </section>
+
+      <section class="card">
+        <h2>Committees</h2>
+        <p>You are on the Spirit Committee.</p>
+        <a href="/pages/committees.html">See all committees</a>
+      </section>
+
+      <section class="card">
+        <h2>Dues</h2>
+        <p><span class="label label-success">Paid</span></p>
+        <a href="/pages/profile.html">See my profile</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+</body>
+</html>
