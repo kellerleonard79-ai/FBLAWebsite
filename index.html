@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHS SGA</title>
+  <!-- Empty icon so browsers do not report a missing favicon.ico -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <!-- defer makes the script wait until the page has been read -->
+  <script src="js/layout.js" defer></script>
+</head>
+<body>
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a href="#main-content">Skip to main content</a>
+
+  <header>
+    <p>PHS SGA</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="pages/archives.html">Archives</a></li>
+        <li><a href="pages/sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1>Welcome</h1>
+    <p>Our new website is being built.</p>
+  </main>
+
+  <footer>
+    <p>PHS SGA</p>
+  </footer>
+</body>
+</html>

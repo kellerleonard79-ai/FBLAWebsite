@@ -1,0 +1,1 @@
+-- Creates the members and roles tables and their access rules. Written by Keller.

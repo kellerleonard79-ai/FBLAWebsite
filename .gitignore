@@ -1,0 +1,28 @@
+# Secrets (the example file has no real values, so it is allowed)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Private member data and backups
+*.csv
+*.xlsx
+backups/
+
+# Notes about the old site
+SITE_EXTRACTION.md
+AUDIT.md
+
+# Files made by tools
+CLAUDE.md
+.claude/
+node_modules/
+.wrangler/
+.playwright-mcp/
+supabase/.temp/
+supabase/.branches/
+
+# Personal settings, logs, and Mac files
+*.log
+.DS_Store
