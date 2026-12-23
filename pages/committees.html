@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Committees page: shows who is on each committee. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Committees</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/committee-list.js" defer></script>
+  <script src="/js/committee-form.js" defer></script>
+  <script src="/js/committee-roster.js" defer></script>
+  <script src="/js/committee-members.js" defer></script>
+  <script src="/js/committee-delete.js" defer></script>
+  <!-- Last, because it uses the five files above. -->
+  <script src="/js/committees.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title">Committees</h1>
+    <p>Who is on each committee, and who leads it.</p>
+
+    <!-- js/committees.js shows this to members who may manage committees -->
+    <div id="add-committee" class="section" hidden>
+      <button class="button" type="button" id="add-button" data-opens="committee-dialog">Add committee</button>
+    </div>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a save or delete -->
+      <h2 id="committees-title" tabindex="-1">All committees</h2>
+      <div id="committees-message" role="alert"></div>
+      <p id="no-committees" hidden>There are no committees yet.</p>
+      <!-- js/committee-list.js adds one card for each committee. The style breaks up
+           very long words, so they stay inside the card. -->
+      <div id="committee-list" class="columns" style="overflow-wrap: anywhere"></div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add a committee and to edit one -->
+  <dialog id="committee-dialog" aria-labelledby="committee-dialog-title">
+    <h2 id="committee-dialog-title">Add a committee</h2>
+    <form id="committee-form" novalidate>
+      <div class="field">
+        <label for="committee-name">Name</label>
+        <input id="committee-name" type="text" required pattern=".*\S.*"
+          aria-describedby="committee-name-error" data-error="enter a name.">
+        <p class="field-error" id="committee-name-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="committee-description">Description (optional)</label>
+        <textarea id="committee-description" rows="3"
+          aria-describedby="committee-description-hint"></textarea>
+        <p class="field-hint" id="committee-description-hint">Anyone can read the name and
+          description, even without an account.</p>
+      </div>
+
+      <div id="committee-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit" id="committee-save">Save committee</button>
+        <button class="button button-secondary" type="button" id="committee-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- js/committee-roster.js fills this in for one committee -->
+  <dialog id="roster-dialog" aria-labelledby="roster-title" style="overflow-wrap: anywhere">
+    <!-- tabindex lets the page move keyboard focus here after a change -->
+    <h2 id="roster-title" tabindex="-1">Members</h2>
+    <p>Each change is saved right away.</p>
+    <div id="roster-message" role="alert"></div>
+
+    <form id="roster-form" class="section" novalidate>
+      <div class="field">
+        <label for="new-member">Add a member</label>
+        <select id="new-member" required aria-describedby="new-member-error"
+          data-error="choose a member.">
+          <option value="">Choose a member</option>
+        </select>
+        <p class="field-error" id="new-member-error"></p>
+      </div>
+      <button class="button" type="submit">Add member</button>
+    </form>
+
+    <h3>On this committee</h3>
+    <p id="roster-chair"></p>
+    <ul id="roster-list" class="columns"></ul>
+    <button class="button button-secondary" type="button" id="roster-close">Close</button>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this committee?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p>Its member list will be gone too. You cannot undo this.</p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Keep committee</button>
+        <button class="button" type="submit">Delete committee</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
