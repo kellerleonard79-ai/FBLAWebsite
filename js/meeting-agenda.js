@@ -83,7 +83,7 @@ async function loadAgenda() {
   const meetingId = agendaMeetingId;
   const { data, error } = await database
     .from("agenda_items")
-    .select("*, archive_items(id, title, lowest_role, file_path, link)")
+    .select("*, archive_items(id, title, lowest_role, file_path, link, roles(rank))")
     .eq("meeting_id", meetingId)
     .order("sort_order")
     .order("title", { referencedTable: "archive_items" });

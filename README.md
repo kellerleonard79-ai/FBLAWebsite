@@ -12,6 +12,7 @@ index.html            Home page
 pages/                Other pages
   dashboard.html      Your next meeting, tasks, committees, dues, and the calendar
   style-guide.html    Every shared design part, to copy from
+  accounts.html       SGA's accounts, such as Instagram, and how to get into them
   archives.html       Shared files and links
   assignments.html    Tasks for members, and the work they turn in
   bookkeeping.html    Accounts, money in, and money out
@@ -20,6 +21,7 @@ pages/                Other pages
   elections.html      Admins run an election here
   homecoming-court.html  Admins run the homecoming vote here
   homecoming-vote.html   Students vote here on the voting laptop, without logging in
+  job-guides.html     What each officer writes down for the next one
   members.html        Member list, and approving sign-ups
   meetings.html       Meetings, agendas, QR code check-in, and attendance
   check-in.html       The QR code at a meeting opens this
@@ -43,6 +45,7 @@ js/
   dialogs.js          Opens pop-ups
   supabase.js         Connects to Supabase
   permissions.js      Who is signed in, and which pages and links they see
+  old-access.js       Tells old officers the last day they can see their old pages
   login.js            Login page
   forgot-password.js  "Forgot password?" pop-up on the login page
   reset-password.js   Choose a new password page
@@ -59,6 +62,10 @@ js/
   edit-site-constitution.js    Uploads the constitution file
   edit-site-newsletter.js      Newsletter list and CSV file
   edit-site-delete.js          Asks before deleting an announcement or email
+  accounts.js         SGA Accounts page: checks who may use it and loads the accounts
+  account-list.js     SGA account cards
+  account-form.js     Pop-up form to add or edit an SGA account
+  account-delete.js   Asks before taking an SGA account off the list
   archives.js         Archives page: loads the items and opens files
   archive-list.js     Archives cards, search, and filters
   archive-form.js     Archives pop-up form to add or edit an item
@@ -72,6 +79,9 @@ js/
   assignment-form.js      Pop-up form to add or edit a task
   assignment-work.js      Pop-up form to turn in text or a file
   assignment-delete.js    Asks before deleting a task or someone's work
+  job-guides.js       Job Guides page: checks who may use it and shows one guide
+  job-guide-list.js   The four parts of a guide, and its entries
+  job-guide-form.js   Pop-up form to add or edit an entry
   bookkeeping.js      Bookkeeping page: checks permission and reloads after changes
   bookkeeping-accounts.js      Account cards and balances
   bookkeeping-transactions.js  Table of one account's transactions

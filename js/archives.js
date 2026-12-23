@@ -14,7 +14,7 @@ let items = [];
 async function loadItems() {
   const { data, error } = await database
     .from("archive_items")
-    .select("*, added_by_name")
+    .select("*, added_by_name, roles(rank)")
     .order("added_at", { ascending: false });
   if (error) {
     showMessage(archivesMessage, "error",
@@ -64,6 +64,11 @@ async function startArchives() {
   if (currentMember.permissions.includes("upload_archives")) {
     await showRoleChoices();
     document.querySelector("#add-item").hidden = false;
+  }
+  // An old officer may have a lower role now than the one they had.
+  const oldTerm = currentMember.oldTerms.find((term) => term.role_rank > currentMember.roles.rank);
+  if (oldTerm) {
+    showOldAccess(oldTerm, `the archive items for the ${oldTerm.role} role`);
   }
   await loadItems();
 }

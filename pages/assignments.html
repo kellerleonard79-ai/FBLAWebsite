@@ -17,6 +17,7 @@
   <script src="/js/permissions.js" defer></script>
   <script src="/js/forms.js" defer></script>
   <script src="/js/dialogs.js" defer></script>
+  <script src="/js/old-access.js" defer></script>
   <script src="/js/assignment-helpers.js" defer></script>
   <script src="/js/assignment-list.js" defer></script>
   <script src="/js/assignment-details.js" defer></script>
@@ -39,6 +40,9 @@
   <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
     <h1 class="page-title">Assignments</h1>
     <p>Tasks for SGA members, and the work they turn in.</p>
+
+    <!-- js/old-access.js fills this in for officers whose term just ended -->
+    <div id="old-access" role="status"></div>
 
     <!-- js/assignments.js shows this to members who may give out tasks -->
     <div id="add-task" class="section" hidden>

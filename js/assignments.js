@@ -16,6 +16,11 @@ function canAssign() {
   return currentMember.permissions.includes("assign_tasks");
 }
 
+// Old officers still see every task for 4 weeks after their term ends.
+function canSeeAllTasks() {
+  return canAssign() || findOldTerm(currentMember, "assign_tasks") !== undefined;
+}
+
 function askForTasks() {
   return database
     .from("tasks")
@@ -42,7 +47,7 @@ async function loadTasks() {
 
   tasks = taskRows.data;
   document.querySelector("#add-task").hidden = !canAssign();
-  document.querySelector("#other-tasks").hidden = !canAssign();
+  document.querySelector("#other-tasks").hidden = !canSeeAllTasks();
   showTasks();
   refreshOpenTask();
 }
@@ -64,12 +69,18 @@ async function showOpenTaskChanges(text) {
 }
 
 // Every approved member may use this page. The database sends only the tasks that
-// they are on, or every task for people with assign_tasks.
+// they are on, or every task for officers and old officers.
 async function startAssignments() {
   currentMember = await memberReady;
-  if (currentMember) {
-    await loadTasks();
+  if (!currentMember) {
+    return;
   }
+
+  const oldTerm = findOldTerm(currentMember, "assign_tasks");
+  if (oldTerm) {
+    showOldAccess(oldTerm, "other people's tasks and work");
+  }
+  await loadTasks();
 }
 
 startAssignments();

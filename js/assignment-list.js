@@ -101,7 +101,7 @@ function showList(name, listTasks) {
 function showTasks() {
   const unfinished = tasks.filter((task) => !isFinished(task));
   showList("own", unfinished.filter(isMine));
-  // Only officers get tasks that they are not on, so only they see this list.
+  // Only officers and old officers get tasks that they are not on.
   showList("other", unfinished.filter((task) => !isMine(task)));
   showList("finished", tasks.filter(isFinished));
 }

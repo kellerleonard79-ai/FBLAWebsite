@@ -55,8 +55,10 @@ function makeMeetingCard(meeting) {
   const buttons = document.createElement("div");
   buttons.className = "button-row";
   addButton(buttons, "Agenda", name, () => openAgenda(meeting));
-  if (can("create_meetings")) {
+  if (canSeeAttendance()) {
     addButton(buttons, "Attendance", name, () => openAttendance(meeting));
+  }
+  if (can("create_meetings")) {
     addButton(buttons, "Edit", name, (button) => openMeetingForm(meeting, button));
     addButton(buttons, "Delete", name, (button) => askToDeleteMeeting(meeting, button));
   }

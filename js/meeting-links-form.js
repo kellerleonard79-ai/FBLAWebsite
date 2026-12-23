@@ -10,7 +10,7 @@ const archiveField = document.querySelector("#new-link");
 
 // The id of the agenda item that the pop-up is about.
 let linkedItemId = null;
-// Every archive item that this officer can see.
+// Every archive item that this officer may link.
 let archiveItems = [];
 
 // ---------- Showing the links ----------
@@ -20,12 +20,20 @@ function findLinkedItem() {
   return agendaItems.find((item) => item.id === linkedItemId);
 }
 
+// Someone who had a higher role can still see higher items for 4 weeks after that term
+// ends, but cannot link them. The database checks this too.
+function canLink(archiveItem) {
+  return archiveItem.roles.rank <= currentMember.roles.rank;
+}
+
 function makeLinkRow(archiveItem) {
   const row = document.createElement("li");
   // Helps the officer notice an item that some members will not see.
   addText(row, "p", `${archiveItem.title}. Lowest role: ${archiveItem.lowest_role}.`);
-  const removeButton = addButton(row, "Remove", archiveItem.title, () => removeLink(archiveItem));
-  removeButton.style.marginBottom = "1rem";
+  if (canLink(archiveItem)) {
+    const removeButton = addButton(row, "Remove", archiveItem.title, () => removeLink(archiveItem));
+    removeButton.style.marginBottom = "1rem";
+  }
   return row;
 }
 
@@ -58,14 +66,14 @@ async function openLinks(item) {
 
   const { data, error } = await database
     .from("archive_items")
-    .select("id, title, folder")
+    .select("id, title, folder, roles(rank)")
     .order("title");
   if (error) {
     showMessage(linksMessage, "error",
       "Error: the archive items could not load. Check your internet and reload the page.");
     return;
   }
-  archiveItems = data;
+  archiveItems = data.filter(canLink);
   showLinks();
 }
 

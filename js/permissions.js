@@ -6,6 +6,9 @@
 //   if (member && member.permissions.includes("upload_archives")) { ... }
 // It is null when nobody is signed in, when the member is still pending, or
 // when the member could not be loaded.
+//
+// member.oldTerms lists the positions they had in the last 4 weeks. See old_terms in
+// supabase/migrations/012_officer_terms.sql.
 
 // Follows the same rules as has_permission in the database.
 function listPermissions(member) {
@@ -19,6 +22,15 @@ function listPermissions(member) {
   return [...fromRole, ...fromPosition, ...fromAdviser];
 }
 
+// Officers can still see their old pages for 4 weeks after their term ends.
+async function loadOldTerms() {
+  const { data, error } = await database.rpc("old_terms");
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
 async function getMember() {
   const { data } = await database.auth.getSession();
   if (!data.session) {
@@ -27,7 +39,7 @@ async function getMember() {
 
   const { data: member, error } = await database
     .from("members")
-    .select("*, roles(permissions), positions(extra_permissions)")
+    .select("*, roles(permissions, rank), positions(extra_permissions)")
     .eq("id", data.session.user.id)
     .maybeSingle();
   if (error) {
@@ -41,6 +53,7 @@ async function getMember() {
   }
 
   member.permissions = listPermissions(member);
+  member.oldTerms = await loadOldTerms();
   return member;
 }
 

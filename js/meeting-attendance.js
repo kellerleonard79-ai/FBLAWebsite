@@ -33,6 +33,15 @@ function describeMarkTime(person) {
     { dateStyle: "medium", timeStyle: "short" });
 }
 
+function addMarkButton(cell, person) {
+  // Nobody can change the row of someone who used the QR code.
+  if (person.method !== "QR code") {
+    const button = addButton(cell, "Mark", person.full_name, () => openMarkForm(person));
+    // js/meeting-mark.js uses this id to find the button again.
+    button.id = `mark-${person.member_id}`;
+  }
+}
+
 // The Mark button comes early, so phones show it without scrolling sideways.
 function makeRosterRow(person) {
   const row = document.createElement("tr");
@@ -47,12 +56,9 @@ function makeRosterRow(person) {
   status.style.whiteSpace = "normal";
   status.style.overflowWrap = "normal";
 
-  const buttonCell = addText(row, "td", "");
-  // Nobody can change the row of someone who used the QR code.
-  if (person.method !== "QR code") {
-    const button = addButton(buttonCell, "Mark", person.full_name, () => openMarkForm(person));
-    // js/meeting-mark.js uses this id to find the button again.
-    button.id = `mark-${person.member_id}`;
+  // Old officers do not get this column, because they can only look.
+  if (can("create_meetings")) {
+    addMarkButton(addText(row, "td", ""), person);
   }
 
   addText(row, "td", describeMethod(person));

@@ -49,7 +49,10 @@ async function startBookkeeping() {
     return;
   }
 
-  if (!member.permissions.includes("view_bookkeeping")) {
+  const oldTerm = findOldTerm(member, "view_bookkeeping");
+  if (oldTerm) {
+    showOldAccess(oldTerm, "the bookkeeping records");
+  } else if (!member.permissions.includes("view_bookkeeping")) {
     showOnly(`<h1 class="page-title">Bookkeeping</h1>
       <p role="status">Your role cannot use bookkeeping.</p>`);
     return;

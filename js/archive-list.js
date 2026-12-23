@@ -110,9 +110,11 @@ function makeOpenButton(item) {
   return link;
 }
 
-// The database checks this too. Here it only decides which buttons to show.
+// The database checks this too. Here it only decides which buttons to show. Old
+// officers can still see items above their role now, but cannot change them.
 function canEdit(item) {
   return currentMember.permissions.includes("upload_archives") &&
+    item.roles.rank <= currentMember.roles.rank &&
     (item.added_by === currentMember.id || currentMember.role === "Admin");
 }
 

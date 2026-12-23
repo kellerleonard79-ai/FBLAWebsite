@@ -10,8 +10,8 @@ function askToConfirmWinner(race, result, button) {
   askFirst({
     title: "Confirm this winner?",
     text: `${result.full_name} becomes ${race.position} right away, and gets the role that ` +
-      "comes with it. Anyone else who already has this position keeps it until you change " +
-      "their profile.",
+      "comes with it. If someone else has this position now, their term ends, and their " +
+      "unfinished tasks move to the winner.",
     buttonText: "Confirm winner",
     action: () => database.rpc("confirm_winner", { which_candidate: result.candidate_id }),
     successText: `Success: ${result.full_name} is the winner.`,
@@ -22,7 +22,8 @@ function askToConfirmWinner(race, result, button) {
 function askToUndoWinner(race, result, button) {
   askFirst({
     title: "Undo this winner?",
-    text: `${result.full_name} goes back to the position and role they had before.`,
+    text: `${result.full_name} goes back to the position and role they had before. ` +
+      `If someone else was ${race.position} before, they get it back.`,
     buttonText: "Undo winner",
     action: () => database.rpc("undo_winner", { which_race: race.id }),
     successText: "Success: the winner was undone.",

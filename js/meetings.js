@@ -15,6 +15,11 @@ function can(permission) {
   return currentMember.permissions.includes(permission);
 }
 
+// Old officers still see attendance for 4 weeks after their term ends.
+function canSeeAttendance() {
+  return can("create_meetings") || findOldTerm(currentMember, "create_meetings") !== undefined;
+}
+
 async function loadMeetings() {
   const { data, error } = await database
     .from("meetings")
@@ -55,7 +60,14 @@ async function startMeetings() {
     return;
   }
 
+  const oldTerm = findOldTerm(currentMember, "create_meetings");
+  if (oldTerm) {
+    showOldAccess(oldTerm, "the attendance records");
+  }
+
   document.querySelector("#add-meeting").hidden = !can("create_meetings");
+  document.querySelector("#check-in-card").hidden = !can("create_meetings");
+  document.querySelector("#change-heading").hidden = !can("create_meetings");
   document.querySelector("#add-agenda-item").hidden = !can("edit_agendas");
   await loadMeetings();
 }

@@ -331,3 +331,42 @@ select candidates.id, 88, 'Clear plans for spirit week.'
 from public.candidates
 join public.members on members.id = candidates.member_id
 where members.student_number = '900003';
+
+-- Made-up SGA accounts. The Junior Class President is in charge of only one.
+insert into public.sga_accounts (name, link, position, login_name, access_notes) values
+  ('Instagram', 'https://example.com/instagram-login', 'Executive Secretary',
+    'sga@example.com', 'Ask the adviser to add you. The code goes to the SGA phone.'),
+  ('Canva', 'https://example.com/canva-login', 'Executive Vice President',
+    'sga@example.com', 'The president can invite you to the SGA team.'),
+  ('Junior class Instagram', 'https://example.com/junior-instagram-login',
+    'Junior Class President', 'example_juniors', 'Ask the last Junior Class President.');
+
+-- Made-up job guide entries. The first writer left SGA and has no account anymore.
+insert into public.job_guide_entries
+  (position, section, month, body, written_by, writer_name, school_year, added_at)
+select
+  new_entry.position, new_entry.section, new_entry.month, new_entry.body,
+  coalesce(members.id, gen_random_uuid()), new_entry.writer_name, new_entry.school_year,
+  new_entry.added_at::timestamptz
+from (values
+  ('Executive President', 'What the job is', null,
+    'You lead the meetings, and you speak for the students.',
+    null, 'Frankie Former', 2025, '2026-04-20 12:00-05'),
+  ('Executive President', 'What to do each month', 9,
+    E'Plan homecoming week.\nBook the DJ before the month ends.',
+    null, 'Frankie Former', 2025, '2026-04-20 12:05-05'),
+  ('Executive President', 'What to do each month', 1,
+    'Set the date for the spring election.',
+    '900003', 'Emery Executive', 2026, '2026-09-15 12:00-05'),
+  ('Executive President', 'Who to contact', null,
+    'Ask the front office to reserve the gym.',
+    '900003', 'Emery Executive', 2026, '2026-09-15 12:05-05'),
+  ('Executive Treasurer', 'Advice for the next officer', null,
+    'Save every receipt on the day you get it.',
+    '900008', 'Terry Treasurer', 2026, '2026-10-05 12:00-05'),
+  ('Junior Class President', 'What to do each month', 2,
+    'Start selling prom tickets.',
+    '900004', 'Casey Class', 2026, '2026-10-12 12:00-05')
+) as new_entry (position, section, month, body, student_number, writer_name, school_year, added_at)
+-- "left join" keeps the entries whose writer has no account.
+left join public.members on members.student_number = new_entry.student_number;
