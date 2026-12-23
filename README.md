@@ -8,6 +8,7 @@ backend, and Cloudflare Pages hosts the site.
 
 ```text
 index.html            Home page
+404.html              Shown when an address does not exist
 pages/                Other pages
   dashboard.html      Dashboard home, with sample cards
   style-guide.html    Every shared design part, to copy from

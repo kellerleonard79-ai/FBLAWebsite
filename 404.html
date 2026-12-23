@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Cloudflare shows this page when an address does not exist. Links must start
+     with "/", because it can open from any folder. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+</head>
+<body class="public-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <div class="page-content">
+      <h1 class="page-title">Page Not Found</h1>
+      <p>We could not find the page you were looking for.</p>
+      <a class="button" href="/">Go to the home page</a>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+</body>
+</html>
