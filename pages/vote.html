@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Apply and Vote page: where members apply for a position, book an interview, and
+     vote. Admins run the election on elections.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply and Vote</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/election-helpers.js" defer></script>
+  <script src="/js/vote-ballot.js" defer></script>
+  <script src="/js/vote-application.js" defer></script>
+  <script src="/js/vote-interview.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/vote.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their boxes. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+    <h1 class="page-title">Apply and Vote</h1>
+    <p id="election-status" role="status"></p>
+    <p><a href="/pages/candidates.html">See the candidates</a></p>
+
+    <!-- js/vote.js shows only the parts that this member can use right now. tabindex
+         lets the page move keyboard focus to a heading after a change. -->
+    <section class="section" id="ballot-section" hidden>
+      <h2 id="ballot-title" tabindex="-1">Vote</h2>
+      <div id="ballot-message" role="alert"></div>
+      <p id="ballot-status"></p>
+      <form id="ballot-form" novalidate hidden>
+        <p>You can vote once. Your name is never saved with your choices.</p>
+        <!-- js/vote-ballot.js adds one list for each race -->
+        <div id="ballot-races"></div>
+        <button class="button" type="submit">Check my choices</button>
+      </form>
+    </section>
+
+    <section class="section" id="application-section" hidden>
+      <h2 id="application-title" tabindex="-1">Your application</h2>
+      <div id="application-message" role="alert"></div>
+      <p id="application-status"></p>
+
+      <form id="application-form" novalidate hidden>
+        <div class="field">
+          <label for="application-race">Position</label>
+          <!-- js/vote-application.js adds the positions -->
+          <select id="application-race" required
+            aria-describedby="application-race-hint application-race-error"
+            data-error="choose a position."></select>
+          <p class="field-hint" id="application-race-hint"></p>
+          <p class="field-error" id="application-race-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="application-file" id="application-file-label">Endorsement</label>
+          <input id="application-file" type="file" accept=".pdf,.jpg,.jpeg,.png"
+            aria-describedby="application-file-hint application-file-error"
+            data-error="choose a PDF, JPG, or PNG file that is 10 MB or smaller.">
+          <p class="field-hint" id="application-file-hint">A PDF, or a photo of the signed page.
+            10 MB or smaller.</p>
+          <p class="field-error" id="application-file-error"></p>
+        </div>
+
+        <h3>Election rules</h3>
+        <!-- pre-wrap keeps the line breaks that the admin typed -->
+        <p id="application-rules" class="card" style="max-width: none; white-space: pre-wrap"></p>
+        <div class="field">
+          <label class="choice"><input id="application-accept" type="checkbox" required
+            aria-describedby="application-accept-error"
+            data-error="you must accept the rules."> I accept the election rules</label>
+          <p class="field-error" id="application-accept-error"></p>
+        </div>
+        <button class="button" type="submit" id="application-button">Send application</button>
+      </form>
+    </section>
+
+    <section class="section" id="interview-section" hidden>
+      <h2 id="interview-title" tabindex="-1">Your interview</h2>
+      <div id="interview-message" role="alert"></div>
+      <p id="interview-status"></p>
+      <form id="interview-form" novalidate hidden>
+        <div class="field">
+          <label for="interview-time">Open times</label>
+          <!-- js/vote-interview.js adds the open times -->
+          <select id="interview-time" required aria-describedby="interview-time-error"
+            data-error="choose a time."></select>
+          <p class="field-error" id="interview-time-error"></p>
+        </div>
+        <button class="button" type="submit">Book this time</button>
+      </form>
+    </section>
+  </main>
+
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <dialog id="review-dialog" aria-labelledby="review-title" aria-describedby="review-warning">
+    <h2 id="review-title">Check your choices</h2>
+    <ul id="review-list" style="overflow-wrap: anywhere"></ul>
+    <p id="review-warning">You cannot change your vote after you submit it.</p>
+    <form id="review-form">
+      <div id="review-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="review-cancel">Go back</button>
+        <button class="button" type="submit">Submit my vote</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

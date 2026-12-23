@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- Elections page: where admins set up an election, review candidates, and see the
+     results. Members apply and vote on vote.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elections</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/election-helpers.js" defer></script>
+  <script src="/js/election-confirm.js" defer></script>
+  <script src="/js/election-details.js" defer></script>
+  <script src="/js/election-form.js" defer></script>
+  <script src="/js/election-candidates.js" defer></script>
+  <script src="/js/election-score.js" defer></script>
+  <script src="/js/election-races.js" defer></script>
+  <script src="/js/election-interviews.js" defer></script>
+  <script src="/js/election-results.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/elections.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their boxes. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+    <h1 class="page-title" id="elections-title" tabindex="-1">Elections</h1>
+    <p>Set up an election here. Members apply and vote on the
+      <a href="/pages/vote.html">Apply and Vote</a> page.</p>
+    <div id="election-message" role="alert"></div>
+
+    <div class="section">
+      <!-- js/elections.js fills in the list, with the newest election first -->
+      <div class="field" id="choose-election" hidden>
+        <label for="election-choice">Election to show</label>
+        <select id="election-choice"></select>
+      </div>
+      <p id="no-elections" hidden>There are no elections yet.</p>
+      <button class="button" type="button" id="add-election-button"
+        data-opens="election-dialog">Add election</button>
+    </div>
+
+    <!-- Hidden until an election has loaded -->
+    <div id="election-parts" hidden>
+      <section class="section">
+        <!-- tabindex lets the page move keyboard focus here after a change -->
+        <h2 id="details-title" tabindex="-1">Election</h2>
+        <div id="details-message" role="alert"></div>
+        <p>Voting: <span id="voting-status" class="label"></span></p>
+        <p id="election-deadline"></p>
+        <p id="election-changes"></p>
+        <h3>Rules that candidates accept</h3>
+        <!-- pre-wrap keeps the line breaks that the admin typed -->
+        <p id="election-rules" style="white-space: pre-wrap"></p>
+
+        <!-- js/election-details.js shows only the buttons that work right now. The
+             button style would cancel "hidden" on a button, so it goes on the box
+             around each one. -->
+        <div class="button-row">
+          <div id="open-voting-box" hidden>
+            <button class="button" type="button">Open voting</button>
+          </div>
+          <div id="close-voting-box" hidden>
+            <button class="button" type="button">Close voting</button>
+          </div>
+          <div id="edit-election-box" hidden>
+            <button class="button button-secondary" type="button" id="edit-election-button"
+              data-opens="election-dialog">Edit election</button>
+            <button class="button button-secondary" type="button"
+              id="delete-election-button">Delete election</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 id="races-title" tabindex="-1">Races and candidates</h2>
+        <div id="races-message" role="alert"></div>
+        <div id="add-race" hidden>
+          <p><button class="button" type="button" id="add-race-button"
+            data-opens="race-dialog">Add race</button></p>
+        </div>
+        <p id="no-races" hidden>There are no races yet.</p>
+        <!-- js/election-races.js adds one card for each race -->
+        <div id="race-list"></div>
+      </section>
+
+      <section class="section">
+        <h2 id="times-title" tabindex="-1">Interview times</h2>
+        <div id="times-message" role="alert"></div>
+        <p>Candidates choose from the open times.</p>
+        <p><button class="button" type="button" id="add-time-button"
+          data-opens="time-dialog">Add interview time</button></p>
+        <p id="no-times" hidden>There are no interview times yet.</p>
+        <!-- tabindex lets keyboard users scroll a wide table with arrow keys -->
+        <div class="table-box" id="times-table" tabindex="0" role="region"
+          aria-labelledby="times-caption" hidden>
+          <table>
+            <caption id="times-caption">Interview times in this election</caption>
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Booked by</th>
+                <th scope="col">Change</th>
+              </tr>
+            </thead>
+            <tbody id="time-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 id="results-title" tabindex="-1">Results</h2>
+        <div id="results-message" role="alert"></div>
+        <p id="results-status" role="status"></p>
+        <!-- js/election-results.js adds one table for each race -->
+        <div id="results-tables"></div>
+      </section>
+
+      <!-- js/election-results.js shows this to the adviser only -->
+      <section class="section" id="voters-section" hidden>
+        <h2 id="voters-title">Who voted</h2>
+        <p>Only the adviser can see this. It never shows who anyone voted for.</p>
+        <p id="voter-count" role="status"></p>
+        <!-- tabindex lets keyboard users scroll a long list with arrow keys -->
+        <div class="card" tabindex="0" role="region" aria-labelledby="voters-title"
+          style="max-height: 20rem; overflow-y: auto">
+          <ul id="voter-names"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add an election and to edit one -->
+  <dialog id="election-dialog" aria-labelledby="election-dialog-title">
+    <h2 id="election-dialog-title">Add an election</h2>
+    <form id="election-form" novalidate>
+      <div class="field">
+        <label for="election-name">Name</label>
+        <input id="election-name" type="text" required pattern=".*\S.*"
+          aria-describedby="election-name-hint election-name-error" data-error="enter a name.">
+        <p class="field-hint" id="election-name-hint">Such as Spring 2027 officer election.</p>
+        <p class="field-error" id="election-name-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="election-deadline-field">Filing deadline</label>
+        <input id="election-deadline-field" type="datetime-local" required
+          aria-describedby="election-deadline-field-hint election-deadline-field-error"
+          data-error="enter a date and time.">
+        <p class="field-hint" id="election-deadline-field-hint">Nobody can apply after this. Voting
+          cannot open before it.</p>
+        <p class="field-error" id="election-deadline-field-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="election-changes-field">Position changes allowed</label>
+        <input id="election-changes-field" type="number" value="1" required min="0" max="10"
+          aria-describedby="election-changes-field-hint election-changes-field-error"
+          data-error="enter a whole number from 0 to 10.">
+        <p class="field-hint" id="election-changes-field-hint">How many times a candidate can switch
+          to a different position.</p>
+        <p class="field-error" id="election-changes-field-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="election-rules-field">Rules that candidates accept</label>
+        <textarea id="election-rules-field" rows="6" required
+          aria-describedby="election-rules-field-hint election-rules-field-error"
+          data-error="enter the rules."></textarea>
+        <p class="field-hint" id="election-rules-field-hint">Say what the endorsement needs too, such
+          as a teacher's signature.</p>
+        <p class="field-error" id="election-rules-field-error"></p>
+      </div>
+
+      <div id="election-form-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save election</button>
+        <button class="button button-secondary" type="button" id="election-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Used to add a race and to change who votes in one -->
+  <dialog id="race-dialog" aria-labelledby="race-dialog-title">
+    <h2 id="race-dialog-title">Add a race</h2>
+    <form id="race-form" novalidate>
+      <div class="field">
+        <label for="race-position">Position</label>
+        <!-- js/election-races.js adds the positions -->
+        <select id="race-position" required aria-describedby="race-position-error"
+          data-error="choose a position."></select>
+        <p class="field-error" id="race-position-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="race-grade">Who votes in this race</label>
+        <select id="race-grade" required aria-describedby="race-grade-hint race-grade-error"
+          data-error="choose who votes.">
+          <option value="">Choose one</option>
+          <option value="everyone">Everyone</option>
+          <option value="9">Grade 9</option>
+          <option value="10">Grade 10</option>
+          <option value="11">Grade 11</option>
+          <option value="12">Grade 12</option>
+        </select>
+        <p class="field-hint" id="race-grade-hint">Choose the grade that members are in now. In a
+          spring election, 9th graders may vote for next year's sophomore officers.</p>
+        <p class="field-error" id="race-grade-error"></p>
+      </div>
+
+      <div id="race-form-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save race</button>
+        <button class="button button-secondary" type="button" id="race-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="score-dialog" aria-labelledby="score-title">
+    <h2 id="score-title" style="overflow-wrap: anywhere">Interview score</h2>
+    <p>Only admins see this, and it never changes who wins.</p>
+    <form id="score-form" novalidate>
+      <div class="field">
+        <label for="score-number">Score (optional)</label>
+        <input id="score-number" type="number" min="0" max="100"
+          aria-describedby="score-number-hint score-number-error"
+          data-error="enter a whole number from 0 to 100, or leave it empty.">
+        <p class="field-hint" id="score-number-hint">From 0 to 100.</p>
+        <p class="field-error" id="score-number-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="score-notes">Notes (optional)</label>
+        <textarea id="score-notes" rows="4"></textarea>
+      </div>
+
+      <div id="score-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save score</button>
+        <button class="button button-secondary" type="button" id="score-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="time-dialog" aria-labelledby="time-dialog-title">
+    <h2 id="time-dialog-title">Add an interview time</h2>
+    <form id="time-form" novalidate>
+      <div class="field">
+        <label for="time-date">Date</label>
+        <input id="time-date" type="date" required aria-describedby="time-date-error"
+          data-error="enter a date.">
+        <p class="field-error" id="time-date-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="time-start">Start time</label>
+        <input id="time-start" type="time" required aria-describedby="time-start-error"
+          data-error="enter a start time.">
+        <p class="field-error" id="time-start-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="time-end">End time</label>
+        <input id="time-end" type="time" required aria-describedby="time-end-error"
+          data-error="enter a time after the start time.">
+        <p class="field-error" id="time-end-error"></p>
+      </div>
+
+      <div id="time-form-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Add time</button>
+        <button class="button button-secondary" type="button" id="time-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- js/election-confirm.js uses this before every big change -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-text" style="overflow-wrap: anywhere"></p>
+    <form id="confirm-form">
+      <div id="confirm-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="confirm-cancel">Cancel</button>
+        <button class="button" type="submit" id="confirm-button">Yes</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

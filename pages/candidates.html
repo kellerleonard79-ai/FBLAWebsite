@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Candidates page: everyone can see who is running in the election. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidates</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/election-helpers.js" defer></script>
+  <script src="/js/candidates.js" defer></script>
+</head>
+<body class="public-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <!-- The style breaks up very long words, so they stay on the screen. -->
+    <div class="page-content" style="overflow-wrap: anywhere">
+      <h1 class="page-title">Candidates</h1>
+      <div id="candidates-message" role="alert"></div>
+      <p id="candidates-status" role="status"></p>
+      <section class="section" id="candidates-section" hidden>
+        <h2 id="election-name">Election</h2>
+        <!-- js/candidates.js adds one card for each race -->
+        <div id="candidate-list" class="columns"></div>
+      </section>
+    </div>
+  </main>
+
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+</body>
+</html>

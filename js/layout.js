@@ -19,7 +19,8 @@ const dashboardLinks = [
   { text: "Committees", address: "/pages/committees.html", permission: "view_directory" },
   { text: "Assignments", address: "/pages/assignments.html" },
   { text: "Meetings", address: "/pages/meetings.html", permission: "view_meetings" },
-  { text: "Elections", address: "/pages/elections.html", permission: "view_elections" },
+  { text: "Apply and Vote", address: "/pages/vote.html", permission: "view_meetings" },
+  { text: "Elections", address: "/pages/elections.html", permission: "manage_elections" },
   // Homecoming Court has no permission of its own. Only admins manage it.
   { text: "Homecoming Court", address: "/pages/homecoming-court.html", adminOnly: true },
   { text: "Bookkeeping", address: "/pages/bookkeeping.html", permission: "view_bookkeeping" },
