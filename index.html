@@ -11,6 +11,12 @@
        waits for layout.js before showing the page, so the colors do not flash. -->
   <script src="/js/site-config.js" defer></script>
   <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/site-settings.js" defer></script>
+  <script src="/js/home.js" defer></script>
+  <script src="/js/newsletter.js" defer></script>
 </head>
 <body class="public-page home-page">
   <!-- Lets keyboard and screen reader users jump past the menu -->
@@ -45,14 +51,44 @@
       <div class="columns">
         <section class="section">
           <h2>Announcements</h2>
-          <p>There are no announcements yet.</p>
+          <div id="announcements-message" role="alert"></div>
+          <p id="no-announcements" hidden>There are no announcements yet.</p>
+          <!-- js/home.js adds one card for each announcement. The style breaks up
+               very long words, so they stay inside the card. -->
+          <div id="announcement-list" class="columns" style="overflow-wrap: anywhere"></div>
         </section>
 
         <section class="section">
           <h2>Calendar</h2>
-          <p>There are no events yet.</p>
+          <div id="calendar-message" role="alert"></div>
+          <p id="no-calendar" hidden>There are no events yet.</p>
+          <!-- js/home.js fills this in with the link from the Edit Site page -->
+          <div id="calendar-box" hidden>
+            <iframe id="calendar" title="SGA calendar"
+              style="width: 100%; height: 30rem; border: 0"></iframe>
+            <p><a id="calendar-link">Open the full calendar</a></p>
+          </div>
         </section>
       </div>
+
+      <section class="section">
+        <h2>Newsletter</h2>
+        <p>Add your email address to our newsletter list.</p>
+        <!-- novalidate turns off the browser's own pop-ups. js/forms.js shows our
+             messages instead. -->
+        <form id="newsletter-form" novalidate>
+          <div class="field">
+            <label for="newsletter-email">Email</label>
+            <input id="newsletter-email" type="email" autocomplete="email" required
+              maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+              aria-describedby="newsletter-email-error"
+              data-error="enter an email address, such as name@example.com.">
+            <p class="field-error" id="newsletter-email-error"></p>
+          </div>
+          <div id="newsletter-message" role="alert"></div>
+          <button class="button" type="submit">Join the newsletter</button>
+        </form>
+      </section>
     </div>
   </main>
 

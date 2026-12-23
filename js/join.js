@@ -1,4 +1,5 @@
-// Signs up new members on the join page.
+// Signs up new members on the join page. Admins can turn sign-ups off on the Edit
+// Site page. The database also refuses new accounts then, not just this page.
 
 const joinForm = document.querySelector("#join-form");
 const joinMessage = document.querySelector("#join-message");
@@ -20,6 +21,11 @@ function findJoinError(error) {
     "still does not work, ask an SGA officer for help.";
 }
 
+function showClosed() {
+  document.querySelector("#join-start").hidden = true;
+  document.querySelector("#join-closed").hidden = false;
+}
+
 async function signUp() {
   const fields = joinForm.elements;
   const { error } = await database.auth.signUp({
@@ -36,6 +42,14 @@ async function signUp() {
     },
   });
   if (error) {
+    // Sign-ups may have been turned off after this page opened.
+    const settings = await loadSiteSettings();
+    if (settings && !settings.signup_is_open) {
+      showClosed();
+      document.querySelector("#join-closed h2").focus();
+      return true;
+    }
+
     showMessage(joinMessage, "error", findJoinError(error));
     return false;
   }
@@ -46,4 +60,20 @@ async function signUp() {
   return true;
 }
 
+async function startJoinPage() {
+  const settings = await loadSiteSettings();
+  if (!settings) {
+    showMessage(document.querySelector("#load-message"), "error",
+      "Error: this page could not load. Check your internet and reload the page.");
+    return;
+  }
+
+  if (settings.signup_is_open) {
+    document.querySelector("#join-start").hidden = false;
+  } else {
+    showClosed();
+  }
+}
+
 setUpForm(joinForm, joinMessage, signUp);
+startJoinPage();

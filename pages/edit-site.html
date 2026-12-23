@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- Edit Site page: admins change the public pages here without touching code. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Site</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/site-settings.js" defer></script>
+  <script src="/js/edit-site-announcements.js" defer></script>
+  <script src="/js/edit-site-settings.js" defer></script>
+  <script src="/js/edit-site-constitution.js" defer></script>
+  <script src="/js/edit-site-newsletter.js" defer></script>
+  <script src="/js/edit-site-delete.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/edit-site.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title">Edit Site</h1>
+    <p>Change what visitors see on the public pages.</p>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a save or delete -->
+      <h2 id="announcements-title" tabindex="-1">Announcements</h2>
+      <div id="announcements-message" role="alert"></div>
+      <p><button class="button" type="button" id="add-announcement"
+        data-opens="announcement-dialog">Add announcement</button></p>
+      <p id="announcement-count" role="status"></p>
+      <!-- js/edit-site-announcements.js adds one card for each announcement. The
+           style breaks up very long words, so they stay inside the card. -->
+      <div id="announcement-list" class="columns" style="overflow-wrap: anywhere"></div>
+    </section>
+
+    <div id="settings-message" role="alert"></div>
+
+    <!-- js/edit-site-settings.js shows this after the settings load -->
+    <div id="settings" hidden>
+      <section class="section">
+        <h2>Sign-ups</h2>
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="signup-status">New accounts</label>
+            <select id="signup-status" aria-describedby="signup-status-hint signup-status-error">
+              <option value="open">On: anyone can sign up</option>
+              <option value="closed">Off: nobody can sign up</option>
+            </select>
+            <p class="field-hint" id="signup-status-hint">An admin must still approve each new
+              member.</p>
+            <p class="field-error" id="signup-status-error"></p>
+          </div>
+          <div id="signup-message" role="alert"></div>
+          <button class="button" type="submit">Save sign-ups</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>About page</h2>
+        <form id="about-form" novalidate>
+          <div class="field">
+            <label for="about-text">About text</label>
+            <textarea id="about-text" rows="8"></textarea>
+          </div>
+          <div id="about-message" role="alert"></div>
+          <button class="button" type="submit">Save About text</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Constitution</h2>
+        <p id="no-constitution" hidden>There is no constitution on the website yet.</p>
+        <p id="current-constitution" hidden><a id="constitution-link">Open the current
+          constitution</a></p>
+        <form id="constitution-form" novalidate>
+          <div class="field">
+            <label for="constitution-file">New file</label>
+            <input id="constitution-file" type="file" accept=".pdf,.doc,.docx" required
+              aria-describedby="constitution-file-hint constitution-file-error"
+              data-error="choose a PDF or Word file that is 10 MB or smaller.">
+            <p class="field-hint" id="constitution-file-hint">A PDF or Word file, up to 10 MB. It
+              replaces the current file, and everyone can open it.</p>
+            <p class="field-error" id="constitution-file-error"></p>
+          </div>
+          <div id="constitution-message" role="alert"></div>
+          <button class="button" type="submit">Save constitution</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Calendar</h2>
+        <form id="calendar-form" novalidate>
+          <div class="field">
+            <label for="calendar-url">Google Calendar link (optional)</label>
+            <input id="calendar-url" type="url"
+              pattern="https://calendar\.google\.com/calendar/embed\?\S+"
+              aria-describedby="calendar-url-hint calendar-url-error"
+              data-error="enter a link that starts with https://calendar.google.com/calendar/embed?">
+            <p class="field-hint" id="calendar-url-hint">In Google Calendar, open the calendar's
+              settings. Make it public, then copy the "Public URL to this calendar".</p>
+            <p class="field-error" id="calendar-url-error"></p>
+          </div>
+          <div id="calendar-message" role="alert"></div>
+          <button class="button" type="submit">Save calendar</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Contact details</h2>
+        <p>These show on the About page. Leave out any that you do not want to show.</p>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="contact-email">Contact email (optional)</label>
+            <input id="contact-email" type="email" autocomplete="off"
+              pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="contact-email-error"
+              data-error="enter an email address, such as name@example.com.">
+            <p class="field-error" id="contact-email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-address">Address (optional)</label>
+            <input id="contact-address" type="text" autocomplete="off"
+              aria-describedby="contact-address-error">
+            <p class="field-error" id="contact-address-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="instagram-url">Instagram link (optional)</label>
+            <input id="instagram-url" type="url" pattern="https://\S+"
+              aria-describedby="instagram-url-error"
+              data-error="enter a link that starts with https://.">
+            <p class="field-error" id="instagram-url-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="facebook-url">Facebook link (optional)</label>
+            <input id="facebook-url" type="url" pattern="https://\S+"
+              aria-describedby="facebook-url-error"
+              data-error="enter a link that starts with https://.">
+            <p class="field-error" id="facebook-url-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="youtube-url">YouTube link (optional)</label>
+            <input id="youtube-url" type="url" pattern="https://\S+"
+              aria-describedby="youtube-url-error"
+              data-error="enter a link that starts with https://.">
+            <p class="field-error" id="youtube-url-error"></p>
+          </div>
+
+          <div id="contact-message" role="alert"></div>
+          <button class="button" type="submit">Save contact details</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2 id="newsletter-title" tabindex="-1">Newsletter list</h2>
+      <div id="newsletter-message" role="alert"></div>
+      <p id="newsletter-count" role="status"></p>
+      <p><button class="button button-secondary" type="button" id="newsletter-download"
+        disabled>Download CSV</button></p>
+
+      <!-- tabindex lets keyboard users scroll a wide table with arrow keys -->
+      <div class="table-box" id="newsletter-table" tabindex="0" role="region"
+        aria-labelledby="newsletter-caption" hidden>
+        <table>
+          <caption id="newsletter-caption">Newest emails first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Email</th>
+              <th scope="col">Added on</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="newsletter-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add an announcement and to edit one -->
+  <dialog id="announcement-dialog" aria-labelledby="announcement-dialog-title">
+    <h2 id="announcement-dialog-title">Add an announcement</h2>
+    <form id="announcement-form" novalidate>
+      <div class="field">
+        <label for="announcement-title">Title</label>
+        <input id="announcement-title" type="text" required pattern=".*\S.*"
+          aria-describedby="announcement-title-error" data-error="enter a title.">
+        <p class="field-error" id="announcement-title-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="announcement-body">Text</label>
+        <textarea id="announcement-body" rows="6" required
+          aria-describedby="announcement-body-error" data-error="enter some text."></textarea>
+        <p class="field-error" id="announcement-body-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="announcement-status">Who can read it</label>
+        <select id="announcement-status" required aria-describedby="announcement-status-error"
+          data-error="choose who can read it.">
+          <option value="">Choose one</option>
+          <option value="published">Published: everyone</option>
+          <option value="hidden">Hidden: only admins</option>
+        </select>
+        <p class="field-error" id="announcement-status-error"></p>
+      </div>
+
+      <div id="announcement-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit" id="announcement-save">Save announcement</button>
+        <button class="button button-secondary" type="button" id="announcement-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p>You cannot undo this.</p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Keep it</button>
+        <button class="button" type="submit">Delete it</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

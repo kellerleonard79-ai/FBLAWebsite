@@ -73,5 +73,8 @@ function openRoster(committee) {
 // openDialog in js/dialogs.js cannot do this, because each change makes new cards,
 // and the button that opened the pop-up is gone.
 rosterDialog.addEventListener("close", function () {
-  document.getElementById(`members-${openCommitteeId}`).focus();
+  const openButton = document.getElementById(`members-${openCommitteeId}`);
+  // The card is gone if someone else just deleted this committee.
+  const nextFocus = openButton || document.querySelector("#committees-title");
+  nextFocus.focus();
 });

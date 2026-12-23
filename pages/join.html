@@ -14,6 +14,7 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/forms.js" defer></script>
+  <script src="/js/site-settings.js" defer></script>
   <script src="/js/join.js" defer></script>
 </head>
 <body class="public-page">
@@ -28,7 +29,15 @@
     <div class="page-content">
       <h1 class="page-title">Join SGA</h1>
 
-      <div id="join-start" class="section">
+      <div id="load-message" role="alert"></div>
+
+      <!-- js/join.js shows one of these two, because admins can turn sign-ups off -->
+      <div id="join-closed" class="section" hidden>
+        <h2 tabindex="-1">Sign-ups are closed</h2>
+        <p>We are not taking new members on the website right now. Check back later.</p>
+      </div>
+
+      <div id="join-start" class="section" hidden>
         <p>Sign up for a member account. Every question needs an answer.</p>
 
         <!-- novalidate turns off the browser's own pop-ups. js/forms.js shows our

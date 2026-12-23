@@ -132,3 +132,95 @@ from (values
 ) as new_transaction (account_name, type, amount, date, note)
 join public.bookkeeping_accounts on bookkeeping_accounts.name = new_transaction.account_name
 join public.members on members.student_number = '900008';
+
+-- Made-up homecoming court candidates. Voting starts closed.
+insert into public.court_candidates (title, name, sort_order) values
+  ('Count', 'Finn Freshman', 1),
+  ('Count', 'Felix Freshman', 2),
+  ('Countess', 'Faye Freshman', 1),
+  ('Countess', 'Flora Freshman', 2),
+  ('Duke', 'Seth Sophomore', 1),
+  ('Duke', 'Silas Sophomore', 2),
+  ('Duchess', 'Sofia Sophomore', 1),
+  ('Duchess', 'Stella Sophomore', 2),
+  ('Prince', 'Jack Junior', 1),
+  ('Prince', 'Jude Junior', 2),
+  ('Princess', 'Jade Junior', 1),
+  ('Princess', 'June Junior', 2),
+  ('King', 'Sawyer Senior', 1),
+  ('King', 'Spencer Senior', 2),
+  ('Queen', 'Sadie Senior', 1),
+  ('Queen', 'Sierra Senior', 2);
+
+-- Made-up announcements, site settings, and newsletter emails for the public pages.
+insert into public.announcements
+  (title, body, is_published, added_by, added_at, published_at)
+select
+  new_announcement.title, new_announcement.body, new_announcement.is_published,
+  members.id, new_announcement.added_at::timestamptz,
+  case when is_published then new_announcement.added_at::timestamptz end
+from (values
+  ('Spirit week is coming', E'Dress up every day next week!\nMonday is pajama day.', true,
+    '2025-10-06 12:00-05'),
+  ('Food drive', 'Bring cans to the front office before Friday.', true, '2025-11-03 12:00-06'),
+  ('Spring dance plans', 'Do not publish this until the date is final.', false,
+    '2026-01-12 12:00-06')
+) as new_announcement (title, body, is_published, added_at)
+join public.members on members.student_number = '900002';
+
+-- The calendar is Google's public list of United States holidays.
+update public.site_settings set
+  about_text = E'We plan events, share student ideas, and help our school.\n\nEvery student is welcome.',
+  calendar_url = 'https://calendar.google.com/calendar/embed?src=en.usa%23holiday%40group.v.calendar.google.com&ctz=America%2FChicago',
+  contact_email = 'sga@example.com',
+  address = '100 Example Street, Example City',
+  instagram_url = 'https://example.com/instagram';
+
+insert into public.newsletter_emails (email, added_at) values
+  ('parent@example.com', '2025-09-10 12:00-05'),
+  ('neighbor@example.com', '2025-10-02 12:00-05');
+
+-- Made-up meetings. The upcoming one is always a week away.
+insert into public.meetings
+  (title, meeting_date, start_time, end_time, led_by, summary, next_meeting_date)
+values
+  ('November general meeting', '2026-11-10', '15:00', '15:45', 'Emery Executive',
+    'We picked the food drive dates.', '2026-12-08'),
+  ('December general meeting', '2026-12-08', '15:00', '15:40', 'Emery Executive',
+    'We planned the winter dance.', null),
+  ('Spirit week planning', current_date + 7, '15:00', null, 'Casey Class',
+    'Bring your theme ideas. We will vote on one.', null);
+
+insert into public.agenda_items (meeting_id, section, content, status, notes)
+select meetings.id, new_item.section, new_item.content, new_item.status, new_item.notes
+from (values
+  (1, 'December general meeting', 'Opening', 'Call to order', 'Done', ''),
+  (2, 'December general meeting', 'Reports', 'Treasurer''s report', 'Approved', ''),
+  (3, 'December general meeting', 'New Business', 'Winter dance theme', 'Tabled',
+    'We ran out of time.'),
+  (4, 'Spirit week planning', 'Opening', 'Call to order', 'Not started', ''),
+  (5, 'Spirit week planning', 'New Business', 'Vote on the spirit week theme', 'Not started', ''),
+  (6, 'Spirit week planning', 'New Business', 'Choose who makes the posters', 'Not started', ''),
+  (7, 'Spirit week planning', 'Open Floor', 'Questions from members', 'Not started', '')
+) as new_item (place, meeting_title, section, content, status, notes)
+join public.meetings on meetings.title = new_item.meeting_title
+order by new_item.place;
+
+insert into public.attendance (meeting_id, member_id, status, method, marked_by, marked_at)
+select
+  meetings.id, members.id, new_row.status, new_row.method, officers.id,
+  new_row.marked_at::timestamptz
+from (values
+  ('November general meeting', '900003', 'Present', 'QR code', null, '2026-11-10 15:01-06'),
+  ('November general meeting', '900004', 'Present', 'QR code', null, '2026-11-10 15:02-06'),
+  ('November general meeting', '900005', 'Present', 'Officer', '900009', '2026-11-10 15:10-06'),
+  ('November general meeting', '900008', 'Excused absence', 'Officer', '900009', '2026-11-10 15:12-06'),
+  ('December general meeting', '900003', 'Present', 'QR code', null, '2026-12-08 15:00-06'),
+  ('December general meeting', '900008', 'Present', 'QR code', null, '2026-12-08 15:03-06'),
+  ('December general meeting', '900009', 'Present', 'QR code', null, '2026-12-08 15:03-06'),
+  ('December general meeting', '900005', 'Unexcused absence', 'Officer', '900003', '2026-12-08 15:41-06')
+) as new_row (meeting_title, student_number, status, method, officer_number, marked_at)
+join public.meetings on meetings.title = new_row.meeting_title
+join public.members on members.student_number = new_row.student_number
+-- "left join" keeps the rows that no officer marked.
+left join public.members as officers on officers.student_number = new_row.officer_number;

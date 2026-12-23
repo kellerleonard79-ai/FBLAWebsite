@@ -16,7 +16,7 @@ const dashboardLinks = [
   { text: "Dashboard", address: "/pages/dashboard.html" },
   { text: "Archives", address: "/pages/archives.html", permission: "view_archives" },
   { text: "Member Directory", address: "/pages/members.html", permission: "view_directory" },
-  { text: "Committees", address: "/pages/committees.html" },
+  { text: "Committees", address: "/pages/committees.html", permission: "view_directory" },
   { text: "Assignments", address: "/pages/assignments.html" },
   { text: "Meetings", address: "/pages/meetings.html", permission: "view_meetings" },
   { text: "Elections", address: "/pages/elections.html", permission: "view_elections" },
