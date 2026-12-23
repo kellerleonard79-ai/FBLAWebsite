@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Assignments page: officers give out tasks, and members turn in their work. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignments</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/assignment-helpers.js" defer></script>
+  <script src="/js/assignment-list.js" defer></script>
+  <script src="/js/assignment-details.js" defer></script>
+  <script src="/js/assignment-people.js" defer></script>
+  <script src="/js/assignment-form.js" defer></script>
+  <script src="/js/assignment-work.js" defer></script>
+  <script src="/js/assignment-delete.js" defer></script>
+  <!-- Last, because it uses the seven files above. -->
+  <script src="/js/assignments.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their boxes. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+    <h1 class="page-title">Assignments</h1>
+    <p>Tasks for SGA members, and the work they turn in.</p>
+
+    <!-- js/assignments.js shows this to members who may give out tasks -->
+    <div id="add-task" class="section" hidden>
+      <button class="button" type="button" id="add-task-button"
+        data-opens="task-dialog">Add task</button>
+    </div>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a save or delete -->
+      <h2 id="tasks-title" tabindex="-1">Your tasks</h2>
+      <div id="tasks-message" role="alert"></div>
+      <p id="no-own" hidden>You have no tasks to do.</p>
+      <!-- js/assignment-list.js adds one card for each task to these three lists -->
+      <div id="own-list" class="columns"></div>
+    </section>
+
+    <!-- js/assignments.js shows this to members who may give out tasks -->
+    <section class="section" id="other-tasks" hidden>
+      <h2>Other people's tasks</h2>
+      <p id="no-other" hidden>Nobody else has tasks to do.</p>
+      <div id="other-list" class="columns"></div>
+    </section>
+
+    <section class="section">
+      <h2>Finished tasks</h2>
+      <p id="no-finished" hidden>There are no finished tasks.</p>
+      <div id="finished-list" class="columns"></div>
+    </section>
+
+    <!-- js/assignment-details.js shows this after someone presses "People and work" -->
+    <section class="section" id="task-section" hidden>
+      <h2 id="open-task-title" tabindex="-1">Task</h2>
+      <div id="open-task-message" role="alert"></div>
+
+      <h3>People on this task</h3>
+      <p id="no-people" hidden>Nobody is on this task anymore.</p>
+      <ul id="people-list"></ul>
+
+      <h3>Work turned in</h3>
+      <p id="no-work" hidden>Nobody has turned anything in yet.</p>
+      <div id="work-list" class="columns"></div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add a task and to edit one -->
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title" style="overflow-wrap: anywhere">
+    <h2 id="task-dialog-title">Add a task</h2>
+    <form id="task-form" novalidate>
+      <div class="field">
+        <label for="task-title">Title</label>
+        <input id="task-title" type="text" required pattern=".*\S.*"
+          aria-describedby="task-title-error" data-error="enter a title.">
+        <p class="field-error" id="task-title-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="task-description">Description (optional)</label>
+        <textarea id="task-description" rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="task-due">Due date (optional)</label>
+        <input id="task-due" type="date" aria-describedby="task-due-error"
+          data-error="enter a full date, or leave this empty.">
+        <p class="field-error" id="task-due-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="task-who">Who must turn something in?</label>
+        <select id="task-who" aria-describedby="task-who-error">
+          <option value="everyone">Everyone on the task</option>
+          <option value="one">One person is enough</option>
+        </select>
+        <p class="field-error" id="task-who-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="task-committee">Committee (optional)</label>
+        <!-- js/assignment-form.js adds the committees -->
+        <select id="task-committee" aria-describedby="task-committee-hint task-committee-error"></select>
+        <p class="field-hint" id="task-committee-hint">This is only a label. Add the people
+          below.</p>
+        <p class="field-error" id="task-committee-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="task-people">Add people</label>
+        <!-- js/assignment-people.js adds the committees, grades, and members -->
+        <select id="task-people" aria-describedby="task-people-hint task-people-error"></select>
+        <p class="field-hint" id="task-people-hint">Choose a committee, a grade, or one person,
+          then press Add people. You can do this more than once. People who join a committee
+          later are not added.</p>
+        <p class="field-error" id="task-people-error"></p>
+      </div>
+      <p><button class="button button-secondary" type="button" id="add-people-button">Add
+        people</button></p>
+      <p id="people-status" role="status"></p>
+      <ul id="picked-list"></ul>
+
+      <div id="task-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save task</button>
+        <button class="button button-secondary" type="button" id="task-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="work-dialog" aria-labelledby="work-title" style="overflow-wrap: anywhere">
+    <h2 id="work-title">Turn in work</h2>
+    <p id="work-task"></p>
+    <p>Everyone on this task, and every officer, can see what you turn in.</p>
+    <form id="work-form" novalidate>
+      <div class="field">
+        <label for="work-text">Text</label>
+        <textarea id="work-text" rows="5" aria-describedby="work-text-hint"></textarea>
+        <p class="field-hint" id="work-text-hint">You can turn in text, a file, or both.</p>
+      </div>
+
+      <div class="field">
+        <label for="work-file">File</label>
+        <input id="work-file" type="file" aria-describedby="work-file-hint work-file-error">
+        <p class="field-hint" id="work-file-hint">The limit is 20 MB.</p>
+        <p class="field-error" id="work-file-error"></p>
+      </div>
+
+      <div id="work-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Turn in</button>
+        <button class="button button-secondary" type="button" id="work-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- js/assignment-delete.js fills this in for a task or for one person's work -->
+  <dialog id="delete-dialog" aria-labelledby="delete-title" style="overflow-wrap: anywhere">
+    <h2 id="delete-title">Delete this?</h2>
+    <p id="delete-name"></p>
+    <p id="delete-warning"></p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Keep it</button>
+        <button class="button" type="submit">Delete</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
