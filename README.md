@@ -10,7 +10,7 @@ backend, and Cloudflare Pages hosts the site.
 index.html            Home page
 404.html              Shown when an address does not exist
 pages/                Other pages
-  dashboard.html      Dashboard home, with sample cards
+  dashboard.html      Your next meeting, tasks, committees, dues, and the calendar
   style-guide.html    Every shared design part, to copy from
   archives.html       Shared files and links
   assignments.html    Tasks for members, and the work they turn in
@@ -47,7 +47,9 @@ js/
   forgot-password.js  "Forgot password?" pop-up on the login page
   reset-password.js   Choose a new password page
   join.js             Join page
-  home.js             Announcements and calendar on the home page
+  dashboard.js        Dashboard cards
+  home.js             Announcements on the home page
+  calendar.js         Calendar on the home page and the dashboard
   newsletter.js       Newsletter form on the home page
   about.js            About page
   site-settings.js    Loads the settings from the Edit Site page

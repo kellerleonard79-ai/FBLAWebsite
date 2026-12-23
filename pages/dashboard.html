@@ -14,6 +14,15 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/site-settings.js" defer></script>
+  <script src="/js/calendar.js" defer></script>
+  <!-- These three share their date, meeting, and task functions with the dashboard. -->
+  <script src="/js/meeting-helpers.js" defer></script>
+  <script src="/js/meeting-list.js" defer></script>
+  <script src="/js/assignment-list.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/dashboard.js" defer></script>
 </head>
 <body class="dashboard-page">
   <!-- Lets keyboard and screen reader users jump past the menu -->
@@ -22,37 +31,56 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here -->
-  <main id="main-content" tabindex="-1">
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their cards. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
     <h1 class="page-title">Dashboard</h1>
-    <p>These cards are samples. Real information will replace them later.</p>
 
+    <!-- js/dashboard.js fills in the cards. It shows the hidden ones only to members
+         who may use them. -->
     <div class="columns">
-      <section class="card">
+      <section class="card" id="meeting-card" hidden>
         <h2>Next meeting</h2>
-        <p>General meeting<br>Tuesday, January 12, at 3:00 PM</p>
+        <div id="meeting-message" role="alert"></div>
+        <p id="no-meeting" hidden>There are no upcoming meetings yet.</p>
+        <div id="next-meeting"></div>
         <a href="/pages/meetings.html">See all meetings</a>
       </section>
 
       <section class="card">
-        <h2>Assignments</h2>
-        <p>Design the spirit week flyer <span class="label">Due Friday</span></p>
-        <p>Turn in the budget form <span class="label label-error">Overdue</span></p>
+        <h2>Your tasks</h2>
+        <div id="tasks-message" role="alert"></div>
+        <p id="no-tasks" hidden>You have no tasks to do.</p>
+        <ul id="task-list"></ul>
         <a href="/pages/assignments.html">See all assignments</a>
       </section>
 
-      <section class="card">
-        <h2>Committees</h2>
-        <p>You are on the Spirit Committee.</p>
+      <section class="card" id="committees-card" hidden>
+        <h2>Your committees</h2>
+        <div id="committees-message" role="alert"></div>
+        <p id="no-committees" hidden>You are not on a committee yet.</p>
+        <ul id="committee-list"></ul>
         <a href="/pages/committees.html">See all committees</a>
       </section>
 
       <section class="card">
-        <h2>Dues</h2>
-        <p><span class="label label-success">Paid</span></p>
+        <h2>Your dues</h2>
+        <p id="dues"></p>
         <a href="/pages/profile.html">See my profile</a>
       </section>
     </div>
+
+    <section class="card">
+      <h2>Calendar</h2>
+      <div id="calendar-message" role="alert"></div>
+      <p id="no-calendar" hidden>There are no events yet.</p>
+      <!-- js/calendar.js fills this in with the link from the Edit Site page -->
+      <div id="calendar-box" hidden>
+        <iframe id="calendar" title="SGA calendar"
+          style="width: 100%; height: 30rem; border: 0"></iframe>
+        <p><a id="calendar-link">Open the full calendar</a></p>
+      </div>
+    </section>
   </main>
 
   <!-- js/layout.js adds the footer here -->

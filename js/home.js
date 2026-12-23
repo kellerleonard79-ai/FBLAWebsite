@@ -1,9 +1,7 @@
-// Shows the announcements and the calendar on the home page.
+// Shows the announcements on the home page, and starts js/calendar.js.
 //
 // Admins typed this text, so it is only shown with textContent, never innerHTML.
 // That way typed code cannot run.
-
-// ---------- Announcements ----------
 
 function makeAnnouncement(announcement) {
   const card = document.createElement("article");
@@ -40,26 +38,6 @@ async function showAnnouncements() {
 
   document.querySelector("#no-announcements").hidden = data.length > 0;
   document.querySelector("#announcement-list").replaceChildren(...data.map(makeAnnouncement));
-}
-
-// ---------- Calendar ----------
-
-async function showCalendar() {
-  const settings = await loadSiteSettings();
-  if (!settings) {
-    showMessage(document.querySelector("#calendar-message"), "error",
-      "Error: the calendar could not load. Check your internet and reload the page.");
-    return;
-  }
-
-  if (settings.calendar_url === "") {
-    document.querySelector("#no-calendar").hidden = false;
-    return;
-  }
-  // The database only accepts Google Calendar links here.
-  document.querySelector("#calendar").src = settings.calendar_url;
-  document.querySelector("#calendar-link").href = settings.calendar_url;
-  document.querySelector("#calendar-box").hidden = false;
 }
 
 showAnnouncements();
