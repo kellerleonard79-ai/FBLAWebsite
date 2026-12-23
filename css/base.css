@@ -103,8 +103,9 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* The skip link moves focus to main, but main is not a control to outline. */
-main:focus {
+/* The skip link and some forms move focus to these, but they are not controls. */
+main:focus,
+h2:focus {
   outline: none;
 }
 

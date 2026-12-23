@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/join.js" defer></script>
+</head>
+<body class="public-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <div class="page-content">
+      <h1 class="page-title">Join SGA</h1>
+
+      <div id="join-start" class="section">
+        <p>Sign up for a member account. Every question needs an answer.</p>
+
+        <!-- novalidate turns off the browser's own pop-ups. js/forms.js shows our
+             messages instead. -->
+        <form id="join-form" novalidate>
+          <div id="join-message" role="alert"></div>
+
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" type="text" autocomplete="name"
+              required pattern=".*\S.*" aria-describedby="full-name-error"
+              data-error="enter your full name.">
+            <p class="field-error" id="full-name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="student-number">Student number</label>
+            <input id="student-number" type="text" inputmode="numeric" autocomplete="off"
+              required pattern="\s*[0-9]+\s*" aria-describedby="student-number-error"
+              data-error="enter your student number, using numbers only.">
+            <p class="field-error" id="student-number-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="grade">Grade</label>
+            <select id="grade" required aria-describedby="grade-error"
+              data-error="choose your grade.">
+              <option value="">Choose your grade</option>
+              <option value="9">9th grade</option>
+              <option value="10">10th grade</option>
+              <option value="11">11th grade</option>
+              <option value="12">12th grade</option>
+            </select>
+            <p class="field-error" id="grade-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Personal email</label>
+            <input id="email" type="email" autocomplete="email"
+              required aria-describedby="email-hint email-error"
+              data-error="enter an email address, such as name@example.com.">
+            <p class="field-hint" id="email-hint">Use a personal email address, not your school one.</p>
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="new-password"
+              required pattern=".{8,}" aria-describedby="password-hint password-error"
+              data-error="use at least 8 characters.">
+            <p class="field-hint" id="password-hint">Use at least 8 characters.</p>
+            <p class="field-error" id="password-error"></p>
+          </div>
+
+          <button class="button" type="submit">Sign up</button>
+        </form>
+      </div>
+
+      <!-- js/join.js shows this after signing up. tabindex lets the script move
+           focus here, so screen readers read it. -->
+      <div id="join-done" class="section" hidden>
+        <h2 tabindex="-1">Almost done</h2>
+        <ol>
+          <li>Check your email and open the link we sent you.</li>
+          <li>Wait for an admin to approve your account.</li>
+        </ol>
+        <p>No email? Check your spam folder. If you already have an account, you will
+          not get one, so log in instead.</p>
+      </div>
+
+      <p>Already a member? <a href="/pages/login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+</body>
+</html>

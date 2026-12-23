@@ -10,20 +10,21 @@ const publicLinks = [
   { text: "Login", address: "/pages/login.html" },
 ];
 
+// A link with a permission shows only to members who have it. The other links
+// show to every approved member.
 const dashboardLinks = [
   { text: "Dashboard", address: "/pages/dashboard.html" },
-  { text: "Archives", address: "/pages/archives.html" },
-  { text: "Member Directory", address: "/pages/members.html" },
+  { text: "Archives", address: "/pages/archives.html", permission: "view_archives" },
+  { text: "Member Directory", address: "/pages/members.html", permission: "view_directory" },
   { text: "Committees", address: "/pages/committees.html" },
   { text: "Assignments", address: "/pages/assignments.html" },
-  { text: "Meetings", address: "/pages/meetings.html" },
-  { text: "Elections", address: "/pages/elections.html" },
-  { text: "Homecoming Court", address: "/pages/homecoming-court.html" },
-  { text: "Bookkeeping", address: "/pages/bookkeeping.html" },
-  { text: "Edit Site", address: "/pages/edit-site.html" },
+  { text: "Meetings", address: "/pages/meetings.html", permission: "view_meetings" },
+  { text: "Elections", address: "/pages/elections.html", permission: "view_elections" },
+  // Homecoming Court has no permission of its own. Only admins manage it.
+  { text: "Homecoming Court", address: "/pages/homecoming-court.html", adminOnly: true },
+  { text: "Bookkeeping", address: "/pages/bookkeeping.html", permission: "view_bookkeeping" },
+  { text: "Edit Site", address: "/pages/edit-site.html", permission: "edit_site" },
   { text: "My Profile", address: "/pages/profile.html" },
-  // Only goes to the home page for now. Signing out needs the login code.
-  { text: "Sign Out", address: "/" },
 ];
 
 // Cloudflare Pages removes ".html" and "index" from addresses, so we remove
@@ -80,8 +81,10 @@ function addBanner() {
 }
 
 function addMenu() {
+  // A dashboard menu starts empty, so a link the member cannot use never shows.
+  // showDashboardPage fills it in.
   const isDashboard = document.body.classList.contains("dashboard-page");
-  const links = isDashboard ? dashboardLinks : publicLinks;
+  const links = isDashboard ? "" : makeList(publicLinks);
 
   document.querySelector("#site-header").innerHTML = `
     <a class="logo" href="/"
@@ -91,8 +94,38 @@ function addMenu() {
     </a>
     <button class="menu-button button button-secondary" type="button"
       aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" aria-label="Main">${makeList(links)}</nav>
+    <nav id="menu" aria-label="Main">${links}</nav>
   `;
+}
+
+function canUseLink(link, member) {
+  if (link.adminOnly) {
+    return member.role === "Admin";
+  }
+  return !link.permission || member.permissions.includes(link.permission);
+}
+
+function findUsableLinks(member) {
+  return dashboardLinks.filter((link) => canUseLink(link, member));
+}
+
+async function signOut() {
+  // "local" signs out this device only, and it works without internet.
+  await database.auth.signOut({ scope: "local" });
+  location.replace("/");
+}
+
+// js/permissions.js calls this once it knows who is signed in.
+function showDashboardPage(links) {
+  const menu = document.querySelector("#menu");
+  menu.innerHTML = `
+    ${makeList(links)}
+    <button class="sign-out" type="button">Sign Out</button>
+  `;
+  menu.querySelector(".sign-out").addEventListener("click", signOut);
+
+  // The CSS hides the page until it has this class.
+  document.body.classList.add("ready");
 }
 
 function addFooter() {

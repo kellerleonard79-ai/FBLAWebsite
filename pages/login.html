@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/login.js" defer></script>
+  <script src="/js/forgot-password.js" defer></script>
+</head>
+<body class="public-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <div class="page-content">
+      <h1 class="page-title">Login</h1>
+
+      <!-- novalidate turns off the browser's own pop-ups. js/forms.js shows our
+           messages instead. -->
+      <form id="login-form" class="section" novalidate>
+        <div id="login-message" role="alert"></div>
+
+        <div class="field">
+          <label for="student-number">Student number</label>
+          <input id="student-number" type="text" inputmode="numeric" autocomplete="username"
+            required pattern="\s*[0-9]+\s*" aria-describedby="student-number-error"
+            data-error="enter your student number, using numbers only.">
+          <p class="field-error" id="student-number-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password"
+            required aria-describedby="password-error"
+            data-error="enter your password.">
+          <p class="field-error" id="password-error"></p>
+        </div>
+
+        <div class="button-row">
+          <button class="button" type="submit">Log in</button>
+          <button class="button button-secondary" type="button"
+            data-opens="forgot-dialog">Forgot password?</button>
+        </div>
+      </form>
+
+      <p>Not a member yet? <a href="/pages/join.html">Join SGA</a></p>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <dialog id="forgot-dialog" aria-labelledby="forgot-title">
+    <h2 id="forgot-title">Forgot password?</h2>
+    <p>Enter the email you signed up with. We will send you a link to choose a new
+      password.</p>
+    <form id="forgot-form" novalidate>
+      <div id="forgot-message" role="alert"></div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email"
+          required aria-describedby="email-error"
+          data-error="enter an email address, such as name@example.com.">
+        <p class="field-error" id="email-error"></p>
+      </div>
+
+      <div class="button-row">
+        <button class="button" type="submit">Send link</button>
+        <button class="button button-secondary" type="button" id="forgot-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

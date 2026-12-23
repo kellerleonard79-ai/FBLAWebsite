@@ -40,7 +40,8 @@
   list-style: none;
 }
 
-#menu a {
+#menu a,
+.sign-out {
   display: block;
   padding: 0.5rem 0.75rem;
   border-radius: var(--corner);
@@ -49,7 +50,8 @@
   text-decoration: none;
 }
 
-#menu a:hover {
+#menu a:hover,
+.sign-out:hover {
   background: var(--main-light);
   color: var(--main-color);
 }
@@ -138,14 +140,31 @@
 
 /* A line sets Sign Out apart from the page links. */
 .dashboard-page #menu li:last-child {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray-line);
+}
+
+/* Sign Out is a button, because it does something instead of opening a page.
+   These rules make it look like the links above it. */
+.sign-out {
+  width: 100%;
   margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--gray-line);
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .dashboard-page main {
   padding: 2rem;
   background: var(--gray-light);
+}
+
+/* Hides the page until js/permissions.js knows who is signed in. */
+.dashboard-page:not(.ready) main {
+  visibility: hidden;
 }
 
 /* ---------- Page content ---------- */
@@ -292,7 +311,8 @@
     margin-top: 1rem;
   }
 
-  #menu a {
+  #menu a,
+  .sign-out {
     padding: 0.75rem;
   }
 
