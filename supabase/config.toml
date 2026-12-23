@@ -1,0 +1,44 @@
+# Settings for running Supabase on your own computer.
+project_id = "fbla-website"
+
+[db]
+major_version = 17
+
+[auth]
+# Links in emails may only send people back to the website on this computer.
+site_url = "http://localhost:8000"
+additional_redirect_urls = ["http://localhost:8000/**"]
+
+[auth.email]
+# New accounts must open the link in their email first, like on the live project.
+enable_confirmations = true
+
+[local_smtp]
+# Catches every email so none are really sent. Read them at http://localhost:54324
+enabled = true
+
+[auth.rate_limit]
+# Sign-ins allowed every 5 minutes from one internet address. Logins all come
+# through the login function, so everyone at a meeting shares this limit.
+# Supabase counts password sign-ins under this name.
+# The copy on your computer ignores this limit. The live project does not, so
+# change it there too: Authentication > Rate Limits.
+token_refresh = 3000
+
+[functions.login]
+entrypoint = "./functions/login/index.js"
+# People are not signed in yet when they call this, so they have no token.
+verify_jwt = false
+
+# Parts we do not use, turned off to save memory.
+[studio]
+enabled = false
+
+[analytics]
+enabled = false
+
+[realtime]
+enabled = false
+
+[storage.image_transformation]
+enabled = false
