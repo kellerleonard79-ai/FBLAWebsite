@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Job Guides page: what each officer writes down for the next one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Guides</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <!-- This page uses the same small jobs as the Meetings page. -->
+  <script src="/js/meeting-helpers.js" defer></script>
+  <script src="/js/job-guide-list.js" defer></script>
+  <script src="/js/job-guide-form.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/job-guides.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their boxes. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+    <h1 class="page-title">Job Guides</h1>
+    <p>What each officer does, written by the people who did it. Entries stay here for
+      the next officer.</p>
+
+    <!-- js/job-guides.js tells old officers how long they can still use this page -->
+    <div id="old-access" role="status"></div>
+
+    <div id="guides-message" role="alert"></div>
+
+    <!-- js/job-guides.js shows this after the positions load -->
+    <div id="guides" hidden>
+      <div class="field">
+        <label for="guide-position">Choose a guide</label>
+        <!-- js/job-guides.js adds the positions -->
+        <select id="guide-position"></select>
+      </div>
+
+      <section class="section" id="guide" hidden>
+        <!-- tabindex lets the page move keyboard focus here after a save -->
+        <h2 id="guide-title" tabindex="-1">Guide</h2>
+        <!-- Shows only on the guides that this member may add to -->
+        <p id="add-entry"><button class="button" type="button" id="add-button"
+          data-opens="entry-dialog">Add to this guide</button></p>
+        <!-- js/job-guide-list.js adds the four parts of the guide -->
+        <div id="guide-sections"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add an entry and to edit one -->
+  <dialog id="entry-dialog" aria-labelledby="entry-dialog-title">
+    <h2 id="entry-dialog-title">Add to this guide</h2>
+    <p id="entry-guide"></p>
+    <form id="entry-form" novalidate>
+      <div class="field">
+        <label for="entry-section">Part of the guide</label>
+        <!-- js/job-guide-form.js adds the four parts -->
+        <select id="entry-section" aria-describedby="entry-section-error"></select>
+        <p class="field-error" id="entry-section-error"></p>
+      </div>
+
+      <!-- js/job-guide-form.js shows this only for "What to do each month" -->
+      <div class="field" id="month-field">
+        <label for="entry-month">Month</label>
+        <select id="entry-month" required aria-describedby="entry-month-error"
+          data-error="choose a month."></select>
+        <p class="field-error" id="entry-month-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="entry-body">What should the next officer know?</label>
+        <textarea id="entry-body" rows="6" required
+          aria-describedby="entry-body-hint entry-body-error"
+          data-error="write something for the next officer."></textarea>
+        <p class="field-hint" id="entry-body-hint">Every officer can read this, and your name
+          stays on it. Never write a password here.</p>
+        <p class="field-error" id="entry-body-error"></p>
+      </div>
+
+      <div id="entry-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save entry</button>
+        <button class="button button-secondary" type="button" id="entry-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
