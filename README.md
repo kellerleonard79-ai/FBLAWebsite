@@ -13,6 +13,10 @@ pages/                Other pages
   dashboard.html      Dashboard home, with sample cards
   style-guide.html    Every shared design part, to copy from
   archives.html       Shared files and links
+  bookkeeping.html    Accounts, money in, and money out
+  committees.html     Who is on each committee
+  members.html        Member list, and approving sign-ups
+  profile.html        A member's own details, and managing one member
   sources.html        Sources and credits
   join.html           Sign up for an account
   login.html          Log in, or ask for a password reset email
@@ -38,8 +42,31 @@ js/
   archive-form.js     Archives pop-up form to add or edit an item
   archive-save.js     Saves an archive item and uploads its file
   archive-delete.js   Asks before deleting an archive item
-supabase/             Database, file storage rules, login function, made-up
-                      members and archive items, and tests
+  bookkeeping.js      Bookkeeping page: checks permission and reloads after changes
+  bookkeeping-accounts.js      Account cards and balances
+  bookkeeping-transactions.js  Table of one account's transactions
+  bookkeeping-csv.js           Saves the transactions as a CSV file
+  bookkeeping-forms.js         Pop-up forms for accounts and transactions
+  bookkeeping-delete.js        Asks before deleting an account or transaction
+  committees.js       Committees page: loads the committees
+  committee-list.js   Committees cards
+  committee-form.js   Committees pop-up form to add or edit a committee
+  committee-roster.js   Pop-up that shows who is on one committee
+  committee-members.js  Adds and removes members, and chooses the chair
+  committee-delete.js   Asks before deleting a committee
+  members.js          Members page: loads the members
+  member-list.js      Members tables, search, and filters
+  member-approve.js   Pop-up form to approve a sign-up
+  member-export.js    Downloads the members as a CSV file
+  member-delete.js    Asks before deleting an account, on both member pages
+  member-actions.js   Saves changes to other people's accounts
+  profile.js          Profile page: loads one member's details
+  profile-shirt.js    Saves your own shirt size
+  profile-edit.js     Pop-up form to change a member's details
+  profile-password.js Sends a reset email, or sets a temporary password
+supabase/             Database, file storage rules, login function, function for
+                      setting passwords and deleting accounts, made-up
+                      members, archive items, and committees, and tests
 assets/images/        Pictures (example/ is for the made-up school)
 assets/fonts/         Fonts and their licenses
 vendor/               Code from other people, saved so it works offline
@@ -70,7 +97,7 @@ one. You need Colima, Docker, and the Supabase CLI.
 
 After someone adds a new file to `supabase/migrations/`, run
 `supabase db reset --local`. This erases your local changes and puts the made-up
-members and archive items back. If uploading a file then fails, run
+members, archive items, and committees back. If uploading a file then fails, run
 `supabase stop`, then `supabase start`.
 
 ## Run the tests
@@ -78,4 +105,4 @@ members and archive items back. If uploading a file then fails, run
 Start the local Supabase first.
 
 1. Run `supabase test db --local` to test the access rules.
-2. Run `node --test supabase/tests/*.test.js` to test login and file storage.
+2. Run `node --test supabase/tests/*.test.js` to test login, file storage, and managing accounts.

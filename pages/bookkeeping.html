@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- Bookkeeping page: shows SGA's accounts, money in, and money out. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookkeeping</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/bookkeeping-accounts.js" defer></script>
+  <script src="/js/bookkeeping-transactions.js" defer></script>
+  <script src="/js/bookkeeping-csv.js" defer></script>
+  <script src="/js/bookkeeping-forms.js" defer></script>
+  <script src="/js/bookkeeping-delete.js" defer></script>
+  <!-- Last, because it uses the five files above. -->
+  <script src="/js/bookkeeping.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title">Bookkeeping</h1>
+    <p>SGA's accounts, money in, and money out.</p>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a save or delete -->
+      <h2 id="accounts-title" tabindex="-1">Accounts</h2>
+      <div id="accounts-message" role="alert"></div>
+
+      <!-- js/bookkeeping.js shows this to members who may change the records -->
+      <div id="add-account" hidden>
+        <p><button class="button" type="button" id="add-account-button"
+          data-opens="account-dialog">Add account</button></p>
+      </div>
+
+      <p id="account-count" role="status"></p>
+      <!-- js/bookkeeping-accounts.js adds one card for each account. The style
+           breaks up very long words, so they stay inside the card. -->
+      <div id="account-list" class="columns" style="overflow-wrap: anywhere"></div>
+    </section>
+
+    <!-- js/bookkeeping-transactions.js shows this after an account is chosen -->
+    <section class="section" id="transactions-section" hidden>
+      <h2 id="transactions-title" tabindex="-1" style="overflow-wrap: anywhere">Transactions</h2>
+      <div id="transactions-message" role="alert"></div>
+
+      <p id="transaction-count" role="status"></p>
+      <div class="button-row" style="margin-bottom: 1rem">
+        <div id="add-transaction" hidden>
+          <button class="button" type="button" id="add-transaction-button"
+            data-opens="transaction-dialog">Add transaction</button>
+        </div>
+        <button class="button button-secondary" type="button" id="export-button">Export CSV</button>
+      </div>
+
+      <!-- tabindex lets keyboard users scroll a wide table with arrow keys -->
+      <div class="table-box" id="transaction-table" tabindex="0" role="region"
+        aria-labelledby="transaction-caption">
+        <table>
+          <caption id="transaction-caption">Newest transactions first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Type</th>
+              <th scope="col" class="number">Amount</th>
+              <th scope="col">Note</th>
+              <th scope="col">Added by</th>
+              <th scope="col" id="actions-heading" hidden>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add an account and to edit one -->
+  <dialog id="account-dialog" aria-labelledby="account-dialog-title">
+    <h2 id="account-dialog-title">Add an account</h2>
+    <form id="account-form" novalidate>
+      <div class="field">
+        <label for="account-name">Name</label>
+        <input id="account-name" type="text" required pattern=".*\S.*"
+          aria-describedby="account-name-error" data-error="enter a name.">
+        <p class="field-error" id="account-name-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="account-description">Description (optional)</label>
+        <textarea id="account-description" rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="account-balance">Starting balance in dollars</label>
+        <input id="account-balance" type="number" required step="0.01" min="-1000000" max="1000000"
+          aria-describedby="account-balance-hint account-balance-error"
+          data-error="enter an amount up to 1,000,000, with no more than two decimal places.">
+        <p class="field-hint" id="account-balance-hint">What the account had before its first
+          transaction here. Use 0 if it is new.</p>
+        <p class="field-error" id="account-balance-error"></p>
+      </div>
+
+      <div id="account-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save account</button>
+        <button class="button button-secondary" type="button" id="account-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Used to add a transaction and to edit one -->
+  <dialog id="transaction-dialog" aria-labelledby="transaction-dialog-title">
+    <h2 id="transaction-dialog-title">Add a transaction</h2>
+    <form id="transaction-form" novalidate>
+      <div class="field">
+        <label for="transaction-type">Type</label>
+        <select id="transaction-type" required
+          aria-describedby="transaction-type-error" data-error="choose money in or money out.">
+          <option value="">Choose one</option>
+          <option>Money in</option>
+          <option>Money out</option>
+        </select>
+        <p class="field-error" id="transaction-type-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="transaction-amount">Amount in dollars</label>
+        <input id="transaction-amount" type="number" required step="0.01" min="0.01" max="1000000"
+          aria-describedby="transaction-amount-hint transaction-amount-error"
+          data-error="enter an amount from 0.01 to 1,000,000, with no more than two decimal places.">
+        <p class="field-hint" id="transaction-amount-hint">Such as 12.50. Do not use a minus sign
+          for money out.</p>
+        <p class="field-error" id="transaction-amount-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="transaction-date">Date</label>
+        <input id="transaction-date" type="date" required
+          aria-describedby="transaction-date-error" data-error="enter a date.">
+        <p class="field-error" id="transaction-date-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="transaction-note">Note (optional)</label>
+        <textarea id="transaction-note" rows="3"></textarea>
+      </div>
+
+      <div id="transaction-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save transaction</button>
+        <button class="button button-secondary" type="button" id="transaction-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Used to delete an account and to delete a transaction -->
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Delete?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-warning"></p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
+        <button class="button" type="submit">Delete</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
