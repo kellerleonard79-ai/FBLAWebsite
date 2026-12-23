@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- SGA Accounts page: lists the accounts SGA has, and how to get into each one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SGA Accounts</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/old-access.js" defer></script>
+  <script src="/js/account-list.js" defer></script>
+  <script src="/js/account-form.js" defer></script>
+  <script src="/js/account-delete.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/accounts.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their cards. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+    <h1 class="page-title">SGA Accounts</h1>
+    <p>The accounts SGA uses, who is in charge of each one, and how to get access. Passwords
+      are never kept here.</p>
+
+    <!-- js/old-access.js fills this in for officers whose term just ended -->
+    <div id="old-access" role="status"></div>
+
+    <!-- js/accounts.js shows this to people who may change the list -->
+    <div id="add-account" class="section" hidden>
+      <button class="button" type="button" id="add-button" data-opens="account-dialog">Add account</button>
+    </div>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a save or delete -->
+      <h2 id="accounts-title" tabindex="-1">Accounts</h2>
+      <div id="accounts-message" role="alert"></div>
+      <p id="no-accounts" hidden></p>
+      <!-- js/account-list.js adds one card for each account -->
+      <div id="account-list" class="columns"></div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add an account and to edit one -->
+  <dialog id="account-dialog" aria-labelledby="account-dialog-title">
+    <h2 id="account-dialog-title">Add an account</h2>
+    <p class="message"><strong>Never type a password here.</strong> This list only says who to
+      ask and how to get access.</p>
+    <form id="account-form" novalidate>
+      <div class="field">
+        <label for="account-name">Account name</label>
+        <input id="account-name" type="text" required pattern=".*\S.*"
+          aria-describedby="account-name-hint account-name-error"
+          data-error="enter a name.">
+        <p class="field-hint" id="account-name-hint">Such as Instagram or Canva.</p>
+        <p class="field-error" id="account-name-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="account-link">Link</label>
+        <input id="account-link" type="url" required pattern="https://\S+"
+          aria-describedby="account-link-hint account-link-error"
+          data-error="enter a link that starts with https://.">
+        <p class="field-hint" id="account-link-hint">Where people log in. It must start with
+          https://.</p>
+        <p class="field-error" id="account-link-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="account-position">Position in charge</label>
+        <!-- js/account-form.js adds the positions -->
+        <select id="account-position" required
+          aria-describedby="account-position-hint account-position-error"
+          data-error="choose a position.">
+          <option value="">Choose a position</option>
+        </select>
+        <p class="field-hint" id="account-position-hint">A class officer sees only the accounts
+          their position is in charge of.</p>
+        <p class="field-error" id="account-position-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="account-login">Login email or username</label>
+        <!-- autocomplete is off, so the browser does not fill in a person's own email -->
+        <input id="account-login" type="text" required pattern=".*\S.*" autocomplete="off"
+          autocapitalize="none" spellcheck="false"
+          aria-describedby="account-login-error"
+          data-error="enter an email or username.">
+        <p class="field-error" id="account-login-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="account-notes">How to get access</label>
+        <textarea id="account-notes" rows="4" required
+          aria-describedby="account-notes-hint account-notes-error"
+          data-error="explain how to get access."></textarea>
+        <p class="field-hint" id="account-notes-hint">Such as who to ask. Do not type the
+          password.</p>
+        <p class="field-error" id="account-notes-error"></p>
+      </div>
+
+      <div id="account-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit" id="account-save">Save account</button>
+        <button class="button button-secondary" type="button" id="account-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this account?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p>This only removes it from this list. The real account stays open. You cannot undo
+      this.</p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Keep account</button>
+        <button class="button" type="submit">Delete account</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

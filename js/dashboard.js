@@ -119,6 +119,8 @@ async function showOwnCommittees() {
 // ---------- Dues ----------
 
 function showDues() {
+  document.querySelector("#dues-card").hidden = false;
+
   const line = document.querySelector("#dues");
   if (currentMember.dues_paid) {
     addLabel(line, "Paid", "label-success");
@@ -143,9 +145,12 @@ async function startDashboard() {
   if (can("view_directory")) {
     showOwnCommittees();
   }
-  // Every approved member can use these three.
+  // The adviser is not a student, so they do not pay dues.
+  if (!currentMember.is_adviser) {
+    showDues();
+  }
+  // Every approved member can use these two.
   showOwnTasks();
-  showDues();
   showCalendar();
 }
 
