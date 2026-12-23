@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- Homecoming Court page: where admins run the voting and see the results.
+     Students vote on homecoming-vote.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homecoming Court</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/court-voting.js" defer></script>
+  <script src="/js/court-candidates.js" defer></script>
+  <script src="/js/court-candidate-form.js" defer></script>
+  <script src="/js/court-results.js" defer></script>
+  <script src="/js/court-confirm.js" defer></script>
+  <!-- Last, because it uses the five files above. -->
+  <script src="/js/homecoming-court.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title">Homecoming Court</h1>
+    <p>Each grade votes for its own court.</p>
+    <div id="court-message" role="alert"></div>
+
+    <section class="section">
+      <!-- tabindex lets the page move keyboard focus here after a change -->
+      <h2 id="voting-title" tabindex="-1">Voting</h2>
+      <p>Voting is <span id="voting-status" class="label">loading</span></p>
+
+      <!-- js/court-voting.js shows this if a grade cannot vote yet -->
+      <div id="empty-lists" class="message message-error" hidden></div>
+
+      <!-- js/court-voting.js shows this while voting is open -->
+      <div id="open-voting" hidden>
+        <p>Voting code: <strong id="voting-code" style="font-size: 1.5rem"></strong></p>
+        <ol>
+          <li>On the voting laptop, sign out of this site.</li>
+          <li>Open the <a href="/pages/homecoming-vote.html">voting page</a> there, and type the code
+            once.</li>
+          <li>Stay with the laptop, and do not share the code. Anyone who has it can vote.</li>
+        </ol>
+      </div>
+
+      <!-- js/court-voting.js shows one of these. The button style would cancel
+           "hidden" on a button, so it goes on the box around each one. -->
+      <div id="open-box" hidden>
+        <button class="button" type="button" id="open-button">Open voting</button>
+      </div>
+      <div id="close-box" hidden>
+        <button class="button" type="button" id="close-button">Close voting</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 id="candidates-title" tabindex="-1">Candidates</h2>
+      <p><button class="button" type="button" id="add-button"
+        data-opens="candidate-dialog">Add candidate</button></p>
+      <!-- js/court-candidates.js adds one card for each title. The style breaks up
+           very long names, so they stay inside the card. -->
+      <div id="candidate-lists" class="columns" style="overflow-wrap: anywhere"></div>
+    </section>
+
+    <section class="section">
+      <h2 id="results-title" tabindex="-1">Results</h2>
+      <p id="results-status" role="status"></p>
+      <!-- js/court-results.js adds one table for each grade -->
+      <div id="results-tables"></div>
+      <div id="clear-box" hidden>
+        <button class="button button-secondary" type="button" id="clear-button">Clear all votes</button>
+      </div>
+    </section>
+
+    <!-- js/court-results.js shows this to the adviser only -->
+    <section class="section" id="voters-section" hidden>
+      <h2>Numbers that voted</h2>
+      <p>Only the adviser can see this. It never shows who anyone voted for.</p>
+      <p id="voter-count" role="status"></p>
+      <!-- tabindex lets keyboard users scroll a long list with arrow keys -->
+      <p id="voter-numbers" class="card" tabindex="0" role="region" aria-label="Numbers that voted"
+        style="max-width: none; max-height: 20rem; overflow-y: auto"></p>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- Used to add a candidate and to edit one -->
+  <dialog id="candidate-dialog" aria-labelledby="candidate-dialog-title">
+    <h2 id="candidate-dialog-title">Add a candidate</h2>
+    <form id="candidate-form" novalidate>
+      <div class="field">
+        <label for="candidate-name">Name</label>
+        <input id="candidate-name" type="text" autocomplete="off" required pattern=".*\S.*"
+          aria-describedby="candidate-name-error" data-error="enter a name.">
+        <p class="field-error" id="candidate-name-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="candidate-title">List</label>
+        <!-- js/court-candidate-form.js adds the eight lists -->
+        <select id="candidate-title" required
+          aria-describedby="candidate-title-error" data-error="choose a list.">
+          <option value="">Choose one</option>
+        </select>
+        <p class="field-error" id="candidate-title-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="candidate-order">Place on the list</label>
+        <input id="candidate-order" type="number" required step="1" min="1" max="100"
+          aria-describedby="candidate-order-hint candidate-order-error"
+          data-error="enter a whole number from 1 to 100.">
+        <p class="field-hint" id="candidate-order-hint">1 is first. Candidates with the same number
+          are in ABC order.</p>
+        <p class="field-error" id="candidate-order-error"></p>
+      </div>
+
+      <p id="candidate-votes-note">Votes already cast keep the old name and list.</p>
+
+      <div id="candidate-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save candidate</button>
+        <button class="button button-secondary" type="button" id="candidate-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Used to remove a candidate and to clear the votes -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-text" style="overflow-wrap: anywhere"></p>
+    <form id="confirm-form">
+      <div id="confirm-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="confirm-cancel">Cancel</button>
+        <button class="button" type="submit" id="confirm-button">Remove</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

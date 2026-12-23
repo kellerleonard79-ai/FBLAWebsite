@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- Voting page for Homecoming Court. Students use it on one laptop, with someone
+     watching. Nobody logs in. Admins open the voting on homecoming-court.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homecoming Vote</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/court-ballot.js" defer></script>
+  <!-- Last, because it uses the file above. -->
+  <script src="/js/homecoming-vote.js" defer></script>
+</head>
+<body class="public-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <div class="page-content">
+      <h1 class="page-title">Homecoming Vote</h1>
+      <div id="vote-message" role="alert"></div>
+
+      <!-- js/homecoming-vote.js shows one of these four steps at a time. tabindex
+           lets it move keyboard focus to the heading of each step. autocomplete is
+           off so the next student never sees an earlier student's answers. -->
+      <section class="section" id="code-step" hidden>
+        <h2 tabindex="-1">Start the voting laptop</h2>
+        <p>An admin gets the voting code when they open voting. You only need to type it once.</p>
+        <form id="code-form" novalidate autocomplete="off">
+          <div class="field">
+            <label for="voting-code">Voting code</label>
+            <input id="voting-code" type="text" autocomplete="off" autocapitalize="characters"
+              spellcheck="false" required pattern=".*\S.*" aria-describedby="voting-code-error"
+              data-error="enter the voting code.">
+            <p class="field-error" id="voting-code-error"></p>
+          </div>
+          <button class="button" type="submit">Start</button>
+        </form>
+      </section>
+
+      <section class="section" id="number-step" hidden>
+        <h2 tabindex="-1">Who is voting?</h2>
+        <p>You can vote once. Your student number is never saved with your vote.</p>
+        <form id="number-form" novalidate autocomplete="off">
+          <div class="field">
+            <label for="student-number">Student number</label>
+            <input id="student-number" type="text" inputmode="numeric" autocomplete="off"
+              required pattern="\s*[0-9]{6}\s*" aria-describedby="student-number-error"
+              data-error="enter your 6-digit student number, using numbers only.">
+            <p class="field-error" id="student-number-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="grade">Grade</label>
+            <select id="grade" required aria-describedby="grade-error"
+              data-error="choose your grade.">
+              <option value="">Choose your grade</option>
+              <option value="9">9th grade</option>
+              <option value="10">10th grade</option>
+              <option value="11">11th grade</option>
+              <option value="12">12th grade</option>
+            </select>
+            <p class="field-error" id="grade-error"></p>
+          </div>
+          <button class="button" type="submit">Next</button>
+        </form>
+      </section>
+
+      <section class="section" id="choice-step" hidden>
+        <h2 tabindex="-1">Choose your court</h2>
+        <form id="choice-form" novalidate autocomplete="off">
+          <!-- js/court-ballot.js fills in both labels, such as Count and Countess -->
+          <div class="field">
+            <label for="first-choice" id="first-choice-label">First list</label>
+            <select id="first-choice" required aria-describedby="first-choice-error"
+              data-error="choose one name from this list."></select>
+            <p class="field-error" id="first-choice-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="second-choice" id="second-choice-label">Second list</label>
+            <select id="second-choice" required aria-describedby="second-choice-error"
+              data-error="choose one name from this list."></select>
+            <p class="field-error" id="second-choice-error"></p>
+          </div>
+
+          <div class="button-row">
+            <button class="button" type="submit">Check my choices</button>
+            <button class="button button-secondary" type="button" id="start-over">Start over</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" id="review-step" hidden>
+        <h2 tabindex="-1">Check your choices</h2>
+        <!-- The style breaks up very long names, so they stay on the page. -->
+        <div id="review-list" style="overflow-wrap: anywhere"></div>
+        <p>You cannot change your vote after you submit it.</p>
+        <form id="review-form">
+          <div class="button-row">
+            <button class="button" type="submit">Submit my vote</button>
+            <button class="button button-secondary" type="button" id="go-back">Go back</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+</body>
+</html>
