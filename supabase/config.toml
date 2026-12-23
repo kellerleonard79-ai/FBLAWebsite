@@ -30,6 +30,12 @@ entrypoint = "./functions/login/index.js"
 # People are not signed in yet when they call this, so they have no token.
 verify_jwt = false
 
+[functions.manage-account]
+entrypoint = "./functions/manage-account/index.js"
+# Only signed-in people may call this. The function then checks that they are an
+# admin.
+verify_jwt = true
+
 # Parts we do not use, turned off to save memory.
 [studio]
 enabled = false

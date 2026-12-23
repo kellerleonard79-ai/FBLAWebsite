@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- Profile page: a member's own details. Admins also manage other members here. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/member-actions.js" defer></script>
+  <script src="/js/member-delete.js" defer></script>
+  <script src="/js/profile-shirt.js" defer></script>
+  <script src="/js/profile-edit.js" defer></script>
+  <script src="/js/profile-password.js" defer></script>
+  <!-- After the two files above, so a form is filled in before it opens. -->
+  <script src="/js/dialogs.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/profile.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title" id="profile-title">My Profile</h1>
+    <div id="profile-message" role="alert"></div>
+
+    <!-- js/profile.js shows the parts that this person may use -->
+    <div id="details" class="section" hidden>
+      <!-- tabindex lets keyboard users scroll a wide table with arrow keys -->
+      <div class="table-box" tabindex="0" role="region" aria-label="Details">
+        <table aria-label="Details">
+          <tbody id="detail-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="own-tools" hidden>
+      <p>Other members see only your name, grade, and position. If something here is wrong,
+        ask an admin to fix it.</p>
+
+      <section class="section">
+        <h2>Shirt size</h2>
+        <form id="shirt-form" novalidate>
+          <div class="field">
+            <label for="shirt-size">Your shirt size</label>
+            <select id="shirt-size" required aria-describedby="shirt-size-error"
+              data-error="choose a size.">
+              <option value="">Choose a size</option>
+              <option>XS</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>2XL</option>
+              <option>3XL</option>
+            </select>
+            <p class="field-error" id="shirt-size-error"></p>
+          </div>
+          <div id="shirt-message" role="alert"></div>
+          <button class="button" type="submit">Save shirt size</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Password</h2>
+        <a href="/pages/reset-password.html">Choose a new password</a>
+      </section>
+    </div>
+
+    <section id="admin-tools" class="section" hidden>
+      <h2>Manage this account</h2>
+      <p id="adviser-note" hidden>This is the adviser's account. The website can only send it a
+        password reset email. Make other changes in the Supabase dashboard.</p>
+
+      <form id="email-form">
+        <div id="email-message" role="alert"></div>
+        <p><button class="button button-secondary" type="submit">Send password reset
+          email</button></p>
+      </form>
+
+      <!-- Hidden for the adviser's account -->
+      <div id="change-tools" hidden>
+        <div class="button-row">
+          <button class="button" type="button" id="edit-button" data-opens="edit-dialog">Edit
+            details</button>
+          <button class="button button-secondary" type="button" id="password-button"
+            data-opens="password-dialog">Set temporary password</button>
+          <button class="button button-secondary" type="button" id="delete-button">Delete
+            account</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <h2 id="edit-title">Edit details</h2>
+    <form id="edit-form" novalidate>
+      <div class="field">
+        <label for="edit-name">Full name</label>
+        <input id="edit-name" type="text" autocomplete="off" required pattern=".*\S.*"
+          aria-describedby="edit-name-error" data-error="enter a full name.">
+        <p class="field-error" id="edit-name-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-number">Student number</label>
+        <input id="edit-number" type="text" inputmode="numeric" autocomplete="off"
+          required pattern="\s*[0-9]+\s*" aria-describedby="edit-number-hint edit-number-error"
+          data-error="enter the student number, using numbers only.">
+        <p class="field-hint" id="edit-number-hint">The member logs in with this number.</p>
+        <p class="field-error" id="edit-number-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-grade">Grade</label>
+        <select id="edit-grade" required aria-describedby="edit-grade-hint edit-grade-error"
+          data-error="choose a grade.">
+          <option value="">Choose a grade</option>
+          <option value="9">9th grade</option>
+          <option value="10">10th grade</option>
+          <option value="11">11th grade</option>
+          <option value="12">12th grade</option>
+        </select>
+        <p class="field-hint" id="edit-grade-hint">Grades go up by themselves each August 10.</p>
+        <p class="field-error" id="edit-grade-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-position">Position</label>
+        <!-- js/profile-edit.js adds the positions and roles -->
+        <select id="edit-position" aria-describedby="edit-position-hint edit-position-error">
+          <option value="">None</option>
+        </select>
+        <p class="field-hint" id="edit-position-hint">A new position also gives its role, unless you
+          change the role yourself. Admins stay admins.</p>
+        <p class="field-error" id="edit-position-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-role">Role</label>
+        <select id="edit-role" required aria-describedby="edit-role-error"
+          data-error="choose a role."></select>
+        <p class="field-error" id="edit-role-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-dues">Dues</label>
+        <select id="edit-dues" aria-describedby="edit-dues-error">
+          <option value="not-paid">Not paid</option>
+          <option value="paid">Paid</option>
+        </select>
+        <p class="field-error" id="edit-dues-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-status">Status</label>
+        <select id="edit-status" aria-describedby="edit-status-hint edit-status-error">
+          <option value="pending">Pending</option>
+          <option value="active">Active</option>
+          <option value="graduated">Graduated</option>
+        </select>
+        <p class="field-hint" id="edit-status-hint">Only active members can use the dashboard.</p>
+        <p class="field-error" id="edit-status-error"></p>
+      </div>
+
+      <div id="edit-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Save changes</button>
+        <button class="button button-secondary" type="button" id="edit-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <h2 id="password-title">Set a temporary password</h2>
+    <p>The old password will stop working. Use this only if the member cannot get the reset
+      email.</p>
+    <form id="password-form" novalidate>
+      <div class="field">
+        <label for="temporary-password">Temporary password</label>
+        <!-- Shows the letters, because the admin has to tell the member what it is -->
+        <input id="temporary-password" type="text" autocomplete="off" autocapitalize="none"
+          spellcheck="false" required pattern=".{8,}"
+          aria-describedby="temporary-password-hint temporary-password-error"
+          data-error="use at least 8 characters.">
+        <p class="field-hint" id="temporary-password-hint">Use at least 8 characters.</p>
+        <p class="field-error" id="temporary-password-error"></p>
+      </div>
+
+      <div id="password-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Set password</button>
+        <button class="button button-secondary" type="button" id="password-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this account?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p>The member and their details will be gone. You cannot undo this. For someone who left
+      school, you can change their status to Graduated instead.</p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Keep
+          account</button>
+        <button class="button" type="submit">Delete account</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

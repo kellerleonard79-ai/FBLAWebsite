@@ -75,6 +75,14 @@ async function openDashboardPage() {
     return null;
   }
 
+  if (member.status === "graduated") {
+    showOnly(`<h1 class="page-title">You have graduated</h1>
+      <p role="status">Your account can no longer use the dashboard. If this is a
+      mistake, ask an SGA admin to fix it.</p>`);
+    showDashboardPage([]);
+    return null;
+  }
+
   if (member.status !== "active") {
     showOnly(`<h1 class="page-title">Waiting for approval</h1>
       <p role="status">Your account is waiting for approval. An admin must approve

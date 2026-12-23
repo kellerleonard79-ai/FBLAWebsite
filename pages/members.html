@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- Member Directory: lists the members. Admins also approve sign-ups here. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member Directory</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/member-actions.js" defer></script>
+  <script src="/js/member-list.js" defer></script>
+  <script src="/js/member-approve.js" defer></script>
+  <script src="/js/member-delete.js" defer></script>
+  <script src="/js/member-export.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/members.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-title">Member Directory</h1>
+    <p>Everyone who is in SGA. Search by name, or filter by grade and position.</p>
+    <div id="members-message" role="alert"></div>
+
+    <!-- js/member-list.js shows this to admins when someone is waiting -->
+    <section id="waiting" class="section" hidden>
+      <h2 id="waiting-title">Waiting for approval</h2>
+      <!-- tabindex lets keyboard users scroll a wide table with arrow keys -->
+      <div class="table-box" tabindex="0" role="region" aria-labelledby="waiting-title">
+        <table aria-labelledby="waiting-title">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Student number</th>
+              <th scope="col">Grade</th>
+              <th scope="col">Email</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="waiting-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Search and filter</h2>
+      <form id="filter-form" role="search">
+        <div class="columns">
+          <div class="field">
+            <label for="filter-name">Name</label>
+            <input id="filter-name" type="search">
+          </div>
+
+          <div class="field">
+            <label for="filter-grade">Grade</label>
+            <select id="filter-grade">
+              <option value="">All grades</option>
+              <option value="9">9th grade</option>
+              <option value="10">10th grade</option>
+              <option value="11">11th grade</option>
+              <option value="12">12th grade</option>
+            </select>
+          </div>
+
+          <!-- js/member-list.js adds the other choices -->
+          <div class="field">
+            <label for="filter-position">Position</label>
+            <select id="filter-position"><option value="">All positions</option></select>
+          </div>
+
+          <!-- js/members.js shows the "admin-only" parts to admins -->
+          <div class="field admin-only" hidden>
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+              <option value="">All statuses</option>
+              <option value="active" selected>Active</option>
+              <option value="pending">Pending</option>
+              <option value="graduated">Graduated</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2 id="members-title">Members</h2>
+      <p id="member-count" role="status"></p>
+      <div class="admin-only" hidden>
+        <p>Choose a name to see or change that member. The CSV file has private details, so
+          keep it safe.</p>
+        <p><button class="button button-secondary" type="button" id="export-button">Download
+          these members (CSV)</button></p>
+      </div>
+      <div class="table-box" tabindex="0" role="region" aria-labelledby="members-title">
+        <table aria-labelledby="members-title">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Grade</th>
+              <th scope="col">Position</th>
+              <th scope="col" class="admin-only" hidden>Role</th>
+              <th scope="col" class="admin-only" hidden>Student number</th>
+              <th scope="col" class="admin-only" hidden>Dues</th>
+              <th scope="col" class="admin-only" hidden>Status</th>
+            </tr>
+          </thead>
+          <tbody id="member-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <dialog id="approve-dialog" aria-labelledby="approve-title">
+    <h2 id="approve-title">Approve this member?</h2>
+    <p id="approve-name" style="overflow-wrap: anywhere"></p>
+    <p>Check the student number and grade against the school's records first. They decide
+      who can log in and who votes in each class election.</p>
+    <form id="approve-form" novalidate>
+      <div class="field">
+        <label for="approve-number">Student number</label>
+        <input id="approve-number" type="text" inputmode="numeric" autocomplete="off"
+          required pattern="\s*[0-9]+\s*" aria-describedby="approve-number-error"
+          data-error="enter the student number, using numbers only.">
+        <p class="field-error" id="approve-number-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="approve-grade">Grade</label>
+        <select id="approve-grade" required aria-describedby="approve-grade-error"
+          data-error="choose a grade.">
+          <option value="">Choose a grade</option>
+          <option value="9">9th grade</option>
+          <option value="10">10th grade</option>
+          <option value="11">11th grade</option>
+          <option value="12">12th grade</option>
+        </select>
+        <p class="field-error" id="approve-grade-error"></p>
+      </div>
+
+      <div id="approve-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button" type="submit">Approve member</button>
+        <button class="button button-secondary" type="button" id="approve-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Reject this sign-up?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p>This deletes their account. They can sign up again.</p>
+    <form id="delete-form">
+      <div id="delete-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
+        <button class="button" type="submit">Reject sign-up</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
