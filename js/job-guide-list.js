@@ -20,6 +20,7 @@ function canEdit(entry) {
     (entry.written_by === currentMember.id && entry.position === currentMember.position);
 }
 
+// The Officer Handoff page uses this too.
 function makeEntryCard(entry) {
   const card = document.createElement("article");
   card.className = "card";
@@ -30,7 +31,11 @@ function makeEntryCard(entry) {
   addText(card, "p", entry.body).style.whiteSpace = "pre-wrap";
   addText(card, "p", `Written by ${entry.writer_name}, ` +
     `${entry.school_year}–${entry.school_year + 1} school year`);
+  return card;
+}
 
+function makeEditableCard(entry) {
+  const card = makeEntryCard(entry);
   if (canEdit(entry)) {
     // The first words tell a screen reader user which entry the button is for.
     const place = entry.month ? getMonthName(entry.month) : entry.section;
@@ -61,7 +66,7 @@ function makeSection(name, guideEntries) {
   }
   const list = addText(section, "div", "");
   list.className = "columns";
-  list.append(...found.map(makeEntryCard));
+  list.append(...found.map(makeEditableCard));
   return section;
 }
 

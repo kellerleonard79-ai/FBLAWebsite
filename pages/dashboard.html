@@ -17,10 +17,12 @@
   <script src="/js/forms.js" defer></script>
   <script src="/js/site-settings.js" defer></script>
   <script src="/js/calendar.js" defer></script>
-  <!-- These three share their date, meeting, and task functions with the dashboard. -->
+  <!-- These four share their date, meeting, task, and handoff functions with the
+       dashboard. -->
   <script src="/js/meeting-helpers.js" defer></script>
   <script src="/js/meeting-list.js" defer></script>
   <script src="/js/assignment-list.js" defer></script>
+  <script src="/js/handoff-helpers.js" defer></script>
   <!-- Last, because it uses the files above. -->
   <script src="/js/dashboard.js" defer></script>
 </head>
@@ -39,6 +41,13 @@
     <!-- js/dashboard.js fills in the cards. It shows the hidden ones only to members
          who may use them. -->
     <div class="columns">
+      <section class="card" id="handoff-card" hidden>
+        <h2>Your handoff</h2>
+        <div id="handoff-message" role="alert"></div>
+        <p id="handoff-steps"></p>
+        <a href="/pages/handoff.html">Open my handoff</a>
+      </section>
+
       <section class="card" id="meeting-card" hidden>
         <h2>Next meeting</h2>
         <div id="meeting-message" role="alert"></div>

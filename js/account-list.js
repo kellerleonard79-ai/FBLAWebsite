@@ -28,15 +28,20 @@ function makeOpenLink(account) {
   return link;
 }
 
-function makeCard(account) {
-  const card = document.createElement("article");
-  card.className = "card";
-  addText(card, "h3", account.name);
+// The Officer Handoff page uses this too.
+function addAccountDetails(card, account) {
   addText(card, "p", `Position in charge: ${account.position}`);
   addText(card, "p", `Login: ${account.login_name}`);
   addText(card, "h4", "How to get access");
   // Keeps the new lines that the officer typed.
   addText(card, "p", account.access_notes).style.whiteSpace = "pre-wrap";
+}
+
+function makeCard(account) {
+  const card = document.createElement("article");
+  card.className = "card";
+  addText(card, "h3", account.name);
+  addAccountDetails(card, account);
 
   const buttons = addText(card, "div", "");
   buttons.className = "button-row";

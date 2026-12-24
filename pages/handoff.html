@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Officer Handoff page: helps a new officer take over from the last one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Officer Handoff</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <!-- defer makes a script wait until the page has been read. The browser also
+       waits for layout.js before showing the page, so the colors do not flash. -->
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/permissions.js" defer></script>
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <!-- These share their job guide, archive, task, and account functions with this page.
+       member-actions.js saves a new position, and election-confirm.js asks first. -->
+  <script src="/js/meeting-helpers.js" defer></script>
+  <script src="/js/meeting-links.js" defer></script>
+  <script src="/js/assignment-list.js" defer></script>
+  <script src="/js/job-guide-list.js" defer></script>
+  <script src="/js/account-list.js" defer></script>
+  <script src="/js/member-actions.js" defer></script>
+  <script src="/js/election-confirm.js" defer></script>
+  <script src="/js/handoff-helpers.js" defer></script>
+  <script src="/js/handoff-steps.js" defer></script>
+  <script src="/js/handoff-step-details.js" defer></script>
+  <script src="/js/handoff-old-officer.js" defer></script>
+  <script src="/js/handoff-admin.js" defer></script>
+  <script src="/js/handoff-start.js" defer></script>
+  <!-- Last, because it uses the files above. -->
+  <script src="/js/handoff.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <!-- Lets keyboard and screen reader users jump past the menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- js/layout.js adds the logo and menu here -->
+  <header id="site-header"></header>
+
+  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
+       long words, so they stay inside their boxes. -->
+  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+    <h1 class="page-title">Officer Handoff</h1>
+    <p>Helps each new officer pick up where the last one stopped.</p>
+
+    <div id="handoff-message" role="alert"></div>
+
+    <!-- js/handoff.js shows the parts that this person may use -->
+    <section class="section" id="new-officer" hidden>
+      <h2 id="new-officer-title">Your first steps</h2>
+      <p id="steps-left" role="status"></p>
+      <div id="steps-message" role="alert"></div>
+      <!-- js/handoff-steps.js adds one card for each step -->
+      <div id="step-list"></div>
+    </section>
+
+    <!-- js/handoff-old-officer.js adds a "Before you go" part for each old term -->
+    <div id="old-officer"></div>
+
+    <div id="all-handoffs" hidden>
+      <section class="section">
+        <!-- tabindex lets the page move keyboard focus here after a save -->
+        <h2 id="all-handoffs-title" tabindex="-1">Handoffs this school year</h2>
+        <p id="no-handoffs" hidden>There are no handoffs yet this school year.</p>
+        <!-- js/handoff-admin.js adds one card for each handoff -->
+        <div class="columns" id="handoff-list"></div>
+      </section>
+
+      <section class="section">
+        <h2>Start a handoff</h2>
+        <p>Handoffs start by themselves after an election. Use this when someone gets a
+          position another way.</p>
+        <form id="start-form" novalidate>
+          <div class="field">
+            <label for="start-position">Position</label>
+            <!-- js/handoff-start.js adds the positions and members -->
+            <select id="start-position" required
+              aria-describedby="start-position-hint start-position-error"
+              data-error="choose a position.">
+              <option value="">Choose a position</option>
+            </select>
+            <p class="field-hint" id="start-position-hint">The first person to have a position
+              gets no handoff, because nobody had it before them.</p>
+            <p class="field-error" id="start-position-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="start-member">New officer</label>
+            <select id="start-member" required aria-describedby="start-member-error"
+              data-error="choose the new officer.">
+              <option value="">Choose a member</option>
+            </select>
+            <p class="field-error" id="start-member-error"></p>
+          </div>
+
+          <div id="start-message" role="alert"></div>
+          <button class="button" type="submit">Start handoff</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- js/layout.js adds the footer here -->
+  <footer id="site-footer"></footer>
+
+  <!-- js/election-confirm.js fills this in -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-text" style="overflow-wrap: anywhere"></p>
+    <form id="confirm-form">
+      <div id="confirm-message" role="alert"></div>
+      <div class="button-row">
+        <button class="button button-secondary" type="button" id="confirm-cancel">Cancel</button>
+        <button class="button" type="submit" id="confirm-button">Yes</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

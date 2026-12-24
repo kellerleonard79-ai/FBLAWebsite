@@ -99,6 +99,21 @@ function showOldTerms() {
 
 // ---------- Setup ----------
 
+// The Officer Handoff page links to one guide, with an address like
+// job-guides.html?position=Executive%20Treasurer. Without that, start with the member's
+// own guide.
+function chooseFirstGuide() {
+  const linkedPosition = new URLSearchParams(location.search).get("position");
+  const oldTerm = currentMember.oldTerms[0];
+  positionField.value = linkedPosition || currentMember.position ||
+    (oldTerm && oldTerm.officer_position);
+
+  // Nothing is chosen if that position does not exist, so choose the first guide.
+  if (positionField.selectedIndex === -1) {
+    positionField.selectedIndex = 0;
+  }
+}
+
 async function startGuides() {
   currentMember = await memberReady;
   if (!currentMember) {
@@ -122,12 +137,7 @@ async function startGuides() {
     return;
   }
 
-  // Start with the member's own guide. Without one, the first guide stays chosen.
-  const oldTerm = currentMember.oldTerms[0];
-  const ownPosition = currentMember.position || (oldTerm && oldTerm.officer_position);
-  if (ownPosition) {
-    positionField.value = ownPosition;
-  }
+  chooseFirstGuide();
   document.querySelector("#guides").hidden = false;
   await showGuide();
 }

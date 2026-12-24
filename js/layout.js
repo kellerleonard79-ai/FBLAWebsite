@@ -27,6 +27,7 @@ const dashboardLinks = [
   { text: "Bookkeeping", address: "/pages/bookkeeping.html", permission: "view_bookkeeping" },
   { text: "SGA Accounts", address: "/pages/accounts.html", officersOnly: true },
   { text: "Job Guides", address: "/pages/job-guides.html", officersOnly: true },
+  { text: "Officer Handoff", address: "/pages/handoff.html", handoffOnly: true },
   { text: "Edit Site", address: "/pages/edit-site.html", permission: "edit_site" },
   { text: "My Profile", address: "/pages/profile.html" },
 ];
@@ -109,6 +110,10 @@ function canUseLink(link, member) {
   if (link.officersOnly) {
     const officerRoles = ["Class Officer", "Executive Officer", "Admin"];
     return officerRoles.includes(member.role) || member.oldTerms.length > 0;
+  }
+  // New officers, old officers, and admins. The adviser has the Admin role.
+  if (link.handoffOnly) {
+    return member.role === "Admin" || member.hasHandoff || member.oldTerms.length > 0;
   }
   return !link.permission ||
     member.permissions.includes(link.permission) ||

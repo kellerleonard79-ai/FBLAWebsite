@@ -37,7 +37,6 @@ from (values
 -- Everyone starts as a pending General Member, so set up the others here.
 -- 900006 and 900011 stay pending.
 update public.members set status = 'active' where student_number not in ('900006', '900011');
-update public.members set status = 'graduated' where student_number = '900012';
 update public.members set role = 'Admin' where student_number in ('900001', '900002');
 update public.members set is_adviser = true where student_number = '900001';
 update public.members set role = 'Applicant' where student_number = '900007';
@@ -47,7 +46,8 @@ update public.members set shirt_size = 'M' where student_number in ('900003', '9
 -- These members get their roles from their positions.
 update public.members set position = 'Executive President' where student_number = '900003';
 update public.members set position = 'Junior Class President' where student_number = '900004';
-update public.members set position = 'Executive Treasurer' where student_number = '900008';
+-- 900012 is treasurer only until the end of this file, where 900008 takes over.
+update public.members set position = 'Executive Treasurer' where student_number = '900012';
 update public.members set position = 'Executive Secretary' where student_number = '900009';
 
 -- Made-up archive items. They are all links, because a file has to be uploaded
@@ -370,3 +370,68 @@ from (values
 ) as new_entry (position, section, month, body, student_number, writer_name, school_year, added_at)
 -- "left join" keeps the entries whose writer has no account.
 left join public.members on members.student_number = new_entry.student_number;
+
+-- A made-up handoff that is partly done. Gray Graduate was the treasurer, and Terry
+-- Treasurer takes over. First, add what Gray leaves behind.
+insert into public.archive_items
+  (added_by, title, description, category, tags, folder, lowest_role, link, added_at)
+select
+  members.id, new_item.title, new_item.description, 'Money', array['budget'],
+  '2026/Treasurer', new_item.lowest_role, new_item.link, '2026-08-28 12:00-05'
+from (values
+  ('Budget from last year', 'What we planned to spend, and what we spent.',
+    'Executive Officer', 'https://example.com/last-budget'),
+  ('Money request form', 'Members fill this in to ask for money.',
+    'General Member', 'https://example.com/money-request')
+) as new_item (title, description, lowest_role, link)
+join public.members on members.student_number = '900012';
+
+insert into public.job_guide_entries
+  (position, section, month, body, written_by, writer_name, school_year, added_at)
+select 'Executive Treasurer', new_entry.section, new_entry.month, new_entry.body,
+  members.id, members.full_name, 2026, '2026-09-10 12:00-05'
+from (values
+  ('What the job is', null, 'You keep track of every dollar that comes in and goes out.'),
+  ('What to do each month', 10, 'Count the homecoming ticket money the same night.')
+) as new_entry (section, month, body)
+join public.members on members.student_number = '900012';
+
+insert into public.sga_accounts (name, link, position, login_name, access_notes) values
+  ('Online store', 'https://example.com/store-login', 'Executive Treasurer',
+    'sga@example.com', 'Ask the adviser to change the phone number for the code.'),
+  ('Ticket sales', 'https://example.com/tickets-login', 'Executive Treasurer',
+    'sga@example.com', 'The adviser can invite you as a manager.');
+
+insert into public.tasks (title, description, due_date, everyone_must_submit, added_by)
+select 'Thank the homecoming sponsors', 'Send a card to each business that gave us money.',
+  current_date + 9, false, members.id
+from public.members where student_number = '900003';
+
+insert into public.task_people (task_id, member_id)
+select tasks.id, members.id
+from public.tasks
+join public.members on members.student_number = '900012'
+where tasks.title = 'Thank the homecoming sponsors';
+
+-- These two lines start the handoff and move the task, the same way the website does.
+update public.members set status = 'graduated' where student_number = '900012';
+update public.members set position = 'Executive Treasurer' where student_number = '900008';
+
+-- Pretend it happened in September.
+update public.officer_terms set start_date = '2026-08-10', end_date = '2026-09-14'
+where member_id = (select id from public.members where student_number = '900012');
+update public.officer_terms set start_date = '2026-09-14'
+where member_id = (select id from public.members where student_number = '900008');
+update public.handoffs set started_at = '2026-09-14 12:00-05';
+
+-- Three of the six steps are done.
+insert into public.handoff_steps (handoff_id, step, account_id)
+select handoffs.id, new_step.step, sga_accounts.id
+from (values
+  ('Last officer', null),
+  ('Job guide', null),
+  ('SGA account', 'Online store')
+) as new_step (step, account_name)
+cross join public.handoffs
+-- "left join" keeps the steps that are not about an account.
+left join public.sga_accounts on sga_accounts.name = new_step.account_name;

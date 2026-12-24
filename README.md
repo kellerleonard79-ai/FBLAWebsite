@@ -19,6 +19,7 @@ pages/                Other pages
   candidates.html     Who is running in the election, for everyone
   committees.html     Who is on each committee
   elections.html      Admins run an election here
+  handoff.html        First steps for new officers, and what old officers leave behind
   homecoming-court.html  Admins run the homecoming vote here
   homecoming-vote.html   Students vote here on the voting laptop, without logging in
   job-guides.html     What each officer writes down for the next one
@@ -82,6 +83,13 @@ js/
   job-guides.js       Job Guides page: checks who may use it and shows one guide
   job-guide-list.js   The four parts of a guide, and its entries
   job-guide-form.js   Pop-up form to add or edit an entry
+  handoff.js          Officer Handoff page: shows the parts a person can use
+  handoff-helpers.js      Loads the handoffs, and counts the steps left
+  handoff-steps.js        The new officer's steps, and marking them done
+  handoff-step-details.js   What is inside each step
+  handoff-old-officer.js  "Before you go" list for old officers
+  handoff-admin.js        Every handoff this school year, for admins
+  handoff-start.js        Form to start a handoff
   bookkeeping.js      Bookkeeping page: checks permission and reloads after changes
   bookkeeping-accounts.js      Account cards and balances
   bookkeeping-transactions.js  Table of one account's transactions
@@ -143,7 +151,8 @@ js/
   profile-password.js Sends a reset email, or sets a temporary password
 supabase/             Database, file storage rules, login function, function for
                       setting passwords and deleting accounts, made-up
-                      members, archive items, and committees, and tests
+                      members, archive items, committees, and a
+                      half-done handoff, and tests
 assets/images/        Pictures (example/ is for the made-up school)
 assets/fonts/         Fonts and their licenses
 vendor/               Code from other people, saved so it works offline

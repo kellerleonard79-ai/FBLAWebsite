@@ -1,9 +1,10 @@
-// Shows the next meeting, tasks, committees, dues, and calendar on the dashboard.
+// Shows a new officer's handoff, the next meeting, tasks, committees, dues, and calendar
+// on the dashboard.
 //
 // Members typed some of what this page shows, so this file only uses textContent
 // for it, never innerHTML. That way typed code cannot run.
 
-// js/assignment-list.js uses this too, to find the member's own tasks.
+// js/assignment-list.js and js/handoff-helpers.js use this too.
 let currentMember = null;
 
 // The database checks this too. Here it only decides which cards to show.
@@ -14,6 +15,26 @@ function can(permission) {
 function showLoadError(box, name) {
   showMessage(box, "error",
     `Error: your ${name} could not load. Check your internet and reload the page.`);
+}
+
+// ---------- Handoff ----------
+
+// The card goes away after the last step. The page itself stays in the menu.
+async function showHandoff() {
+  const { data, error } = await loadHandoffs();
+  if (error) {
+    document.querySelector("#handoff-card").hidden = false;
+    showLoadError(document.querySelector("#handoff-message"), "handoff");
+    return;
+  }
+
+  const handoff = findOwnHandoff(data);
+  if (handoff && handoff.steps_done < handoff.steps_total) {
+    document.querySelector("#handoff-card").hidden = false;
+    document.querySelector("#handoff-steps").textContent =
+      `You are the new ${handoff.officer_position}. ` +
+      describeSteps(handoff.steps_total, handoff.steps_done);
+  }
 }
 
 // ---------- Next meeting ----------
@@ -54,21 +75,6 @@ async function showNextMeeting() {
 
 // ---------- Tasks ----------
 
-// When everyone must turn something in, a task can be unfinished because of other
-// people. Members who already did their part have nothing left to do.
-function needsMyWork(task) {
-  return isMine(task) && !isFinished(task) && !hasTurnedIn(task, currentMember.id);
-}
-
-function addTask(list, task) {
-  const item = addText(list, "li", `${task.title} `);
-  if (isOverdue(task)) {
-    addLabel(item, "Overdue", "label-error");
-  }
-  const dueText = task.due_date ? `Due ${formatDate(task.due_date)}` : "No due date";
-  item.append(document.createElement("br"), dueText);
-}
-
 async function showOwnTasks() {
   const { data, error } = await database
     .from("tasks")
@@ -84,7 +90,7 @@ async function showOwnTasks() {
   // The database sends officers every task, so leave out the ones they are not on.
   const ownTasks = data.filter(needsMyWork);
   document.querySelector("#no-tasks").hidden = ownTasks.length > 0;
-  ownTasks.forEach((task) => addTask(document.querySelector("#task-list"), task));
+  ownTasks.forEach((task) => addTaskLine(document.querySelector("#task-list"), task));
 }
 
 // ---------- Committees ----------
@@ -138,6 +144,9 @@ async function startDashboard() {
   }
 
   // Each card loads by itself, so one problem does not stop the others.
+  if (currentMember.hasHandoff) {
+    showHandoff();
+  }
   if (can("view_meetings")) {
     showNextMeeting();
   }

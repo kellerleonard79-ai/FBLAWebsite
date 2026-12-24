@@ -24,6 +24,25 @@ function isMine(task) {
   return task.roster.some((person) => person.member_id === currentMember.id);
 }
 
+// ---------- Short list ----------
+
+// The dashboard and the Officer Handoff page use these two.
+
+// When everyone must turn something in, a task can be unfinished because of other
+// people. Members who already did their part have nothing left to do.
+function needsMyWork(task) {
+  return isMine(task) && !isFinished(task) && !hasTurnedIn(task, currentMember.id);
+}
+
+function addTaskLine(list, task) {
+  const item = addText(list, "li", `${task.title} `);
+  if (isOverdue(task)) {
+    addLabel(item, "Overdue", "label-error");
+  }
+  const dueText = task.due_date ? `Due ${formatDate(task.due_date)}` : "No due date";
+  item.append(document.createElement("br"), dueText);
+}
+
 // ---------- Cards ----------
 
 function addLabel(parent, text, labelClass) {

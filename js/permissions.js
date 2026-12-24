@@ -9,6 +9,8 @@
 //
 // member.oldTerms lists the positions they had in the last 4 weeks. See old_terms in
 // supabase/migrations/012_officer_terms.sql.
+// member.hasHandoff is true for a new officer who took over a position. See has_handoff
+// in supabase/migrations/015_officer_handoffs.sql.
 
 // Follows the same rules as has_permission in the database.
 function listPermissions(member) {
@@ -25,6 +27,14 @@ function listPermissions(member) {
 // Officers can still see their old pages for 4 weeks after their term ends.
 async function loadOldTerms() {
   const { data, error } = await database.rpc("old_terms");
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+async function loadHasHandoff() {
+  const { data, error } = await database.rpc("has_handoff");
   if (error) {
     throw error;
   }
@@ -53,7 +63,8 @@ async function getMember() {
   }
 
   member.permissions = listPermissions(member);
-  member.oldTerms = await loadOldTerms();
+  [member.oldTerms, member.hasHandoff] =
+    await Promise.all([loadOldTerms(), loadHasHandoff()]);
   return member;
 }
 
