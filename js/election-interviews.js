@@ -11,14 +11,10 @@ function makeTimeRow(time) {
   const row = document.createElement("tr");
   const heading = addText(row, "th", describeInterview(time));
   heading.scope = "row";
-  // Lets the time wrap between words, but not in the middle of one.
-  heading.style.whiteSpace = "normal";
-  heading.style.overflowWrap = "normal";
+  heading.className = "wrap-words";
 
   const name = addText(row, "td", time.candidates ? time.candidates.members.full_name : "Open");
-  // Lets long names wrap, so the table does not get very wide.
-  name.style.whiteSpace = "normal";
-  name.style.overflowWrap = "anywhere";
+  name.className = "wrap-cell";
   addButton(addText(row, "td", ""), "Delete", describeInterview(time),
     (button) => askToDeleteTime(time, button));
   return row;

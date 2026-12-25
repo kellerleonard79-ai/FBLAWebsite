@@ -48,9 +48,8 @@
       <p><button class="button" type="button" id="add-announcement"
         data-opens="announcement-dialog">Add announcement</button></p>
       <p id="announcement-count" role="status"></p>
-      <!-- js/edit-site-announcements.js adds one card for each announcement. The
-           style breaks up very long words, so they stay inside the card. -->
-      <div id="announcement-list" class="columns" style="overflow-wrap: anywhere"></div>
+      <!-- js/edit-site-announcements.js adds one card for each announcement -->
+      <div id="announcement-list" class="columns"></div>
     </section>
 
     <div id="settings-message" role="alert"></div>
@@ -115,7 +114,8 @@
             <input id="calendar-url" type="url"
               pattern="https://calendar\.google\.com/calendar/embed\?\S+"
               aria-describedby="calendar-url-hint calendar-url-error"
-              data-error="enter a link that starts with https://calendar.google.com/calendar/embed?">
+              data-error="enter a link that starts with
+                https://calendar.google.com/calendar/embed?">
             <p class="field-hint" id="calendar-url-hint">In Google Calendar, open the calendar's
               settings. Make it public, then copy the "Public URL to this calendar".</p>
             <p class="field-error" id="calendar-url-error"></p>
@@ -234,14 +234,16 @@
       <div id="announcement-message" role="alert"></div>
       <div class="button-row">
         <button class="button" type="submit">Save announcement</button>
-        <button class="button button-secondary" type="button" id="announcement-cancel">Cancel</button>
+        <button class="button button-secondary" type="button"
+          id="announcement-cancel">Cancel</button>
       </div>
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

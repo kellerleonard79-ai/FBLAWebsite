@@ -25,10 +25,9 @@ function makeEntryCard(entry) {
   const card = document.createElement("article");
   card.className = "card";
   if (entry.month) {
-    addText(card, "h4", getMonthName(entry.month)).style.marginTop = "0";
+    addText(card, "h4", getMonthName(entry.month)).className = "card-heading";
   }
-  // Keeps the new lines that the officer typed.
-  addText(card, "p", entry.body).style.whiteSpace = "pre-wrap";
+  addText(card, "p", entry.body).className = "typed-text";
   addText(card, "p", `Written by ${entry.writer_name}, ` +
     `${entry.school_year}–${entry.school_year + 1} school year`);
   return card;

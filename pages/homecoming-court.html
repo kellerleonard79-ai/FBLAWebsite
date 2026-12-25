@@ -50,11 +50,11 @@
 
       <!-- js/court-voting.js shows this while voting is open -->
       <div id="open-voting" hidden>
-        <p>Voting code: <strong id="voting-code" style="font-size: 1.5rem"></strong></p>
+        <p>Voting code: <strong class="voting-code" id="voting-code"></strong></p>
         <ol>
           <li>On the voting laptop, sign out of this site.</li>
-          <li>Open the <a href="/pages/homecoming-vote.html">voting page</a> there, and type the code
-            once.</li>
+          <li>Open the <a href="/pages/homecoming-vote.html">voting page</a> there, and type the
+            code once.</li>
           <li>Stay with the laptop, and do not share the code. Anyone who has it can vote.</li>
         </ol>
       </div>
@@ -73,9 +73,8 @@
       <h2 id="candidates-title" tabindex="-1">Candidates</h2>
       <p><button class="button" type="button" id="add-button"
         data-opens="candidate-dialog">Add candidate</button></p>
-      <!-- js/court-candidates.js adds one card for each title. The style breaks up
-           very long names, so they stay inside the card. -->
-      <div id="candidate-lists" class="columns" style="overflow-wrap: anywhere"></div>
+      <!-- js/court-candidates.js adds one card for each title -->
+      <div id="candidate-lists" class="columns"></div>
     </section>
 
     <section class="section">
@@ -84,7 +83,8 @@
       <!-- js/court-results.js adds one table for each grade -->
       <div id="results-tables"></div>
       <div id="clear-box" hidden>
-        <button class="button button-secondary" type="button" id="clear-button">Clear all votes</button>
+        <button class="button button-secondary" type="button"
+          id="clear-button">Clear all votes</button>
       </div>
     </section>
 
@@ -94,8 +94,8 @@
       <p>Only the adviser can see this. It never shows who anyone voted for.</p>
       <p id="voter-count" role="status"></p>
       <!-- tabindex lets keyboard users scroll a long list with arrow keys -->
-      <p id="voter-numbers" class="card" tabindex="0" role="region" aria-label="Numbers that voted"
-        style="max-width: none; max-height: 20rem; overflow-y: auto"></p>
+      <p id="voter-numbers" class="card scroll-list" tabindex="0" role="region"
+        aria-label="Numbers that voted"></p>
     </section>
   </main>
 
@@ -146,7 +146,7 @@
   <!-- Used to remove a candidate and to clear the votes -->
   <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
     <h2 id="confirm-title">Are you sure?</h2>
-    <p id="confirm-text" style="overflow-wrap: anywhere"></p>
+    <p id="confirm-text"></p>
     <form id="confirm-form">
       <div id="confirm-message" role="alert"></div>
       <div class="button-row">

@@ -63,8 +63,8 @@ async function getMember() {
   }
 
   member.permissions = listPermissions(member);
-  [member.oldTerms, member.hasHandoff] =
-    await Promise.all([loadOldTerms(), loadHasHandoff()]);
+  member.oldTerms = await loadOldTerms();
+  member.hasHandoff = await loadHasHandoff();
   return member;
 }
 
@@ -78,6 +78,20 @@ function goToLogin() {
 // innerHTML is safe here because we wrote all of the text ourselves.
 function showOnly(content) {
   document.querySelector("#main-content").innerHTML = content;
+}
+
+// Tells someone who is signed in why they cannot use the dashboard.
+function showNotActive(member) {
+  if (member.status === "graduated") {
+    showOnly(`<h1 class="page-title">You have graduated</h1>
+      <p role="status">Your account can no longer use the dashboard. If this is a
+      mistake, ask an SGA admin to fix it.</p>`);
+  } else {
+    showOnly(`<h1 class="page-title">Waiting for approval</h1>
+      <p role="status">Your account is waiting for approval. An admin must approve
+      it before you can use the dashboard.</p>`);
+  }
+  showDashboardPage([]);
 }
 
 // Returns the member if they may use the page, or null if they may not.
@@ -99,19 +113,8 @@ async function openDashboardPage() {
     return null;
   }
 
-  if (member.status === "graduated") {
-    showOnly(`<h1 class="page-title">You have graduated</h1>
-      <p role="status">Your account can no longer use the dashboard. If this is a
-      mistake, ask an SGA admin to fix it.</p>`);
-    showDashboardPage([]);
-    return null;
-  }
-
   if (member.status !== "active") {
-    showOnly(`<h1 class="page-title">Waiting for approval</h1>
-      <p role="status">Your account is waiting for approval. An admin must approve
-      it before you can use the dashboard.</p>`);
-    showDashboardPage([]);
+    showNotActive(member);
     return null;
   }
 

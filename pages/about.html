@@ -27,14 +27,13 @@
 
   <!-- tabindex lets the skip link move keyboard focus here -->
   <main id="main-content" tabindex="-1">
-    <!-- js/about.js fills in this page. The style breaks up very long words, so
-         they stay on the screen. -->
-    <div class="page-content" style="overflow-wrap: anywhere">
+    <!-- js/about.js fills in this page -->
+    <div class="page-content">
       <div class="section">
         <h1 class="page-title">About SGA</h1>
         <div id="about-message" role="alert"></div>
-        <!-- pre-line keeps the line breaks that the admin typed -->
-        <p id="about-text" style="white-space: pre-line"></p>
+        <!-- typed-text keeps the line breaks that the admin typed -->
+        <p class="typed-text" id="about-text"></p>
         <div id="constitution" hidden>
           <a class="button" id="constitution-link">Read our constitution</a>
         </div>

@@ -37,7 +37,7 @@ pages/                Other pages
 css/
   base.css            Colors, fonts, headings, links, and focus
   layout.css          Header, sidebar, main area, footer, and phone layout
-  components.css      Buttons, cards, forms, tables, messages, and pop-ups
+  components.css      Buttons, cards, forms, tables, messages, pop-ups, and printing
 js/
   site-config.js      Our school's name, colors, and images
   site-config.example.js  The same file for a made-up school
@@ -139,8 +139,8 @@ js/
   court-results.js      Homecoming results, and which numbers voted
   homecoming-vote.js    Voting page: the voting code, the steps, and saving a vote
   court-ballot.js       Fills in the names on the voting page
-  members.js          Members page: loads the members
-  member-list.js      Members tables, search, and filters
+  members.js          Member Directory page: loads the members
+  member-list.js      Member Directory tables, search, and filters
   member-approve.js   Pop-up form to approve a sign-up
   member-export.js    Downloads the members as a CSV file
   member-delete.js    Asks before deleting an account, on both member pages
@@ -150,10 +150,11 @@ js/
   profile-attendance.js   How many meetings a member attended and missed
   profile-edit.js     Pop-up form to change a member's details
   profile-password.js Sends a reset email, or sets a temporary password
-supabase/             Database, file storage rules, login function, function for
-                      setting passwords and deleting accounts, made-up
-                      members, archive items, committees, and a
-                      half-done handoff, and tests
+supabase/             Database, with made-up members and other test data
+  migrations/         Makes the tables and access rules, one step at a time
+  functions/          Logging in, setting passwords, and deleting accounts
+  tests/              Tests for the access rules and the functions
+  seed.sql            Made-up members and other test data
 assets/images/        Pictures (example/ is for the made-up school)
 assets/fonts/         Fonts and their licenses
 vendor/               Code from other people, saved so it works offline
@@ -184,12 +185,12 @@ one. You need Colima, Docker, and the Supabase CLI.
 
 After someone adds a new file to `supabase/migrations/`, run
 `supabase db reset --local`. This erases your local changes and puts the made-up
-members, archive items, and committees back. If uploading a file then fails, run
+members and other test data back. If uploading a file then fails, run
 `supabase stop`, then `supabase start`.
 
 ## Run the tests
 
-Start the local Supabase first.
+You need Node. Start the local Supabase first.
 
 1. Run `supabase test db --local` to test the access rules.
 2. Run `node --test supabase/tests/*.test.js` to test login, file storage, and managing accounts.

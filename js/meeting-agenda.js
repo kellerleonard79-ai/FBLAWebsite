@@ -31,19 +31,18 @@ function makeAgendaRow(item, itemsInSection) {
   const line = addText(row, "p", `${item.content} `);
   addText(line, "span", item.status).className = "label";
   if (item.notes) {
-    // Keeps the new lines that the officer typed.
-    addText(row, "p", `Notes: ${item.notes}`).style.whiteSpace = "pre-wrap";
+    addText(row, "p", `Notes: ${item.notes}`).className = "typed-text";
   }
   addArchiveItems(row, item);
 
   if (can("edit_agendas")) {
     const buttons = addText(row, "div", "");
-    buttons.className = "button-row";
-    buttons.style.marginBottom = "1rem";
+    buttons.className = "button-row space-medium";
     addMoveButtons(buttons, item, itemsInSection);
     addButton(buttons, "Edit", item.content, (button) => openItemForm(item, button));
+    const archiveButton = addButton(buttons, "Archive items", item.content, () => openLinks(item));
     // js/meeting-links-form.js uses this id to find the button again.
-    addButton(buttons, "Archive items", item.content, () => openLinks(item)).id = `links-${item.id}`;
+    archiveButton.id = `links-${item.id}`;
     addButton(buttons, "Delete", item.content, (button) => askToDeleteAgendaItem(item, button));
   }
   return row;
@@ -59,8 +58,7 @@ function makeAgendaCards() {
     }
 
     const card = document.createElement("div");
-    card.className = "card";
-    card.style.marginBottom = "1rem";
+    card.className = "card space-medium";
     addText(card, "h3", name);
     const list = addText(card, "ol", "");
     itemsInSection.forEach((item) => list.append(makeAgendaRow(item, itemsInSection)));

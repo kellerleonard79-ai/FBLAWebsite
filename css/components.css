@@ -1,4 +1,5 @@
-/* Reusable parts: buttons, cards, forms, tables, labels, messages, pop-ups. */
+/* Reusable parts: buttons, cards, forms, tables, labels, messages, pop-ups, text
+   that people typed, spacing, and printing. */
 
 /* ---------- Buttons ---------- */
 
@@ -55,7 +56,9 @@
 
 /* ---------- Cards ---------- */
 
+/* "max-width: none" lets a paragraph be a card. Other paragraphs stay narrow. */
 .card {
+  max-width: none;
   padding: 1.5rem;
   border: 1px solid var(--gray-line);
   border-radius: var(--corner);
@@ -69,6 +72,11 @@
 /* The last item should not add extra space inside the card. */
 .card > :last-child {
   margin-bottom: 0;
+}
+
+/* A small heading at the top of a card. */
+.card-heading {
+  margin-top: 0;
 }
 
 /* ---------- Forms ---------- */
@@ -99,6 +107,11 @@
   background: var(--white);
   color: var(--text);
   font: inherit;
+}
+
+/* Safari makes drop-down lists too short without this. */
+.field select {
+  height: 2.75rem;
 }
 
 .field input:disabled {
@@ -184,6 +197,41 @@ thead th {
   text-align: right;
 }
 
+/* Lets long text wrap, so the table does not get very wide. */
+.wrap-cell {
+  white-space: normal;
+}
+
+/* The same, but it never breaks in the middle of a word. */
+.wrap-words {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+/* Stops long text from getting squeezed into a very thin column. */
+.wide-cell {
+  min-width: 12rem;
+}
+
+/* The names in the attendance table. Phones have less room there. */
+#roster-rows th {
+  min-width: 7rem;
+}
+
+/* Keeps Edit and Delete side by side in the bookkeeping table. */
+#transaction-rows .button-row {
+  flex-wrap: nowrap;
+}
+
+/* Fits more of the member list on a phone. */
+@media (max-width: 760px) {
+  .phone-table :is(th, td) {
+    padding: 0.75rem 0.5rem;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+}
+
 /* ---------- Status labels ---------- */
 
 .label {
@@ -234,6 +282,11 @@ thead th {
   color: var(--error);
 }
 
+/* The normal link color is hard to tell apart from the message around it. */
+.message a {
+  color: inherit;
+}
+
 /* ---------- Pop-ups ---------- */
 
 dialog {
@@ -247,4 +300,82 @@ dialog {
 
 dialog::backdrop {
   background: rgb(0 0 0 / 60%);
+}
+
+/* ---------- Text and boxes with one job ---------- */
+
+/* Keeps the new lines that a person typed. */
+.typed-text {
+  white-space: pre-wrap;
+}
+
+/* A long list scrolls inside its own box. */
+.scroll-list {
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.calendar {
+  width: 100%;
+  height: 30rem;
+  border: 0;
+}
+
+/* "pixelated" keeps the squares sharp, so phones can read them. */
+.qr-code {
+  display: block;
+  width: 24rem;
+  image-rendering: pixelated;
+}
+
+/* Big, because an admin copies it onto the voting laptop. */
+.voting-code {
+  font-size: 1.5rem;
+}
+
+/* ---------- Space below ---------- */
+
+.space-small {
+  margin-bottom: 0.5rem;
+}
+
+.space-medium {
+  margin-bottom: 1rem;
+}
+
+.space-large {
+  margin-bottom: 1.5rem;
+}
+
+/* The buttons under each name on the Homecoming Court page. */
+#candidate-lists .button-row {
+  margin: 0.25rem 0 1rem;
+}
+
+/* ---------- Printing ---------- */
+
+/* Paper cannot scroll, so tables must fit the page. Menus, buttons, and forms do
+   nothing on paper. */
+@media print {
+  .menu-button,
+  #menu,
+  #site-footer,
+  main button,
+  main form {
+    display: none !important;
+  }
+
+  .table-box {
+    overflow: visible;
+  }
+
+  .table-box table {
+    font-size: 0.75rem;
+  }
+
+  .table-box :is(th, td) {
+    padding: 0.25rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }

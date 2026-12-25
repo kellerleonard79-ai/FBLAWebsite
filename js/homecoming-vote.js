@@ -29,7 +29,8 @@ function clearAnswers() {
   choiceForm.reset();
   clearBallot();
   document.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
-  document.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
+  document.querySelectorAll("[aria-invalid]")
+    .forEach((field) => field.removeAttribute("aria-invalid"));
 }
 
 // P0001 is the database's code for an error message that we wrote ourselves in

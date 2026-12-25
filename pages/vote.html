@@ -34,9 +34,8 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
-       long words, so they stay inside their boxes. -->
-  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
     <h1 class="page-title">Apply and Vote</h1>
     <p id="election-status" role="status"></p>
     <p><a href="/pages/candidates.html">See the candidates</a></p>
@@ -82,8 +81,8 @@
         </div>
 
         <h3>Election rules</h3>
-        <!-- pre-wrap keeps the line breaks that the admin typed -->
-        <p id="application-rules" class="card" style="max-width: none; white-space: pre-wrap"></p>
+        <!-- typed-text keeps the line breaks that the admin typed -->
+        <p id="application-rules" class="card typed-text"></p>
         <div class="field">
           <label class="choice"><input id="application-accept" type="checkbox" required
             aria-describedby="application-accept-error"
@@ -111,13 +110,12 @@
     </section>
   </main>
 
-
   <!-- js/layout.js adds the footer here -->
   <footer id="site-footer"></footer>
 
   <dialog id="review-dialog" aria-labelledby="review-title" aria-describedby="review-warning">
     <h2 id="review-title">Check your choices</h2>
-    <ul id="review-list" style="overflow-wrap: anywhere"></ul>
+    <ul id="review-list"></ul>
     <p id="review-warning">You cannot change your vote after you submit it.</p>
     <form id="review-form">
       <div id="review-message" role="alert"></div>

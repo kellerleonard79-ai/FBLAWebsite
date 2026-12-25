@@ -32,7 +32,7 @@ function makeLinkRow(archiveItem) {
   addText(row, "p", `${archiveItem.title}. Lowest role: ${archiveItem.lowest_role}.`);
   if (canLink(archiveItem)) {
     const removeButton = addButton(row, "Remove", archiveItem.title, () => removeLink(archiveItem));
-    removeButton.style.marginBottom = "1rem";
+    removeButton.classList.add("space-medium");
   }
   return row;
 }

@@ -56,18 +56,17 @@
       </div>
 
       <p id="account-count" role="status"></p>
-      <!-- js/bookkeeping-accounts.js adds one card for each account. The style
-           breaks up very long words, so they stay inside the card. -->
-      <div id="account-list" class="columns" style="overflow-wrap: anywhere"></div>
+      <!-- js/bookkeeping-accounts.js adds one card for each account -->
+      <div id="account-list" class="columns"></div>
     </section>
 
     <!-- js/bookkeeping-transactions.js shows this after an account is chosen -->
     <section class="section" id="transactions-section" hidden>
-      <h2 id="transactions-title" tabindex="-1" style="overflow-wrap: anywhere">Transactions</h2>
+      <h2 id="transactions-title" tabindex="-1">Transactions</h2>
       <div id="transactions-message" role="alert"></div>
 
       <p id="transaction-count" role="status"></p>
-      <div class="button-row" style="margin-bottom: 1rem">
+      <div class="button-row space-medium">
         <div id="add-transaction" hidden>
           <button class="button" type="button" id="add-transaction-button"
             data-opens="transaction-dialog">Add transaction</button>
@@ -152,7 +151,8 @@
         <label for="transaction-amount">Amount in dollars</label>
         <input id="transaction-amount" type="number" required step="0.01" min="0.01" max="1000000"
           aria-describedby="transaction-amount-hint transaction-amount-error"
-          data-error="enter an amount from 0.01 to 1,000,000, with no more than two decimal places.">
+          data-error="enter an amount from 0.01 to 1,000,000, with no more than two decimal
+            places.">
         <p class="field-hint" id="transaction-amount-hint">Such as 12.50. Do not use a minus sign
           for money out.</p>
         <p class="field-error" id="transaction-amount-error"></p>
@@ -173,15 +173,17 @@
       <div id="transaction-message" role="alert"></div>
       <div class="button-row">
         <button class="button" type="submit">Save transaction</button>
-        <button class="button button-secondary" type="button" id="transaction-cancel">Cancel</button>
+        <button class="button button-secondary" type="button"
+          id="transaction-cancel">Cancel</button>
       </div>
     </form>
   </dialog>
 
   <!-- Used to delete an account and to delete a transaction -->
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

@@ -75,19 +75,25 @@ function makeEndorsementPath(file) {
   return `${currentMember.id}/${makeSafeName(file)}`;
 }
 
+// Returns true if it worked.
+async function uploadEndorsement(path, file) {
+  showMessage(applicationMessage, "info", "Uploading the file. This may take a minute.");
+  const { error } = await database.storage.from("endorsements").upload(path, file);
+  if (error) {
+    showMessage(applicationMessage, "error", saveErrorText);
+    return false;
+  }
+  return true;
+}
+
 async function saveApplication() {
   const files = database.storage.from("endorsements");
   const oldPath = application && application.endorsement_path;
   const newFile = endorsementField.files[0];
   const path = newFile ? makeEndorsementPath(newFile) : oldPath;
 
-  if (newFile) {
-    showMessage(applicationMessage, "info", "Uploading the file. This may take a minute.");
-    const { error } = await files.upload(path, newFile);
-    if (error) {
-      showMessage(applicationMessage, "error", saveErrorText);
-      return false;
-    }
+  if (newFile && !(await uploadEndorsement(path, newFile))) {
+    return false;
   }
 
   const { error } = await database.rpc("save_application", {

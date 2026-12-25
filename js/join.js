@@ -26,7 +26,8 @@ function showClosed() {
   document.querySelector("#join-closed").hidden = false;
 }
 
-async function signUp() {
+// Returns the error, or null if it worked.
+async function sendSignUp() {
   const fields = joinForm.elements;
   const { error } = await database.auth.signUp({
     email: fields["email"].value,
@@ -41,6 +42,11 @@ async function signUp() {
       emailRedirectTo: `${location.origin}/pages/login.html`,
     },
   });
+  return error;
+}
+
+async function signUp() {
+  const error = await sendSignUp();
   if (error) {
     // Sign-ups may have been turned off after this page opened.
     const settings = await loadSiteSettings();

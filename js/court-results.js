@@ -10,11 +10,7 @@ function addResultRow(tableBody, result) {
   const row = addText(tableBody, "tr", "");
   addText(row, "td", result.title);
 
-  // Lets a long name wrap, so the table does not get very wide.
-  const name = addText(row, "td", result.name);
-  name.style.whiteSpace = "normal";
-  name.style.overflowWrap = "anywhere";
-
+  addText(row, "td", result.name).className = "wrap-cell";
   addText(row, "td", result.votes).className = "number";
 }
 
@@ -35,13 +31,13 @@ function makeGradeTable(grade, results) {
   titles.filter((courtTitle) => courtTitle.grade === grade).forEach(function (courtTitle) {
     results
       .filter((result) => result.title === courtTitle.title)
+      // If the votes are equal, use ABC order.
       .sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name))
       .forEach((result) => addResultRow(tableBody, result));
   });
 
   const box = document.createElement("div");
-  box.className = "table-box";
-  box.style.marginBottom = "1.5rem";
+  box.className = "table-box space-large";
   box.append(table);
   return box;
 }
@@ -106,7 +102,8 @@ async function loadVoters() {
   const { data, error } = await database.rpc("court_numbers_that_voted");
   list.hidden = true;
   if (error) {
-    count.textContent = "Error: the numbers could not load. Check your internet and reload the page.";
+    count.textContent =
+      "Error: the numbers could not load. Check your internet and reload the page.";
     return;
   }
 

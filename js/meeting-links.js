@@ -28,7 +28,6 @@ function addArchiveItems(row, item) {
 
   addText(row, "p", "From the archives:");
   const buttons = addText(row, "div", "");
-  buttons.className = "button-row";
-  buttons.style.marginBottom = "1rem";
+  buttons.className = "button-row space-medium";
   item.archive_items.forEach((archiveItem) => addOpenButton(buttons, archiveItem, agendaMessage));
 }

@@ -27,7 +27,7 @@ function listDetails(member) {
 function makeDetailRow([name, value]) {
   const row = document.createElement("tr");
   addText(row, "th", name).scope = "row";
-  addText(row, "td", value);
+  addText(row, "td", value).className = "wrap-cell";
   return row;
 }
 

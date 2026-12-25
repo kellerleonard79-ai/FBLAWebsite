@@ -200,6 +200,11 @@
   border-bottom: 4px solid var(--main-color);
 }
 
+/* Keeps the sentence under the page title away from the next heading or button. */
+.page-title + p {
+  margin-bottom: 2rem;
+}
+
 /* Fits as many equal columns as there is room for. */
 .columns {
   display: grid;

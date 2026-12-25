@@ -8,13 +8,6 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/components.css">
-  <!-- Lets long emails wrap on phones. Other tables keep each cell on one line. -->
-  <style>
-    #detail-rows td {
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-  </style>
   <!-- defer makes a script wait until the page has been read. The browser also
        waits for layout.js before showing the page, so the colors do not flash. -->
   <script src="/js/site-config.js" defer></script>
@@ -234,9 +227,10 @@
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

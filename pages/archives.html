@@ -45,7 +45,8 @@
 
     <!-- js/archives.js shows this to members who may add items -->
     <div id="add-item" class="section" hidden>
-      <button class="button" type="button" id="add-button" data-opens="item-dialog">Add item</button>
+      <button class="button" type="button" id="add-button"
+        data-opens="item-dialog">Add item</button>
     </div>
 
     <section class="section">
@@ -81,9 +82,8 @@
       <h2 id="items-title" tabindex="-1">Files and links</h2>
       <div id="archives-message" role="alert"></div>
       <p id="item-count" role="status"></p>
-      <!-- js/archive-list.js adds one card for each item. The style breaks up very
-           long words, such as file names, so they stay inside the card. -->
-      <div id="item-list" class="columns" style="overflow-wrap: anywhere"></div>
+      <!-- js/archive-list.js adds one card for each item -->
+      <div id="item-list" class="columns"></div>
     </section>
   </main>
 
@@ -131,7 +131,8 @@
       <div class="field">
         <label for="item-tags">Tags (optional)</label>
         <input id="item-tags" type="text" aria-describedby="item-tags-hint item-tags-error">
-        <p class="field-hint" id="item-tags-hint">Put a comma between tags, such as fall, budget.</p>
+        <p class="field-hint" id="item-tags-hint">Put a comma between tags, such as fall,
+          budget.</p>
         <p class="field-error" id="item-tags-error"></p>
       </div>
 
@@ -181,9 +182,10 @@
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

@@ -43,9 +43,8 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
-       long words, so they stay inside their boxes. -->
-  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
     <h1 class="page-title">Officer Handoff</h1>
     <p>Helps each new officer pick up where the last one stopped.</p>
 
@@ -112,7 +111,7 @@
   <!-- js/confirm-dialog.js fills this in -->
   <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
     <h2 id="confirm-title">Are you sure?</h2>
-    <p id="confirm-text" style="overflow-wrap: anywhere"></p>
+    <p id="confirm-text"></p>
     <form id="confirm-form">
       <div id="confirm-message" role="alert"></div>
       <div class="button-row">

@@ -49,9 +49,7 @@ function makeResultRow(race, result, mostVotes) {
   const row = document.createElement("tr");
   const name = addText(row, "th", `${result.full_name} `);
   name.scope = "row";
-  // Lets a long name wrap, so the table does not get very wide.
-  name.style.whiteSpace = "normal";
-  name.style.overflowWrap = "anywhere";
+  name.className = "wrap-cell";
   if (race.race_winners && race.race_winners.candidate_id === result.candidate_id) {
     addText(name, "span", "Winner").className = "label label-success";
   }
@@ -81,7 +79,7 @@ function makeResultTable(race, results) {
 // "results" has the most votes first.
 function addRaceResult(race, results) {
   const part = addText(resultsTables, "div", "");
-  part.style.marginBottom = "1.5rem";
+  part.className = "space-large";
 
   if (isRunningIn(race)) {
     addText(part, "p", `${race.position}: you are running in this race, so another admin must ` +

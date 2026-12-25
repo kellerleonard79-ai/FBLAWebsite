@@ -42,9 +42,8 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
-       long words, so they stay inside their boxes. -->
-  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
     <h1 class="page-title">Meetings</h1>
     <p>When SGA meets, and what each meeting is about.</p>
 
@@ -91,7 +90,7 @@
       <p id="quorum" role="status"></p>
 
       <div id="attendance-details" hidden>
-        <div class="card" id="check-in-card" style="margin-bottom: 1.5rem">
+        <div class="card space-large" id="check-in-card">
           <h3>QR code check-in</h3>
 
           <!-- js/meeting-check-in.js shows only one of the next two parts -->
@@ -118,9 +117,7 @@
 
           <div id="check-in-open" hidden>
             <p>Members scan this with their phone's camera, then log in if asked.</p>
-            <!-- The pixelated style keeps the squares sharp, so phones can read them -->
-            <p><img id="qr-code" alt="QR code for checking in to this meeting"
-              style="display: block; width: 24rem; image-rendering: pixelated"></p>
+            <p><img class="qr-code" id="qr-code" alt="QR code for checking in to this meeting"></p>
             <p id="closing-time"></p>
             <form id="close-check-in-form">
               <button class="button" type="submit">Close check-in</button>
@@ -278,7 +275,7 @@
   </dialog>
 
   <!-- Used to link archive items to an agenda item -->
-  <dialog id="links-dialog" aria-labelledby="links-title" style="overflow-wrap: anywhere">
+  <dialog id="links-dialog" aria-labelledby="links-title">
     <!-- tabindex lets the page move keyboard focus here after a link is removed -->
     <h2 id="links-title" tabindex="-1">Archive items</h2>
     <p id="links-item"></p>
@@ -305,7 +302,7 @@
   </dialog>
 
   <dialog id="mark-dialog" aria-labelledby="mark-title">
-    <h2 id="mark-title" style="overflow-wrap: anywhere">Mark attendance</h2>
+    <h2 id="mark-title">Mark attendance</h2>
     <form id="mark-form" novalidate>
       <div class="field">
         <label for="mark-status">Status</label>
@@ -328,9 +325,10 @@
   </dialog>
 
   <!-- Used to delete a meeting and to delete an agenda item -->
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

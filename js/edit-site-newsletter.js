@@ -31,10 +31,7 @@ function makeEmailRow(row) {
   const tableRow = document.createElement("tr");
   const heading = addText(tableRow, "th", row.email);
   heading.scope = "row";
-  // Lets a long address wrap, so the table does not get very wide.
-  heading.style.whiteSpace = "normal";
-  heading.style.overflowWrap = "anywhere";
-  heading.style.minWidth = "12rem";
+  heading.className = "wrap-cell wide-cell";
 
   addText(tableRow, "td", formatShortDate(row.added_at));
   addButton(addText(tableRow, "td", ""), "Delete", row.email,

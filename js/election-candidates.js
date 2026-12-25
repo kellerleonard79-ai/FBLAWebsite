@@ -25,13 +25,11 @@ function addJudgeTools(item, candidate) {
   const name = candidate.members.full_name;
   addText(item, "p", describeScore(candidate));
   if (candidate.interview_scores && candidate.interview_scores.notes) {
-    // Keeps the new lines that the admin typed.
-    addText(item, "p", `Notes: ${candidate.interview_scores.notes}`).style.whiteSpace = "pre-wrap";
+    addText(item, "p", `Notes: ${candidate.interview_scores.notes}`).className = "typed-text";
   }
 
   const buttons = addText(item, "div", "");
-  buttons.className = "button-row";
-  buttons.style.marginBottom = "1rem";
+  buttons.className = "button-row space-medium";
   addButton(buttons, "Open endorsement", name, () => openEndorsement(candidate));
   addButton(buttons, "Interview score", name, (button) => openScoreForm(candidate, button));
   if (isBeforeVoting() && candidate.status !== "Approved") {

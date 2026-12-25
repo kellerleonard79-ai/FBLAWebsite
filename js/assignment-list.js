@@ -104,8 +104,7 @@ function makeTaskCard(task) {
   addText(card, "h3", task.title);
   addLabels(card, task);
   if (task.description) {
-    // Keeps the new lines that the officer typed.
-    addText(card, "p", task.description).style.whiteSpace = "pre-wrap";
+    addText(card, "p", task.description).className = "typed-text";
   }
   addTaskDetails(card, task);
   addCardButtons(card, task);

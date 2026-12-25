@@ -72,8 +72,7 @@ async function addArchives(box, handoff) {
     return;
   }
   const buttons = addText(box, "div", "");
-  buttons.className = "button-row";
-  buttons.style.marginBottom = "1rem";
+  buttons.className = "button-row space-medium";
   data.forEach((archiveItem) => addOpenButton(buttons, archiveItem, stepsMessage));
 }
 

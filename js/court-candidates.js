@@ -6,7 +6,6 @@ function addCandidate(list, candidate) {
 
   const buttons = document.createElement("div");
   buttons.className = "button-row";
-  buttons.style.margin = "0.25rem 0 1rem";
   addButton(buttons, "Edit", candidate.name, (button) => openEditForm(candidate, button));
   addButton(buttons, "Remove", candidate.name, (button) => askToRemoveCandidate(candidate, button));
   item.append(buttons);

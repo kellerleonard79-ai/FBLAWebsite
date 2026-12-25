@@ -18,16 +18,14 @@ function describeVoters(race) {
 
 function addRaceButtons(card, race) {
   const buttons = addText(card, "div", "");
-  buttons.className = "button-row";
-  buttons.style.marginBottom = "1rem";
+  buttons.className = "button-row space-medium";
   addButton(buttons, "Edit race", race.position, (button) => openRaceForm(race, button));
   addButton(buttons, "Delete race", race.position, (button) => askToDeleteRace(race, button));
 }
 
 function makeRaceCard(race) {
   const card = document.createElement("article");
-  card.className = "card";
-  card.style.marginBottom = "1rem";
+  card.className = "card space-medium";
   addText(card, "h3", race.position);
   addText(card, "p", describeVoters(race));
 
@@ -74,7 +72,7 @@ async function loadPositions() {
     .filter((title) => !races.some((race) => race.position === title));
 }
 
-// People have already applied for a race's position, so only who votes can change.
+// People may have already applied for a race's position, so only who votes can change.
 async function prepareRaceForm(race) {
   editedRace = race;
   resetForm(raceForm, raceFormMessage);

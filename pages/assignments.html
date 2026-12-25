@@ -37,9 +37,8 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
-       long words, so they stay inside their boxes. -->
-  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
     <h1 class="page-title">Assignments</h1>
     <p>Tasks for SGA members, and the work they turn in.</p>
 
@@ -93,7 +92,7 @@
   <footer id="site-footer"></footer>
 
   <!-- Used to add a task and to edit one -->
-  <dialog id="task-dialog" aria-labelledby="task-dialog-title" style="overflow-wrap: anywhere">
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title">
     <h2 id="task-dialog-title">Add a task</h2>
     <form id="task-form" novalidate>
       <div class="field">
@@ -127,7 +126,8 @@
       <div class="field">
         <label for="task-committee">Committee (optional)</label>
         <!-- js/assignment-form.js adds the committees -->
-        <select id="task-committee" aria-describedby="task-committee-hint task-committee-error"></select>
+        <select id="task-committee"
+          aria-describedby="task-committee-hint task-committee-error"></select>
         <p class="field-hint" id="task-committee-hint">This is only a label. Add the people
           below.</p>
         <p class="field-error" id="task-committee-error"></p>
@@ -155,7 +155,7 @@
     </form>
   </dialog>
 
-  <dialog id="work-dialog" aria-labelledby="work-title" style="overflow-wrap: anywhere">
+  <dialog id="work-dialog" aria-labelledby="work-title">
     <h2 id="work-title">Turn in work</h2>
     <p id="work-task"></p>
     <p>Everyone on this task, and every officer, can see what you turn in.</p>
@@ -182,9 +182,10 @@
   </dialog>
 
   <!-- js/assignment-delete.js fills this in for a task or for one person's work -->
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

@@ -41,7 +41,8 @@
 
     <!-- js/committees.js shows this to members who may manage committees -->
     <div id="add-committee" class="section" hidden>
-      <button class="button" type="button" id="add-button" data-opens="committee-dialog">Add committee</button>
+      <button class="button" type="button" id="add-button"
+        data-opens="committee-dialog">Add committee</button>
     </div>
 
     <section class="section">
@@ -49,9 +50,8 @@
       <h2 id="committees-title" tabindex="-1">All committees</h2>
       <div id="committees-message" role="alert"></div>
       <p id="no-committees" hidden>There are no committees yet.</p>
-      <!-- js/committee-list.js adds one card for each committee. The style breaks up
-           very long words, so they stay inside the card. -->
-      <div id="committee-list" class="columns" style="overflow-wrap: anywhere"></div>
+      <!-- js/committee-list.js adds one card for each committee -->
+      <div id="committee-list" class="columns"></div>
     </section>
   </main>
 
@@ -86,7 +86,7 @@
   </dialog>
 
   <!-- js/committee-roster.js fills this in for one committee -->
-  <dialog id="roster-dialog" aria-labelledby="roster-title" style="overflow-wrap: anywhere">
+  <dialog id="roster-dialog" aria-labelledby="roster-title">
     <!-- tabindex lets the page move keyboard focus here after a change -->
     <h2 id="roster-title" tabindex="-1">Members</h2>
     <p>Each change is saved right away.</p>
@@ -110,9 +110,10 @@
     <button class="button button-secondary" type="button" id="roster-close">Close</button>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

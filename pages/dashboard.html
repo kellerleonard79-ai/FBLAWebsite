@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Dashboard page: what a member has coming up, such as meetings and tasks. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -32,9 +33,8 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
-       long words, so they stay inside their cards. -->
-  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
     <h1 class="page-title">Dashboard</h1>
 
     <!-- js/dashboard.js fills in the cards. It shows the hidden ones only to members
@@ -84,8 +84,7 @@
       <p id="no-calendar" hidden>There are no events yet.</p>
       <!-- js/calendar.js fills this in with the link from the Edit Site page -->
       <div id="calendar-box" hidden>
-        <iframe id="calendar" title="SGA calendar"
-          style="width: 100%; height: 30rem; border: 0"></iframe>
+        <iframe class="calendar" id="calendar" title="SGA calendar"></iframe>
         <p><a id="calendar-link">Open the full calendar</a></p>
       </div>
     </section>

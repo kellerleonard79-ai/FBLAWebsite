@@ -16,8 +16,7 @@ function makeAnnouncement(announcement) {
 
   const body = document.createElement("p");
   body.textContent = announcement.body;
-  // Keeps the line breaks that the admin typed.
-  body.style.whiteSpace = "pre-line";
+  body.className = "typed-text";
 
   card.append(title, date, body);
   return card;

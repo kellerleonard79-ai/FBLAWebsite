@@ -87,7 +87,7 @@ function checkPeople() {
 
 function makePickedRow(person) {
   const row = document.createElement("li");
-  row.style.marginBottom = "0.5rem";
+  row.className = "space-small";
   row.append(`${describePerson(person)} `);
   addButton(row, "Remove", person.full_name, () => removePerson(person));
   return row;

@@ -46,8 +46,7 @@ function makeMeetingCard(meeting) {
   addText(card, "h3", meeting.title);
   addMeetingDetails(card, meeting);
   if (meeting.summary) {
-    // Keeps the new lines that the officer typed.
-    addText(card, "p", meeting.summary).style.whiteSpace = "pre-wrap";
+    addText(card, "p", meeting.summary).className = "typed-text";
   }
   addOwnAttendance(card, meeting);
 

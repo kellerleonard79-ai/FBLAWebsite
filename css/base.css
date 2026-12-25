@@ -83,6 +83,13 @@ p {
   margin: 0 0 1rem;
 }
 
+/* Breaks a very long word, such as a link or a big heading, so it stays on the
+   screen. */
+main,
+dialog {
+  overflow-wrap: anywhere;
+}
+
 img {
   max-width: 100%;
   height: auto;

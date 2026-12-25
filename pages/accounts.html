@@ -33,9 +33,8 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
-       long words, so they stay inside their cards. -->
-  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
     <h1 class="page-title">SGA Accounts</h1>
     <p>The accounts SGA uses, who is in charge of each one, and how to get access. Passwords
       are never kept here.</p>
@@ -45,7 +44,8 @@
 
     <!-- js/sga-accounts.js shows this to people who may change the list -->
     <div id="add-account" class="section" hidden>
-      <button class="button" type="button" id="add-button" data-opens="account-dialog">Add account</button>
+      <button class="button" type="button" id="add-button"
+        data-opens="account-dialog">Add account</button>
     </div>
 
     <section class="section">
@@ -127,9 +127,10 @@
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

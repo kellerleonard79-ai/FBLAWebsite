@@ -5,7 +5,7 @@
 // for it, never innerHTML. That way typed code cannot run.
 
 // "single" in each save and delete on this page gives an error if no row changed.
-// The old site did not check, so a blocked save still said "Saved".
+// Without it, a blocked save would look like it worked.
 
 async function startEditSite() {
   const member = await memberReady;

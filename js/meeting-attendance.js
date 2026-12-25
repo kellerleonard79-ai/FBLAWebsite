@@ -47,14 +47,8 @@ function makeRosterRow(person) {
   const row = document.createElement("tr");
   const name = addText(row, "th", person.full_name);
   name.scope = "row";
-  // Lets long names wrap, so the table does not get very wide.
-  name.style.whiteSpace = "normal";
-  name.style.overflowWrap = "anywhere";
-  name.style.minWidth = "7rem";
-  // Wraps between words, but never in the middle of one.
-  const status = addText(row, "td", person.status || "Not marked");
-  status.style.whiteSpace = "normal";
-  status.style.overflowWrap = "normal";
+  name.className = "wrap-cell";
+  addText(row, "td", person.status || "Not marked").className = "wrap-words";
 
   // Old officers do not get this column, because they can only look.
   if (can("create_meetings")) {
@@ -68,7 +62,8 @@ function makeRosterRow(person) {
 
 function showRoster(newRoster) {
   // This runs every few seconds. Replacing rows that did not change would make
-  // screen readers read them again.
+  // screen readers read them again. Turning both lists into text is a simple way to
+  // compare them.
   if (JSON.stringify(newRoster) === JSON.stringify(roster)) {
     return;
   }

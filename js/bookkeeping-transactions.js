@@ -47,28 +47,23 @@ function makeTransactionRow(transaction) {
   addText(row, "td", transaction.type);
   addText(row, "td", formatMoney(transaction.amount)).className = "number";
 
-  // Lets long text wrap, so the table does not get very wide.
-  const note = addText(row, "td", transaction.note);
-  note.style.whiteSpace = "pre-wrap";
-  note.style.overflowWrap = "anywhere";
-  note.style.minWidth = "12rem";
-
-  addText(row, "td", describeAdder(transaction)).style.whiteSpace = "normal";
+  addText(row, "td", transaction.note).className = "typed-text wide-cell";
+  addText(row, "td", describeAdder(transaction)).className = "wrap-words";
   if (canManage) {
     const buttons = document.createElement("div");
     buttons.className = "button-row";
-    // Keeps the two buttons side by side.
-    buttons.style.flexWrap = "nowrap";
     const description = describeTransaction(transaction);
     addButton(buttons, "Edit", description, (button) => openTransactionForm(transaction, button));
-    addButton(buttons, "Delete", description, (button) => askToDeleteTransaction(transaction, button));
+    addButton(buttons, "Delete", description,
+      (button) => askToDeleteTransaction(transaction, button));
     addText(row, "td", "").append(buttons);
   }
   return row;
 }
 
 function showTransactions() {
-  document.querySelector("#transaction-rows").replaceChildren(...transactions.map(makeTransactionRow));
+  document.querySelector("#transaction-rows").replaceChildren(
+    ...transactions.map(makeTransactionRow));
   document.querySelector("#transaction-table").hidden = transactions.length === 0;
   document.querySelector("#export-button").disabled = transactions.length === 0;
   document.querySelector("#transaction-count").textContent = transactions.length === 0

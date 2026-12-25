@@ -31,8 +31,7 @@ function makeAnnouncementCard(announcement) {
     status.className = "label label-success";
   }
 
-  // Keeps the line breaks that the admin typed.
-  addText(card, "p", announcement.body).style.whiteSpace = "pre-line";
+  addText(card, "p", announcement.body).className = "typed-text";
 
   // The name is empty if the person deleted their account.
   const writer = announcement.added_by_name || "a former member";

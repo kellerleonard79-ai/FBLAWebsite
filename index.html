@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Home page: our topic, announcements, the calendar, and the newsletter form. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -80,9 +81,8 @@
           <h2>Announcements</h2>
           <div id="announcements-message" role="alert"></div>
           <p id="no-announcements" hidden>There are no announcements yet.</p>
-          <!-- js/home.js adds one card for each announcement. The style breaks up
-               very long words, so they stay inside the card. -->
-          <div id="announcement-list" class="columns" style="overflow-wrap: anywhere"></div>
+          <!-- js/home.js adds one card for each announcement -->
+          <div id="announcement-list" class="columns"></div>
         </section>
 
         <section class="section">
@@ -91,8 +91,7 @@
           <p id="no-calendar" hidden>There are no events yet.</p>
           <!-- js/calendar.js fills this in with the link from the Edit Site page -->
           <div id="calendar-box" hidden>
-            <iframe id="calendar" title="SGA calendar"
-              style="width: 100%; height: 30rem; border: 0"></iframe>
+            <iframe class="calendar" id="calendar" title="SGA calendar"></iframe>
             <p><a id="calendar-link">Open the full calendar</a></p>
           </div>
         </section>

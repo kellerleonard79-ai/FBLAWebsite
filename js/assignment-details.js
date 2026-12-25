@@ -9,7 +9,7 @@ let openTaskId = null;
 
 function makePersonRow(person, task) {
   const row = document.createElement("li");
-  row.style.marginBottom = "0.5rem";
+  row.className = "space-small";
   row.append(`${person.full_name} `);
   if (hasTurnedIn(task, person.member_id)) {
     addLabel(row, "Turned in", "label-success");
@@ -21,7 +21,9 @@ function makePersonRow(person, task) {
 
 // Removes the folders and the 36-letter random id from "task/member/id-plan.pdf".
 function getFileName(path) {
-  return path.split("/").at(-1).slice(37);
+  const idAndName = path.split("/").at(-1);
+  // The id has 36 letters, and the dash after it makes 37.
+  return idAndName.slice(37);
 }
 
 function makeWorkCard(submission) {
@@ -32,11 +34,10 @@ function makeWorkCard(submission) {
 
   const card = document.createElement("article");
   card.className = "card";
-  addText(card, "h4", name).style.marginTop = "0";
+  addText(card, "h4", name).className = "card-heading";
   addText(card, "p", `Turned in ${time}`);
   if (submission.body) {
-    // Keeps the new lines that the member typed.
-    addText(card, "p", submission.body).style.whiteSpace = "pre-wrap";
+    addText(card, "p", submission.body).className = "typed-text";
   }
 
   const buttons = document.createElement("div");

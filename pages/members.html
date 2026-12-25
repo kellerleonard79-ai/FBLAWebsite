@@ -110,7 +110,9 @@
         <p><button class="button button-secondary" type="button" id="export-button">Download
           these members (CSV)</button></p>
       </div>
-      <div class="table-box" tabindex="0" role="region" aria-labelledby="members-title">
+      <!-- phone-table makes the cells smaller on phones, so more columns fit -->
+      <div class="table-box phone-table" tabindex="0" role="region"
+        aria-labelledby="members-title">
         <table aria-labelledby="members-title">
           <thead>
             <tr>
@@ -134,7 +136,7 @@
 
   <dialog id="approve-dialog" aria-labelledby="approve-title">
     <h2 id="approve-title">Approve this member?</h2>
-    <p id="approve-name" style="overflow-wrap: anywhere"></p>
+    <p id="approve-name"></p>
     <p>Check the student number and grade against the school's records first. They decide
       who can log in and who votes in each class election.</p>
     <form id="approve-form" novalidate>
@@ -167,9 +169,10 @@
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+  <dialog id="delete-dialog" aria-labelledby="delete-title"
+    aria-describedby="delete-name delete-warning">
     <h2 id="delete-title">Delete?</h2>
-    <p id="delete-name" style="overflow-wrap: anywhere"></p>
+    <p id="delete-name"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>

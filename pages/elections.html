@@ -39,9 +39,8 @@
   <!-- js/layout.js adds the logo and menu here -->
   <header id="site-header"></header>
 
-  <!-- tabindex lets the skip link move keyboard focus here. The style breaks up very
-       long words, so they stay inside their boxes. -->
-  <main id="main-content" tabindex="-1" style="overflow-wrap: anywhere">
+  <!-- tabindex lets the skip link move keyboard focus here -->
+  <main id="main-content" tabindex="-1">
     <h1 class="page-title" id="elections-title" tabindex="-1">Elections</h1>
     <p>Set up an election here. Members apply and vote on the
       <a href="/pages/vote.html">Apply and Vote</a> page.</p>
@@ -68,8 +67,8 @@
         <p id="election-deadline"></p>
         <p id="election-changes"></p>
         <h3>Rules that candidates accept</h3>
-        <!-- pre-wrap keeps the line breaks that the admin typed -->
-        <p id="election-rules" style="white-space: pre-wrap"></p>
+        <!-- typed-text keeps the line breaks that the admin typed -->
+        <p class="typed-text" id="election-rules"></p>
 
         <!-- js/election-details.js shows only the buttons that work right now. The
              button style would cancel "hidden" on a button, so it goes on the box
@@ -82,10 +81,12 @@
             <button class="button" type="button">Close voting</button>
           </div>
           <div id="edit-election-box" hidden>
-            <button class="button button-secondary" type="button" id="edit-election-button"
-              data-opens="election-dialog">Edit election</button>
-            <button class="button button-secondary" type="button"
-              id="delete-election-button">Delete election</button>
+            <div class="button-row">
+              <button class="button button-secondary" type="button" id="edit-election-button"
+                data-opens="election-dialog">Edit election</button>
+              <button class="button button-secondary" type="button"
+                id="delete-election-button">Delete election</button>
+            </div>
           </div>
         </div>
       </section>
@@ -140,14 +141,12 @@
         <p>Only the adviser can see this. It never shows who anyone voted for.</p>
         <p id="voter-count" role="status"></p>
         <!-- tabindex lets keyboard users scroll a long list with arrow keys -->
-        <div class="card" tabindex="0" role="region" aria-labelledby="voters-title"
-          style="max-height: 20rem; overflow-y: auto">
+        <div class="card scroll-list" tabindex="0" role="region" aria-labelledby="voters-title">
           <ul id="voter-names"></ul>
         </div>
       </section>
     </div>
   </main>
-
 
   <!-- js/layout.js adds the footer here -->
   <footer id="site-footer"></footer>
@@ -189,8 +188,8 @@
         <textarea id="election-rules-field" rows="6" required
           aria-describedby="election-rules-field-hint election-rules-field-error"
           data-error="enter the rules."></textarea>
-        <p class="field-hint" id="election-rules-field-hint">Say what the endorsement needs too, such
-          as a teacher's signature.</p>
+        <p class="field-hint" id="election-rules-field-hint">Say what the endorsement needs too,
+          such as a teacher's signature.</p>
         <p class="field-error" id="election-rules-field-error"></p>
       </div>
 
@@ -239,7 +238,7 @@
   </dialog>
 
   <dialog id="score-dialog" aria-labelledby="score-title">
-    <h2 id="score-title" style="overflow-wrap: anywhere">Interview score</h2>
+    <h2 id="score-title">Interview score</h2>
     <p>Only admins see this, and it never changes who wins.</p>
     <form id="score-form" novalidate>
       <div class="field">
@@ -299,7 +298,7 @@
   <!-- js/confirm-dialog.js uses this before every big change -->
   <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
     <h2 id="confirm-title">Are you sure?</h2>
-    <p id="confirm-text" style="overflow-wrap: anywhere"></p>
+    <p id="confirm-text"></p>
     <form id="confirm-form">
       <div id="confirm-message" role="alert"></div>
       <div class="button-row">

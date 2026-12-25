@@ -5,9 +5,8 @@ function addAdminWarning(card, handoff) {
   const warning = addText(card, "p", `${handoff.old_officer_name} still has the Admin role. ` +
     "Losing a position does not remove it. If they should not be an admin anymore, ");
   warning.className = "message message-error";
-  const link = addLink(warning, `change the role on ${handoff.old_officer_name}'s profile`,
+  addLink(warning, `change the role on ${handoff.old_officer_name}'s profile`,
     `/pages/profile.html?member=${handoff.old_officer_id}`);
-  link.style.color = "inherit";
   warning.append(".");
 }
 

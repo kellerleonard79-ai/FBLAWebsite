@@ -103,8 +103,7 @@ function addDoneBox(card, handoff, steps, step) {
 
 function makeStepCard(handoff, steps, step) {
   const card = document.createElement("section");
-  card.className = "card";
-  card.style.marginBottom = "1.5rem";
+  card.className = "card space-large";
   addText(card, "h3", step.title);
   addStepDetails(addText(card, "div", ""), handoff, step);
   addDoneBox(card, handoff, steps, step);
