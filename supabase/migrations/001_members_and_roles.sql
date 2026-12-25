@@ -17,6 +17,7 @@
 
 -- A list that may only contain these 15 names. Roles and positions both use it.
 -- view_voter_list is left out on purpose, so no role or position can give it.
+-- view_elections is not used yet. Some roles have it, but nothing checks it.
 create domain public.permission_list as text[] check (value <@ array[
   'view_directory', 'edit_directory',
   'view_meetings', 'create_meetings', 'edit_agendas',
@@ -179,7 +180,7 @@ for each row execute function public.add_new_member();
 
 -- ===== Changes to members =====
 
--- Triggers run in alphabetical order. The names start with 1 and 2 so the role
+-- Triggers run in alphabetical order. The names have 1 and 2 in them so the role
 -- is filled in first and then checked.
 
 -- Gives a member the role that comes with their new position. Losing a position

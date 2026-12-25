@@ -257,7 +257,7 @@ select lives_ok(
 select throws_ok(
   $$select pg_temp.add_link('Executive Officer')$$,
   '42501', null, 'A class officer cannot limit an item to executive officers');
--- The old site let anyone who manages committees do this.
+-- Committees and archives are separate jobs, so one must not give the other.
 select is(public.has_permission('manage_committees'), true, 'A class officer can manage committees');
 select is_empty(
   $$update public.archive_items set title = 'Hacked' where added_by <> auth.uid() returning id$$,

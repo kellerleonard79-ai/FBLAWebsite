@@ -24,8 +24,8 @@ create table public.elections (
   added_at timestamptz not null default now()
 );
 
--- Only one election can be unfinished. The website always shows the newest one, so
--- applications from an old election can never show up in a new one.
+-- Only one election can be unfinished. The Apply and Vote page always shows the
+-- newest one, so applications from an old election can never show up in a new one.
 create unique index one_election_at_a_time on public.elections ((true))
 where voting <> 'Closed';
 
@@ -672,7 +672,7 @@ grant insert (name, filing_deadline, rules, changes_allowed),
   update (name, filing_deadline, rules, changes_allowed)
   on public.elections to authenticated;
 
--- The position is left out of update, because people have already applied for it.
+-- The position is left out of update, because people may have already applied for it.
 grant select, delete on public.races to authenticated;
 grant insert (election_id, position, voting_grade), update (voting_grade)
   on public.races to authenticated;

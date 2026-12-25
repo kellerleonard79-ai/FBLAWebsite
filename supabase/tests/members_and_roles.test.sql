@@ -4,7 +4,7 @@
 
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(80);
+select plan(84);
 
 -- Acts as a signed-in member, the same way the website's requests do.
 -- Run "reset role" first, because members cannot look up other members.
@@ -46,6 +46,18 @@ select results_eq(
     where student_number = '900099'$$,
   $$values ('General Member', 'pending', false, false)$$,
   'A new account is a pending General Member, whatever the form sends');
+
+-- A full name can have 100 characters, but not 101.
+select lives_ok(
+  $$insert into auth.users (id, email, raw_user_meta_data) values (
+    gen_random_uuid(), 'long-name@example.com',
+    json_build_object('student_number', '900098', 'full_name', repeat('a', 100), 'grade', 9))$$,
+  'Someone with a name of 100 characters can sign up');
+select throws_ok(
+  $$insert into auth.users (id, email, raw_user_meta_data) values (
+    gen_random_uuid(), 'too-long-name@example.com',
+    json_build_object('student_number', '900097', 'full_name', repeat('a', 101), 'grade', 9))$$,
+  '23514', null, 'Someone with a name of 101 characters cannot sign up');
 
 
 -- ===== Visitors who are not signed in =====
@@ -201,6 +213,13 @@ select results_eq(
 select results_eq(
   $$update public.members set full_name = 'Alex A.' where id = auth.uid() returning full_name$$,
   $$values ('Alex A.')$$, 'An admin can change their own name');
+select results_eq(
+  $$update public.members set full_name = repeat('b', 100)
+    where student_number = '900098' returning length(full_name)$$,
+  'values (100)', 'An admin can give a member a name of 100 characters');
+select throws_ok(
+  $$update public.members set full_name = repeat('a', 101) where student_number = '900098'$$,
+  '23514', null, 'An admin cannot give a member a name of 101 characters');
 select throws_ok(
   $$update public.members set grade = 11 where id = auth.uid()$$,
   '42501', null, 'An admin cannot change their own grade');

@@ -409,6 +409,7 @@ as $$
 $$;
 
 -- USE THESE TWO ONLY IN RULES FOR READING. Old officers must not change anything.
+-- One exception: 014 lets old officers add to their job guide.
 
 -- True if the person asking had this role or a higher one in the last 4 weeks.
 create function public.had_role_or_higher(role_name text)
