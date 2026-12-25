@@ -15,17 +15,18 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/page-helpers.js" defer></script>
   <script src="/js/forms.js" defer></script>
   <script src="/js/dialogs.js" defer></script>
+  <script src="/js/files.js" defer></script>
+  <script src="/js/confirm-dialog.js" defer></script>
   <!-- These share their job guide, archive, task, and account functions with this page.
-       member-actions.js saves a new position, and election-confirm.js asks first. -->
-  <script src="/js/meeting-helpers.js" defer></script>
+       member-actions.js saves a new position. -->
   <script src="/js/meeting-links.js" defer></script>
   <script src="/js/assignment-list.js" defer></script>
   <script src="/js/job-guide-list.js" defer></script>
-  <script src="/js/account-list.js" defer></script>
+  <script src="/js/sga-account-list.js" defer></script>
   <script src="/js/member-actions.js" defer></script>
-  <script src="/js/election-confirm.js" defer></script>
   <script src="/js/handoff-helpers.js" defer></script>
   <script src="/js/handoff-steps.js" defer></script>
   <script src="/js/handoff-step-details.js" defer></script>
@@ -108,7 +109,7 @@
   <!-- js/layout.js adds the footer here -->
   <footer id="site-footer"></footer>
 
-  <!-- js/election-confirm.js fills this in -->
+  <!-- js/confirm-dialog.js fills this in -->
   <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
     <h2 id="confirm-title">Are you sure?</h2>
     <p id="confirm-text" style="overflow-wrap: anywhere"></p>

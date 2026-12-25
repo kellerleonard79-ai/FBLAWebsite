@@ -100,8 +100,7 @@ async function addMovedTasks(box, handoff) {
 
 function addAccount(box, account) {
   addAccountDetails(box, account);
-  const linkLine = addText(box, "p", "");
-  linkLine.append(makeOpenLink(account));
+  addAccountLink(addText(box, "p", ""), account);
 }
 
 // ---------- Choosing the step ----------

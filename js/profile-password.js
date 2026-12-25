@@ -32,21 +32,19 @@ async function saveTemporaryPassword() {
   }
 
   passwordDialog.close();
-  showMessage(profileMessage, "success",
-    "Success: the password was changed. Give it to the member in person, and ask them " +
-    "to choose a new one on their profile page.");
+  await showChanges("Success: the password was changed. Give it to the member in person, " +
+    "and ask them to choose a new one on their profile page.");
   return false;
 }
 
 // js/dialogs.js opens the pop-up for this button.
 document.querySelector("#password-button").addEventListener("click", function () {
-  passwordForm.reset();
-  clearMessage(passwordMessage);
+  resetForm(passwordForm, passwordMessage);
 });
-document.querySelector("#password-cancel").addEventListener("click", () => passwordDialog.close());
 document.querySelector("#delete-button").addEventListener("click", function (event) {
-  openDeleteQuestion(shownMember, event.currentTarget);
+  askToDeleteMember(shownMember, event.currentTarget);
 });
 
 setUpForm(emailForm, emailMessage, sendResetEmail);
 setUpForm(passwordForm, passwordMessage, saveTemporaryPassword);
+setUpClosing(passwordDialog, document.querySelector("#password-cancel"));

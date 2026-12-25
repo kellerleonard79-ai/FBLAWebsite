@@ -18,7 +18,4 @@ async function sendResetEmail() {
 }
 
 setUpForm(forgotForm, forgotMessage, sendResetEmail);
-
-document.querySelector("#forgot-close").addEventListener("click", function () {
-  forgotDialog.close();
-});
+setUpClosing(forgotDialog, document.querySelector("#forgot-close"));

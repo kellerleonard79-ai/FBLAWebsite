@@ -15,17 +15,19 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/page-helpers.js" defer></script>
   <script src="/js/forms.js" defer></script>
   <script src="/js/dialogs.js" defer></script>
+  <script src="/js/files.js" defer></script>
+  <script src="/js/delete-dialog.js" defer></script>
   <script src="/js/old-access.js" defer></script>
-  <script src="/js/assignment-helpers.js" defer></script>
   <script src="/js/assignment-list.js" defer></script>
   <script src="/js/assignment-details.js" defer></script>
   <script src="/js/assignment-people.js" defer></script>
   <script src="/js/assignment-form.js" defer></script>
   <script src="/js/assignment-work.js" defer></script>
   <script src="/js/assignment-delete.js" defer></script>
-  <!-- Last, because it uses the seven files above. -->
+  <!-- Last, because it uses the files above. -->
   <script src="/js/assignments.js" defer></script>
 </head>
 <body class="dashboard-page">
@@ -180,14 +182,14 @@
   </dialog>
 
   <!-- js/assignment-delete.js fills this in for a task or for one person's work -->
-  <dialog id="delete-dialog" aria-labelledby="delete-title" style="overflow-wrap: anywhere">
-    <h2 id="delete-title">Delete this?</h2>
-    <p id="delete-name"></p>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Delete?</h2>
+    <p id="delete-name" style="overflow-wrap: anywhere"></p>
     <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>
       <div class="button-row">
-        <button class="button button-secondary" type="button" id="delete-cancel">Keep it</button>
+        <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
         <button class="button" type="submit">Delete</button>
       </div>
     </form>

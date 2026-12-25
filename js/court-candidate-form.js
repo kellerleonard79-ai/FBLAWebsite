@@ -10,22 +10,18 @@ const orderField = document.querySelector("#candidate-order");
 // The candidate being edited. It is null while adding a new one.
 let editedCandidate = null;
 
-// ---------- Opening and closing the form ----------
+// ---------- Opening the form ----------
 
 function showTitleChoices() {
   // Removes every choice except the first one, which is "Choose one".
   titleField.length = 1;
-  titles.forEach((one) => titleField.add(new Option(`Grade ${one.grade}: ${one.title}`, one.title)));
+  titles.forEach((courtTitle) => titleField.add(
+    new Option(`Grade ${courtTitle.grade}: ${courtTitle.title}`, courtTitle.title)));
 }
 
 function prepareForm(candidate) {
   editedCandidate = candidate;
-  candidateForm.reset();
-  clearMessage(candidateMessage);
-  candidateForm.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
-  candidateForm.querySelectorAll("[aria-invalid]")
-    .forEach((field) => field.removeAttribute("aria-invalid"));
-
+  resetForm(candidateForm, candidateMessage);
   showTitleChoices();
   nameField.value = candidate ? candidate.name : "";
   titleField.value = candidate ? candidate.title : "";
@@ -41,42 +37,15 @@ function openEditForm(candidate, button) {
   openDialog(button);
 }
 
-// Closing in the middle of a save could mix up two candidates, so wait until it
-// ends. js/forms.js turns the save button off during a save.
-function setUpClosing(dialog, cancelButton) {
-  const isSaving = () => dialog.querySelector("button[type='submit']").disabled;
-
-  cancelButton.addEventListener("click", function () {
-    if (!isSaving()) {
-      dialog.close();
-    }
-  });
-  // The browser sends "cancel" when someone presses Escape.
-  dialog.addEventListener("cancel", function (event) {
-    if (isSaving()) {
-      event.preventDefault();
-    }
-  });
-}
-
 // ---------- Saving ----------
 
-// "single" gives an error if no row was saved. Without it, a blocked update would
-// look like it worked.
-function saveRow(row) {
-  const table = database.from("court_candidates");
-  const request = editedCandidate
-    ? table.update(row).eq("id", editedCandidate.id)
-    : table.insert(row);
-  return request.select("id").single();
-}
-
 async function saveCandidate() {
-  const { error } = await saveRow({
+  const row = {
     name: nameField.value.trim(),
     title: titleField.value,
     sort_order: orderField.value,
-  });
+  };
+  const { error } = await saveRow("court_candidates", row, editedCandidate);
 
   // 23505 is the database's code for a value that must be unique but is not.
   if (error && error.code === "23505") {

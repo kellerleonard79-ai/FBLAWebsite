@@ -43,7 +43,12 @@ js/
   site-config.example.js  The same file for a made-up school
   layout.js           Adds the title, colors, banner, menu, and footer
   forms.js            Checks fields, shows messages, and stops double presses
-  dialogs.js          Opens pop-ups
+  dialogs.js          Opens and closes pop-ups
+  page-helpers.js     Small jobs that many pages share, such as dates and buttons
+  delete-dialog.js    The "are you sure?" pop-up before deleting something
+  confirm-dialog.js   The same for other big changes, such as opening voting
+  files.js            Checks and opens uploaded files
+  csv.js              Saves a table as a CSV file
   supabase.js         Connects to Supabase
   permissions.js      Who is signed in, and which pages and links they see
   old-access.js       Tells old officers the last day they can see their old pages
@@ -63,17 +68,16 @@ js/
   edit-site-constitution.js    Uploads the constitution file
   edit-site-newsletter.js      Newsletter list and CSV file
   edit-site-delete.js          Asks before deleting an announcement or email
-  accounts.js         SGA Accounts page: checks who may use it and loads the accounts
-  account-list.js     SGA account cards
-  account-form.js     Pop-up form to add or edit an SGA account
-  account-delete.js   Asks before taking an SGA account off the list
+  sga-accounts.js     SGA Accounts page: checks who may use it and loads the accounts
+  sga-account-list.js     SGA account cards
+  sga-account-form.js     Pop-up form to add or edit an SGA account
+  sga-account-delete.js   Asks before taking an SGA account off the list
   archives.js         Archives page: loads the items and opens files
   archive-list.js     Archives cards, search, and filters
   archive-form.js     Archives pop-up form to add or edit an item
   archive-save.js     Saves an archive item and uploads its file
   archive-delete.js   Asks before deleting an archive item
   assignments.js      Assignments page: loads the tasks
-  assignment-helpers.js   Small jobs that the other assignment files share
   assignment-list.js      Task cards, and which tasks are finished or overdue
   assignment-details.js   Who is on one task, their work, and opening files
   assignment-people.js    Picks people by name, committee, or grade
@@ -103,7 +107,6 @@ js/
   committee-members.js  Adds and removes members, and chooses the chair
   committee-delete.js   Asks before deleting a committee
   meetings.js         Meetings page: loads the meetings
-  meeting-helpers.js    Small jobs that the other meeting files share
   meeting-list.js       Meeting cards
   meeting-form.js       Pop-up form to add or edit a meeting
   meeting-agenda.js     One meeting's agenda, and moving its items
@@ -124,7 +127,6 @@ js/
   election-score.js       Pop-up form for an interview score
   election-interviews.js  Interview times, and the pop-up form to add one
   election-results.js     Votes, winners, and who voted
-  election-confirm.js     Asks before every big change to an election
   candidates.js       Candidates page
   vote.js             Apply and Vote page: shows the parts a member can use
   vote-application.js     Applying for a position, and uploading the endorsement
@@ -135,7 +137,6 @@ js/
   court-candidates.js   Homecoming candidate cards
   court-candidate-form.js  Pop-up form to add or edit a candidate
   court-results.js      Homecoming results, and which numbers voted
-  court-confirm.js      Asks before removing a candidate or clearing the votes
   homecoming-vote.js    Voting page: the voting code, the steps, and saving a vote
   court-ballot.js       Fills in the names on the voting page
   members.js          Members page: loads the members

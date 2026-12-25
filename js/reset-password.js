@@ -1,7 +1,7 @@
 // Lets a member choose a new password. The link in the reset email opens this
 // page, and Supabase uses that link to sign them in.
 
-const resetForm = document.querySelector("#reset-form");
+const passwordForm = document.querySelector("#reset-form");
 const resetMessage = document.querySelector("#reset-message");
 
 function findResetError(error) {
@@ -16,14 +16,14 @@ function findResetError(error) {
 
 async function saveNewPassword() {
   const { error } = await database.auth.updateUser({
-    password: resetForm.elements["password"].value,
+    password: passwordForm.elements["password"].value,
   });
   if (error) {
     showMessage(resetMessage, "error", findResetError(error));
     return false;
   }
 
-  resetForm.hidden = true;
+  passwordForm.hidden = true;
   document.querySelector("#reset-done").hidden = false;
   document.querySelector("#reset-done h2").focus();
   return true;
@@ -35,11 +35,11 @@ async function checkResetLink() {
   const linkFailed = location.hash.includes("error");
 
   if (data.session && !linkFailed) {
-    resetForm.hidden = false;
+    passwordForm.hidden = false;
   } else {
     document.querySelector("#reset-expired").hidden = false;
   }
 }
 
-setUpForm(resetForm, resetMessage, saveNewPassword);
+setUpForm(passwordForm, resetMessage, saveNewPassword);
 checkResetLink();

@@ -135,8 +135,7 @@ async function removeLink(archiveItem) {
   await saveLinkChange(request, "Success: the link was removed.");
 
   linksButton.disabled = false;
-  // The button that was pressed may be gone, so move keyboard focus to the title.
-  linksTitle.focus();
+  focusHeading(linksTitle, linksMessage);
 }
 
 setUpForm(linksForm, linksMessage, addLink);

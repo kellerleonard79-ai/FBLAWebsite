@@ -24,17 +24,9 @@ async function showPositionChoices() {
   return true;
 }
 
-function clearFieldErrors() {
-  accountForm.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
-  accountForm.querySelectorAll("[aria-invalid]")
-    .forEach((field) => field.removeAttribute("aria-invalid"));
-}
-
 function prepareForm(account) {
   editedAccount = account;
-  accountForm.reset();
-  clearFieldErrors();
-  clearMessage(accountMessage);
+  resetForm(accountForm, accountMessage);
   document.querySelector("#account-dialog-title").textContent =
     account ? "Edit account" : "Add an account";
 
@@ -55,24 +47,15 @@ function openEditForm(account, button) {
 
 // ---------- Saving ----------
 
-// "single" gives an error if no row was saved. Without it, a blocked update would
-// look like it worked.
-function saveRow(row) {
-  const table = database.from("sga_accounts");
-  const request = editedAccount
-    ? table.update(row).eq("id", editedAccount.id)
-    : table.insert(row);
-  return request.select("id").single();
-}
-
 async function saveAccount() {
-  const { error } = await saveRow({
+  const row = {
     name: accountFields["account-name"].value.trim(),
     link: accountFields["account-link"].value.trim(),
     position: accountFields["account-position"].value,
     login_name: accountFields["account-login"].value.trim(),
     access_notes: accountFields["account-notes"].value.trim(),
-  });
+  };
+  const { error } = await saveRow("sga_accounts", row, editedAccount);
   if (error) {
     showMessage(accountMessage, "error",
       "Error: this account was not saved. Check your internet and try again. If it still " +
@@ -87,25 +70,8 @@ async function saveAccount() {
 
 // ---------- Setup ----------
 
-// Closing in the middle of a save could mix up two accounts, so wait until it ends.
-function isSaving() {
-  return document.querySelector("#account-save").disabled;
-}
-
 setUpForm(accountForm, accountMessage, saveAccount);
+setUpClosing(accountDialog, document.querySelector("#account-cancel"));
 
 // js/dialogs.js opens the pop-up for this button.
 document.querySelector("#add-button").addEventListener("click", () => prepareForm(null));
-
-document.querySelector("#account-cancel").addEventListener("click", function () {
-  if (!isSaving()) {
-    accountDialog.close();
-  }
-});
-
-// The browser sends "cancel" when someone presses Escape.
-accountDialog.addEventListener("cancel", function (event) {
-  if (isSaving()) {
-    event.preventDefault();
-  }
-});

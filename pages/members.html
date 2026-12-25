@@ -15,8 +15,11 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/page-helpers.js" defer></script>
   <script src="/js/forms.js" defer></script>
   <script src="/js/dialogs.js" defer></script>
+  <script src="/js/delete-dialog.js" defer></script>
+  <script src="/js/csv.js" defer></script>
   <script src="/js/member-actions.js" defer></script>
   <script src="/js/member-list.js" defer></script>
   <script src="/js/member-approve.js" defer></script>
@@ -164,15 +167,15 @@
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title">
-    <h2 id="delete-title">Reject this sign-up?</h2>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Delete?</h2>
     <p id="delete-name" style="overflow-wrap: anywhere"></p>
-    <p>This deletes their account. They can sign up again.</p>
+    <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>
       <div class="button-row">
         <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
-        <button class="button" type="submit">Reject sign-up</button>
+        <button class="button" type="submit">Delete</button>
       </div>
     </form>
   </dialog>

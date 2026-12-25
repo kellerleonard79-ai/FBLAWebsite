@@ -1,5 +1,5 @@
-// Shared parts of every form: checking fields, showing messages, and stopping a
-// button from being pressed twice.
+// Shared parts of every form: checking fields, showing messages, emptying a form, and
+// stopping a button from being pressed twice.
 //
 // Each field needs a data-error with its error text, and an empty paragraph
 // whose id is the field's id plus "-error". A text box (textarea) needs these only
@@ -36,11 +36,30 @@ function checkAllFields(form) {
 function showMessage(box, type, text) {
   box.className = `message message-${type}`;
   box.textContent = text;
+  // The button that was pressed may be far from the message, above all on a phone.
+  if (type === "success") {
+    box.scrollIntoView({ block: "center" });
+  }
 }
 
 function clearMessage(box) {
   box.className = "";
   box.textContent = "";
+}
+
+// Moves keyboard focus to a heading after a change, because the button that was pressed
+// may be gone. Moving focus can scroll the message off the screen, so this scrolls back.
+function focusHeading(heading, messageBox) {
+  heading.focus();
+  messageBox.scrollIntoView({ block: "center" });
+}
+
+// Empties a form before it opens, with nothing left from the last time.
+function resetForm(form, messageBox) {
+  form.reset();
+  clearMessage(messageBox);
+  form.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
+  form.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
 }
 
 // "send" is the function that does the form's work. It returns true when the

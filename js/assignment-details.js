@@ -24,20 +24,6 @@ function getFileName(path) {
   return path.split("/").at(-1).slice(37);
 }
 
-// The link works for 60 seconds, which is only meant to be enough to open it.
-async function openFile(submission) {
-  clearMessage(openTaskMessage);
-  const { data, error } = await database.storage
-    .from("task-files")
-    .createSignedUrl(submission.file_path, 60);
-  if (error) {
-    showMessage(openTaskMessage, "error",
-      "Error: this file could not open. Check your internet, reload the page, and try again.");
-    return;
-  }
-  location.assign(data.signedUrl);
-}
-
 function makeWorkCard(submission) {
   // The name is empty if the member deleted their account.
   const name = submission.submitted_by_name || "A former member";
@@ -58,7 +44,8 @@ function makeWorkCard(submission) {
   if (submission.file_path) {
     const fileName = getFileName(submission.file_path);
     addText(card, "p", `File: ${fileName}`);
-    addButton(buttons, "Open file", `${fileName}, from ${name}`, () => openFile(submission));
+    addButton(buttons, "Open file", `${fileName}, from ${name}`, () =>
+      openStoredFile("task-files", submission.file_path, "this file", openTaskMessage));
   }
   // The database checks this too. Here it only decides if the button shows.
   if (canAssign() || submission.member_id === currentMember.id) {

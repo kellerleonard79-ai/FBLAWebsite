@@ -3,15 +3,11 @@
 //
 // Both functions return an error message, or an empty string if it worked.
 
+// The database saves the first word. The pages show the second.
+const statusNames = { pending: "Pending", active: "Active", graduated: "Graduated" };
+
 async function saveMember(memberId, changes) {
-  // "single" gives an error if no row was saved. Without it, a blocked update
-  // would look like it worked.
-  const { error } = await database
-    .from("members")
-    .update(changes)
-    .eq("id", memberId)
-    .select("id")
-    .single();
+  const { error } = await saveRow("members", changes, { id: memberId });
   if (!error) {
     return "";
   }

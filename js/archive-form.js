@@ -8,9 +8,6 @@ const itemFields = itemForm.elements;
 const fileField = itemFields["item-file"];
 const linkField = itemFields["item-link"];
 
-// The storage area has the same limit. Checking here saves a long upload.
-const largestFile = 20 * 1024 * 1024;
-
 // The item being edited. It is null while adding a new one.
 let editedItem = null;
 
@@ -40,11 +37,6 @@ function showSuggestions(datalist, values) {
   datalist.replaceChildren(...sortUnique(values).map((value) => new Option(value, value)));
 }
 
-function clearFieldErrors() {
-  itemForm.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
-  itemForm.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
-}
-
 // Shows the file field or the link field. Turning the other one off also stops
 // js/forms.js from checking it.
 function showSourceField() {
@@ -64,9 +56,7 @@ function checkFileSize() {
 
 function prepareForm(item) {
   editedItem = item;
-  itemForm.reset();
-  clearFieldErrors();
-  clearMessage(itemMessage);
+  resetForm(itemForm, itemMessage);
   showSuggestions(document.querySelector("#category-choices"), items.map((one) => one.category));
   showSuggestions(document.querySelector("#folder-choices"), items.flatMap(listFolders));
 
@@ -97,30 +87,11 @@ function openEditForm(item, button) {
   openDialog(button);
 }
 
-// ---------- Closing the form ----------
-
-// Closing in the middle of a save could mix up two items, so wait until it ends.
-function isSaving() {
-  return document.querySelector("#item-save").disabled;
-}
-
 // ---------- Setup ----------
 
 itemFields["item-source"].addEventListener("change", showSourceField);
 fileField.addEventListener("change", checkFileSize);
+setUpClosing(itemDialog, document.querySelector("#item-cancel"));
 
 // js/dialogs.js opens the pop-up for this button.
 document.querySelector("#add-button").addEventListener("click", () => prepareForm(null));
-
-document.querySelector("#item-cancel").addEventListener("click", function () {
-  if (!isSaving()) {
-    itemDialog.close();
-  }
-});
-
-// The browser sends "cancel" when someone presses Escape.
-itemDialog.addEventListener("cancel", function (event) {
-  if (isSaving()) {
-    event.preventDefault();
-  }
-});

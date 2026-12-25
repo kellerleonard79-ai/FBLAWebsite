@@ -1,37 +1,7 @@
 // Shows each committee as a card.
 
-function addText(parent, tagName, text) {
-  const element = document.createElement(tagName);
-  element.textContent = text;
-  parent.append(element);
-}
-
-// Such as "Casey Class, Junior Class President, grade 11". Many members have no
-// position, and the adviser has no grade.
-function describeMember(member) {
-  const parts = [member.full_name];
-  if (member.member_position) {
-    parts.push(member.member_position);
-  }
-  if (member.grade) {
-    parts.push(`grade ${member.grade}`);
-  }
-  return parts.join(", ");
-}
-
 function findChair(committee) {
   return committee.members.find((member) => member.is_chair);
-}
-
-// The label includes a name, because "Edit" alone does not tell a screen reader
-// user which committee or member it is for.
-function makeButton(text, name) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "button button-secondary button-small";
-  button.textContent = text;
-  button.setAttribute("aria-label", `${text}: ${name}`);
-  return button;
 }
 
 function addRoster(card, committee) {
@@ -45,26 +15,19 @@ function addRoster(card, committee) {
   addText(card, "p", `Members: ${committee.members.length}`);
 
   const list = document.createElement("ul");
-  committee.members.forEach((member) => addText(list, "li", describeMember(member)));
+  committee.members.forEach((member) => addText(list, "li", describePerson(member)));
   card.append(list);
 }
 
-function makeManagerButtons(committee) {
-  const membersButton = makeButton("Members", committee.name);
+function addManagerButtons(card, committee) {
+  const buttons = addText(card, "div", "");
+  buttons.className = "button-row";
+
+  const membersButton = addButton(buttons, "Members", committee.name, () => openRoster(committee));
   // js/committee-roster.js uses this id to find the button again.
   membersButton.id = `members-${committee.id}`;
-  membersButton.addEventListener("click", () => openRoster(committee));
-
-  const editButton = makeButton("Edit", committee.name);
-  editButton.addEventListener("click", () => openEditForm(committee, editButton));
-
-  const deleteButton = makeButton("Delete", committee.name);
-  deleteButton.addEventListener("click", () => openDeleteQuestion(committee, deleteButton));
-
-  const buttons = document.createElement("div");
-  buttons.className = "button-row";
-  buttons.append(membersButton, editButton, deleteButton);
-  return buttons;
+  addButton(buttons, "Edit", committee.name, (button) => openEditForm(committee, button));
+  addButton(buttons, "Delete", committee.name, (button) => askToDeleteCommittee(committee, button));
 }
 
 function makeCard(committee) {
@@ -76,7 +39,7 @@ function makeCard(committee) {
   }
   addRoster(card, committee);
   if (canManage()) {
-    card.append(makeManagerButtons(committee));
+    addManagerButtons(card, committee);
   }
   return card;
 }

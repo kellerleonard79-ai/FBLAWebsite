@@ -12,23 +12,6 @@ function describeAdder(row) {
   return `${row.added_by_name || "a former member"} on ${date}`;
 }
 
-function addText(parent, tagName, text) {
-  const element = document.createElement(tagName);
-  element.textContent = text;
-  parent.append(element);
-  return element;
-}
-
-// "description" tells screen reader users which account or transaction the
-// button is for, because "Edit" alone does not.
-function addButton(parent, text, description, whenClicked) {
-  const button = addText(parent, "button", text);
-  button.type = "button";
-  button.className = "button button-secondary button-small";
-  button.setAttribute("aria-label", `${text} ${description}`);
-  button.addEventListener("click", () => whenClicked(button));
-}
-
 function makeAccountCard(account) {
   const card = document.createElement("article");
   card.className = "card";
@@ -44,7 +27,7 @@ function makeAccountCard(account) {
 
   const buttons = document.createElement("div");
   buttons.className = "button-row";
-  addButton(buttons, "Transactions", `for ${account.name}`, () => openAccount(account));
+  addButton(buttons, "Transactions", account.name, () => openAccount(account));
   if (canManage) {
     addButton(buttons, "Edit", account.name, (button) => openAccountForm(account, button));
     addButton(buttons, "Delete", account.name, (button) => askToDeleteAccount(account, button));

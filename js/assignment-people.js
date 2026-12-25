@@ -14,19 +14,6 @@ let pickedPeople = [];
 
 // ---------- Loading the choices ----------
 
-// Such as "Casey Class, Junior Class President, grade 11". Many members have no
-// position, and the adviser has no grade.
-function describePerson(person) {
-  const parts = [person.full_name];
-  if (person.member_position) {
-    parts.push(person.member_position);
-  }
-  if (person.grade) {
-    parts.push(`grade ${person.grade}`);
-  }
-  return parts.join(", ");
-}
-
 function makeChoiceGroup(label, choices) {
   const group = document.createElement("optgroup");
   group.label = label;

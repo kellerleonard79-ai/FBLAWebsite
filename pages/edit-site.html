@@ -15,8 +15,11 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/page-helpers.js" defer></script>
   <script src="/js/forms.js" defer></script>
   <script src="/js/dialogs.js" defer></script>
+  <script src="/js/delete-dialog.js" defer></script>
+  <script src="/js/csv.js" defer></script>
   <script src="/js/site-settings.js" defer></script>
   <script src="/js/edit-site-announcements.js" defer></script>
   <script src="/js/edit-site-settings.js" defer></script>
@@ -230,21 +233,21 @@
 
       <div id="announcement-message" role="alert"></div>
       <div class="button-row">
-        <button class="button" type="submit" id="announcement-save">Save announcement</button>
+        <button class="button" type="submit">Save announcement</button>
         <button class="button button-secondary" type="button" id="announcement-cancel">Cancel</button>
       </div>
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title">
-    <h2 id="delete-title">Delete this?</h2>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Delete?</h2>
     <p id="delete-name" style="overflow-wrap: anywhere"></p>
-    <p>You cannot undo this.</p>
+    <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>
       <div class="button-row">
-        <button class="button button-secondary" type="button" id="delete-cancel">Keep it</button>
-        <button class="button" type="submit">Delete it</button>
+        <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
+        <button class="button" type="submit">Delete</button>
       </div>
     </form>
   </dialog>

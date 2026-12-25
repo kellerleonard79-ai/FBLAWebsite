@@ -98,9 +98,10 @@ async function showChanges(text, part) {
   await loadElections();
   // The part is hidden if the last election was deleted.
   const isShowing = shownElection !== null;
-  showMessage(isShowing ? document.querySelector(`#${part}-message`) : electionMessage,
-    "success", text);
-  document.querySelector(isShowing ? `#${part}-title` : "#elections-title").focus();
+  const messageBox = isShowing ? document.querySelector(`#${part}-message`) : electionMessage;
+  showMessage(messageBox, "success", text);
+  focusHeading(document.querySelector(isShowing ? `#${part}-title` : "#elections-title"),
+    messageBox);
 }
 
 function clearPageMessages() {

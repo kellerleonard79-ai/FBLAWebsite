@@ -37,7 +37,7 @@ async function showCheckInChange(error, text) {
 
   showMessage(attendanceMessage, "success", text);
   await loadAttendance();
-  attendanceTitle.focus();
+  focusHeading(attendanceTitle, attendanceMessage);
 }
 
 async function openCheckIn() {

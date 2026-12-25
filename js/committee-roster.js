@@ -20,33 +20,26 @@ function showMemberChoices(committee) {
   // Removes every choice except the first one, which is "Choose a member".
   memberField.length = 1;
   choices.forEach((member) =>
-    memberField.add(new Option(describeMember(member), member.member_id)));
+    memberField.add(new Option(describePerson(member), member.member_id)));
 }
 
-function makeChairButton(member) {
+function addChairButton(parent, member) {
   if (member.is_chair) {
-    const button = makeButton("Remove as chair", member.full_name);
-    button.addEventListener("click", () => removeChair(member));
-    return button;
+    addButton(parent, "Remove as chair", member.full_name, () => removeChair(member));
+  } else {
+    addButton(parent, "Make chair", member.full_name, () => makeChair(member));
   }
-
-  const button = makeButton("Make chair", member.full_name);
-  button.addEventListener("click", () => makeChair(member));
-  return button;
 }
 
 function makeRosterRow(member) {
   const row = document.createElement("li");
   const joined = new Date(member.joined_at).toLocaleDateString("en-US", { dateStyle: "medium" });
-  addText(row, "p", `${describeMember(member)}. Joined ${joined}.`);
+  addText(row, "p", `${describePerson(member)}. Joined ${joined}.`);
 
-  const removeButton = makeButton("Remove", member.full_name);
-  removeButton.addEventListener("click", () => removeMember(member));
-
-  const buttons = document.createElement("div");
+  const buttons = addText(row, "div", "");
   buttons.className = "button-row";
-  buttons.append(makeChairButton(member), removeButton);
-  row.append(buttons);
+  addChairButton(buttons, member);
+  addButton(buttons, "Remove", member.full_name, () => removeMember(member));
   return row;
 }
 

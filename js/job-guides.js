@@ -80,8 +80,7 @@ async function showChanges(messageText) {
   if (await showGuide()) {
     showMessage(guidesMessage, "success", messageText);
   }
-  // The button that was pressed may be gone, so move keyboard focus to the guide.
-  guideTitle.focus();
+  focusHeading(guideTitle, guidesMessage);
 }
 
 // ---------- Old officers ----------

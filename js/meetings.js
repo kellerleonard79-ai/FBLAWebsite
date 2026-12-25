@@ -44,8 +44,7 @@ async function showMeetingChanges(text) {
   await loadMeetings();
   await refreshAgenda();
   await refreshAttendance();
-  // The button that was pressed is gone, so move keyboard focus to the list.
-  document.querySelector("#meetings-title").focus();
+  focusHeading(document.querySelector("#meetings-title"), meetingsMessage);
 }
 
 async function startMeetings() {

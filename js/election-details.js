@@ -64,7 +64,7 @@ function askToDeleteElection(button) {
     title: "Delete this election?",
     text: `${shownElection.name}. This also deletes its races and interview times. You cannot ` +
       "undo this.",
-    buttonText: "Delete election",
+    buttonText: "Delete",
     action: () => deleteRow("elections", shownElection.id),
     successText: "Success: the election was deleted.",
     part: "details",

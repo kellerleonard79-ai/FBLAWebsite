@@ -51,7 +51,7 @@ function askToDeleteRace(race, button) {
   askFirst({
     title: "Delete this race?",
     text: `${race.position}. You can only delete a race that nobody has applied for.`,
-    buttonText: "Delete race",
+    buttonText: "Delete",
     action: () => deleteRow("races", race.id),
     successText: "Success: the race was deleted.",
     part: "races",
@@ -99,15 +99,15 @@ function openRaceForm(race, button) {
 }
 
 async function saveRace() {
-  const table = database.from("races");
   // The database saves "everyone" as an empty grade.
-  const grade = gradeField.value === "everyone" ? null : gradeField.value;
-  const request = editedRace
-    ? table.update({ voting_grade: grade }).eq("id", editedRace.id)
-    : table.insert({
-      election_id: shownElection.id, position: positionField.value, voting_grade: grade,
-    });
-  const { error } = await request.select("id").single();
+  const row = { voting_grade: gradeField.value === "everyone" ? null : gradeField.value };
+  // A race always keeps its election and position, so only a new one sends these.
+  if (!editedRace) {
+    row.election_id = shownElection.id;
+    row.position = positionField.value;
+  }
+
+  const { error } = await saveRow("races", row, editedRace);
   if (error) {
     showMessage(raceFormMessage, "error", describeError(error));
     return false;

@@ -6,15 +6,14 @@ const transactionsSection = document.querySelector("#transactions-section");
 let shownAccount = null;
 let transactions = [];
 
-// Without a time, the browser would treat the date as London time, and show the
-// day before in Florida.
-function formatDate(date) {
+// Such as "Jan 31, 2026". js/page-helpers.js explains the "T00:00".
+function formatShortDate(date) {
   return new Date(`${date}T00:00`).toLocaleDateString("en-US", { dateStyle: "medium" });
 }
 
 function describeTransaction(transaction) {
   const amount = formatMoney(transaction.amount);
-  return `${transaction.type}, ${amount}, ${formatDate(transaction.transaction_date)}`;
+  return `${transaction.type}, ${amount}, ${formatShortDate(transaction.transaction_date)}`;
 }
 
 // Supabase sends at most 1,000 rows at a time, so keep asking until none are left.
@@ -44,7 +43,7 @@ async function loadAllTransactions(accountId) {
 
 function makeTransactionRow(transaction) {
   const row = document.createElement("tr");
-  addText(row, "td", formatDate(transaction.transaction_date));
+  addText(row, "td", formatShortDate(transaction.transaction_date));
   addText(row, "td", transaction.type);
   addText(row, "td", formatMoney(transaction.amount)).className = "number";
 

@@ -1,4 +1,5 @@
-// Shows the results of each grade, and shows the adviser which numbers voted.
+// Shows the results of each grade, clears the votes, and shows the adviser which numbers
+// voted.
 
 const resultsStatus = document.querySelector("#results-status");
 const resultsTables = document.querySelector("#results-tables");
@@ -31,9 +32,9 @@ function makeGradeTable(grade, results) {
   addHeadings(table);
 
   const tableBody = addText(table, "tbody", "");
-  titles.filter((one) => one.grade === grade).forEach(function (one) {
+  titles.filter((courtTitle) => courtTitle.grade === grade).forEach(function (courtTitle) {
     results
-      .filter((result) => result.title === one.title)
+      .filter((result) => result.title === courtTitle.title)
       .sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name))
       .forEach((result) => addResultRow(tableBody, result));
   });
@@ -71,6 +72,25 @@ async function loadResults() {
       ...[9, 10, 11, 12].map((grade) => makeGradeTable(grade, results)));
   }
 }
+
+// ---------- Clearing the votes ----------
+
+const clearButton = document.querySelector("#clear-button");
+
+function askToClearVotes() {
+  askFirst({
+    title: "Clear all votes?",
+    text: "This erases the votes from every grade, and every student number can vote again. " +
+      "Only do this after a test. You cannot undo it.",
+    buttonText: "Clear all votes",
+    action: () => database.rpc("clear_court_votes"),
+    successText: "Success: all votes were cleared.",
+    // The message is at the top of the page, close to this heading.
+    part: "voting-title",
+  }, clearButton);
+}
+
+clearButton.addEventListener("click", askToClearVotes);
 
 // ---------- Numbers that voted ----------
 

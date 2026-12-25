@@ -1,6 +1,6 @@
 // The form where an admin starts a handoff by giving someone a position. It saves the
 // same way that the profile page does, and the database does the rest.
-// js/election-confirm.js has the pop-up that asks first.
+// js/confirm-dialog.js has the pop-up that asks first.
 
 const startForm = document.querySelector("#start-form");
 const startMessage = document.querySelector("#start-message");
@@ -45,7 +45,7 @@ async function loadStartChoices() {
 
 // ---------- Asking and saving ----------
 
-// js/election-confirm.js uses this to show why a save did not work.
+// js/confirm-dialog.js uses this to show why a save did not work.
 function describeError(error) {
   return error.message;
 }

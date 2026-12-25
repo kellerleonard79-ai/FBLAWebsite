@@ -22,15 +22,16 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/page-helpers.js" defer></script>
   <script src="/js/forms.js" defer></script>
+  <script src="/js/dialogs.js" defer></script>
+  <script src="/js/delete-dialog.js" defer></script>
   <script src="/js/member-actions.js" defer></script>
   <script src="/js/member-delete.js" defer></script>
   <script src="/js/profile-shirt.js" defer></script>
   <script src="/js/profile-attendance.js" defer></script>
   <script src="/js/profile-edit.js" defer></script>
   <script src="/js/profile-password.js" defer></script>
-  <!-- After the two files above, so a form is filled in before it opens. -->
-  <script src="/js/dialogs.js" defer></script>
   <!-- Last, because it uses the files above. -->
   <script src="/js/profile.js" defer></script>
 </head>
@@ -233,17 +234,15 @@
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title">
-    <h2 id="delete-title">Delete this account?</h2>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Delete?</h2>
     <p id="delete-name" style="overflow-wrap: anywhere"></p>
-    <p>The member and their details will be gone. You cannot undo this. For someone who left
-      school, you can change their status to Graduated instead.</p>
+    <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>
       <div class="button-row">
-        <button class="button button-secondary" type="button" id="delete-cancel">Keep
-          account</button>
-        <button class="button" type="submit">Delete account</button>
+        <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
+        <button class="button" type="submit">Delete</button>
       </div>
     </form>
   </dialog>

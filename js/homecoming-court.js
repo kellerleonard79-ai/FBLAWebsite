@@ -12,13 +12,6 @@ let titles = [];
 let candidates = [];
 let voting = null;
 
-function addText(parent, tagName, text) {
-  const element = document.createElement(tagName);
-  element.textContent = text;
-  parent.append(element);
-  return element;
-}
-
 // P0001 is the database's code for an error message that we wrote ourselves in
 // 006_homecoming_court.sql. It can happen when another admin made a change first.
 function describeError(error) {
@@ -55,7 +48,7 @@ async function loadCourt() {
 async function showChanges(text, headingId) {
   showMessage(courtMessage, "success", text);
   await loadCourt();
-  document.getElementById(headingId).focus();
+  focusHeading(document.getElementById(headingId), courtMessage);
 }
 
 async function startCourt() {

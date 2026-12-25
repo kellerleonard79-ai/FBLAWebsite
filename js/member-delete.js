@@ -1,36 +1,29 @@
-// Asks before deleting an account. The members page uses it to reject a sign-up,
-// and the profile page uses it to delete a member.
+// Asks before deleting an account. js/delete-dialog.js has the pop-up. The members page
+// rejects sign-ups with this, and the profile page deletes members.
 //
-// Each page has its own words in the pop-up, and its own showDeleted function.
+// manageAccount is in js/member-actions.js. Each page has its own showDeleted function.
 
-const deleteDialog = document.querySelector("#delete-dialog");
-const deleteForm = document.querySelector("#delete-form");
-const deleteMessage = document.querySelector("#delete-message");
-
-let memberToDelete = null;
-
-function openDeleteQuestion(member, button) {
-  memberToDelete = member;
-  clearMessage(deleteMessage);
-  document.querySelector("#delete-name").textContent =
-    `${member.full_name}, student number ${member.student_number}`;
-  button.dataset.opens = "delete-dialog";
-  openDialog(button);
+function describeAccount(member) {
+  return `${member.full_name}, student number ${member.student_number}`;
 }
 
-async function deleteMember() {
-  // Remember the member, in case another one is chosen before this finishes.
-  const member = memberToDelete;
-  const errorText = await manageAccount("delete", member.id);
-  if (errorText) {
-    showMessage(deleteMessage, "error", errorText);
-    return false;
-  }
-
-  deleteDialog.close();
-  await showDeleted(member);
-  return false;
+function askToRejectSignUp(member, button) {
+  openDeleteQuestion({
+    title: "Reject this sign-up?",
+    name: describeAccount(member),
+    warning: "This deletes their account. They can sign up again.",
+    action: () => manageAccount("delete", member.id),
+    showChanges: () => showDeleted(member),
+  }, button);
 }
 
-setUpForm(deleteForm, deleteMessage, deleteMember);
-document.querySelector("#delete-cancel").addEventListener("click", () => deleteDialog.close());
+function askToDeleteMember(member, button) {
+  openDeleteQuestion({
+    title: "Delete this account?",
+    name: describeAccount(member),
+    warning: "The member and their details will be gone. You cannot undo this. For someone " +
+      "who left school, you can change their status to Graduated instead.",
+    action: () => manageAccount("delete", member.id),
+    showChanges: () => showDeleted(member),
+  }, button);
+}

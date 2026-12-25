@@ -1,60 +1,29 @@
-// Asks before deleting an announcement or a newsletter email, then deletes it.
-
-const deleteDialog = document.querySelector("#delete-dialog");
-const deleteForm = document.querySelector("#delete-form");
-const deleteMessage = document.querySelector("#delete-message");
-
-// What the question is about: the table, how to find the row, and what to do after.
-let rowToDelete = null;
-
-function openDeleteQuestion(title, name, button) {
-  document.querySelector("#delete-title").textContent = title;
-  document.querySelector("#delete-name").textContent = name;
-  clearMessage(deleteMessage);
-  button.dataset.opens = "delete-dialog";
-  openDialog(button);
-}
+// Asks before deleting an announcement or a newsletter email. js/delete-dialog.js has the
+// pop-up.
 
 function askToDeleteAnnouncement(announcement, button) {
-  rowToDelete = {
-    table: "announcements",
-    column: "id",
-    value: announcement.id,
+  openDeleteQuestion({
+    title: "Delete this announcement?",
+    name: announcement.title,
+    warning: "You cannot undo this.",
+    action: () => deleteOneRow("announcements", announcement.id),
     showChanges: () => showAnnouncementChanges("Success: the announcement was deleted."),
-  };
-  openDeleteQuestion("Delete this announcement?", announcement.title, button);
+  }, button);
 }
 
-function askToDeleteEmail(row, button) {
-  rowToDelete = {
-    table: "newsletter_emails",
-    column: "email",
-    value: row.email,
+function askToDeleteEmail(email, button) {
+  openDeleteQuestion({
+    title: "Delete this email?",
+    name: email,
+    warning: "You cannot undo this.",
+    action: () => deleteEmail(email),
     showChanges: () => showNewsletterChanges("Success: the email was deleted."),
-  };
-  openDeleteQuestion("Delete this email?", row.email, button);
+  }, button);
 }
 
-async function deleteRow() {
-  // Remember the row, in case another one is chosen before this finishes.
-  const { table, column, value, showChanges } = rowToDelete;
+// This table has no ids, so deleteOneRow cannot find the row.
+async function deleteEmail(email) {
   const { error } = await database
-    .from(table)
-    .delete()
-    .eq(column, value)
-    .select(column)
-    .single();
-  if (error) {
-    showMessage(deleteMessage, "error",
-      "Error: this was not deleted. Check your internet and try again. If it still does " +
-      "not work, reload the page.");
-    return false;
-  }
-
-  deleteDialog.close();
-  await showChanges();
-  return false;
+    .from("newsletter_emails").delete().eq("email", email).select("email").single();
+  return error ? deleteErrorText : "";
 }
-
-setUpForm(deleteForm, deleteMessage, deleteRow);
-document.querySelector("#delete-cancel").addEventListener("click", () => deleteDialog.close());

@@ -141,8 +141,7 @@ async function refreshAgenda() {
 async function showAgendaChanges(text) {
   showMessage(agendaMessage, "success", text);
   await loadAgenda();
-  // The button that was pressed is gone, so move keyboard focus to the title.
-  agendaTitle.focus();
+  focusHeading(agendaTitle, agendaMessage);
 }
 
 // ---------- Moving items ----------
@@ -176,9 +175,10 @@ async function moveItem(item, moveUp) {
     showMessage(agendaMessage, "error", saveErrorText);
   } else {
     await loadAgenda();
+    focusMoveButton(item, moveUp);
+    // Last, because moving focus can scroll the message off the screen.
     showMessage(agendaMessage, "success",
       `Success: "${item.content}" moved ${moveUp ? "up" : "down"}.`);
-    focusMoveButton(item, moveUp);
   }
   isMoving = false;
 }

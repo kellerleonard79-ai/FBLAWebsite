@@ -13,25 +13,10 @@ let editedAnnouncement = null;
 
 // ---------- Cards ----------
 
-function addText(parent, tagName, text) {
-  const element = document.createElement(tagName);
-  element.textContent = text;
-  parent.append(element);
-  return element;
-}
-
-function formatDate(date) {
-  return new Date(date).toLocaleDateString("en-US", { dateStyle: "medium" });
-}
-
-// "description" tells screen reader users what the button is for, because "Edit"
-// alone does not.
-function addButton(parent, text, description, whenClicked) {
-  const button = addText(parent, "button", text);
-  button.type = "button";
-  button.className = "button button-secondary button-small";
-  button.setAttribute("aria-label", `${text} ${description}`);
-  button.addEventListener("click", () => whenClicked(button));
+// Such as "Jan 31, 2026". "time" also has the hour, so this is not the same as formatDate
+// in js/page-helpers.js.
+function formatShortDate(time) {
+  return new Date(time).toLocaleDateString("en-US", { dateStyle: "medium" });
 }
 
 function makeAnnouncementCard(announcement) {
@@ -51,9 +36,9 @@ function makeAnnouncementCard(announcement) {
 
   // The name is empty if the person deleted their account.
   const writer = announcement.added_by_name || "a former member";
-  addText(card, "p", `Written by ${writer} on ${formatDate(announcement.added_at)}`);
+  addText(card, "p", `Written by ${writer} on ${formatShortDate(announcement.added_at)}`);
   if (announcement.published_at) {
-    addText(card, "p", `First published on ${formatDate(announcement.published_at)}`);
+    addText(card, "p", `First published on ${formatShortDate(announcement.published_at)}`);
   }
 
   const buttons = addText(card, "div", "");
@@ -84,19 +69,14 @@ async function loadAnnouncements() {
 async function showAnnouncementChanges(text) {
   showMessage(announcementsMessage, "success", text);
   await loadAnnouncements();
-  // The button that was pressed may be gone, so move keyboard focus to the heading.
-  document.querySelector("#announcements-title").focus();
+  focusHeading(document.querySelector("#announcements-title"), announcementsMessage);
 }
 
 // ---------- Form ----------
 
 function prepareAnnouncementForm(announcement) {
   editedAnnouncement = announcement;
-  announcementForm.reset();
-  clearMessage(announcementMessage);
-  announcementForm.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
-  announcementForm.querySelectorAll("[aria-invalid]")
-    .forEach((field) => field.removeAttribute("aria-invalid"));
+  resetForm(announcementForm, announcementMessage);
   document.querySelector("#announcement-dialog-title").textContent =
     announcement ? "Edit announcement" : "Add an announcement";
 
@@ -119,11 +99,7 @@ async function saveAnnouncement() {
     body: bodyField.value.trim(),
     is_published: statusField.value === "published",
   };
-  const table = database.from("announcements");
-  const request = editedAnnouncement
-    ? table.update(row).eq("id", editedAnnouncement.id)
-    : table.insert(row);
-  const { error } = await request.select("id").single();
+  const { error } = await saveRow("announcements", row, editedAnnouncement);
   if (error) {
     showMessage(announcementMessage, "error",
       "Error: this announcement was not saved. Check your internet and try again. If it " +
@@ -140,27 +116,9 @@ async function saveAnnouncement() {
 
 // ---------- Setup ----------
 
-// Closing in the middle of a save could mix up two announcements, so wait until
-// it ends. js/forms.js turns the save button off during a save.
-function isSavingAnnouncement() {
-  return document.querySelector("#announcement-save").disabled;
-}
-
 setUpForm(announcementForm, announcementMessage, saveAnnouncement);
+setUpClosing(announcementDialog, document.querySelector("#announcement-cancel"));
 
 // js/dialogs.js opens the pop-up for this button.
 document.querySelector("#add-announcement")
   .addEventListener("click", () => prepareAnnouncementForm(null));
-
-document.querySelector("#announcement-cancel").addEventListener("click", function () {
-  if (!isSavingAnnouncement()) {
-    announcementDialog.close();
-  }
-});
-
-// The browser sends "cancel" when someone presses Escape.
-announcementDialog.addEventListener("cancel", function (event) {
-  if (isSavingAnnouncement()) {
-    event.preventDefault();
-  }
-});

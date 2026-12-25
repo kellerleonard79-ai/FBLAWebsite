@@ -72,10 +72,7 @@ function checkEndorsement() {
 }
 
 function makeEndorsementPath(file) {
-  // Storage refuses some symbols and very long names. The random id keeps two files
-  // with the same name apart.
-  const safeName = file.name.replace(/[^\w.-]/g, "_").slice(-100);
-  return `${currentMember.id}/${crypto.randomUUID()}-${safeName}`;
+  return `${currentMember.id}/${makeSafeName(file)}`;
 }
 
 async function saveApplication() {

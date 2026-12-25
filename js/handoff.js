@@ -34,7 +34,7 @@ async function showHandoffs() {
   }
 }
 
-// js/election-confirm.js calls this after an admin started a handoff.
+// js/confirm-dialog.js calls this after an admin started a handoff.
 async function showChanges(messageText) {
   showMessage(handoffMessage, "success", messageText);
   try {
@@ -45,7 +45,7 @@ async function showChanges(messageText) {
     console.error(error);
     showLoadError();
   }
-  document.querySelector("#all-handoffs-title").focus();
+  focusHeading(document.querySelector("#all-handoffs-title"), handoffMessage);
 }
 
 async function startPage() {

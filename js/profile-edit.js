@@ -60,5 +60,5 @@ async function saveDetails() {
 
 // js/dialogs.js opens the pop-up for this button.
 document.querySelector("#edit-button").addEventListener("click", fillEditForm);
-document.querySelector("#edit-cancel").addEventListener("click", () => editDialog.close());
 setUpForm(editForm, editMessage, saveDetails);
+setUpClosing(editDialog, document.querySelector("#edit-cancel"));

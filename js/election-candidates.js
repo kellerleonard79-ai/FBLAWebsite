@@ -80,16 +80,7 @@ async function review(candidate, newStatus, button) {
   await showChanges(`Success: ${candidate.members.full_name} is ${result}.`, "races");
 }
 
-// The link works for 60 seconds, which is only meant to be enough to open it.
-async function openEndorsement(candidate) {
+function openEndorsement(candidate) {
   clearPageMessages();
-  const { data, error } = await database.storage
-    .from("endorsements")
-    .createSignedUrl(candidate.endorsement_path, 60);
-  if (error) {
-    showMessage(racesMessage, "error", "Error: the endorsement could not open. Check your " +
-      "internet, reload the page, and try again.");
-    return;
-  }
-  location.assign(data.signedUrl);
+  openStoredFile("endorsements", candidate.endorsement_path, "the endorsement", racesMessage);
 }

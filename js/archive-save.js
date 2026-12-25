@@ -26,18 +26,7 @@ function readDetails() {
 // admin can edit someone else's item, so this is not always the current member.
 function makeFilePath(file) {
   const folder = editedItem ? editedItem.added_by : currentMember.id;
-  // Storage refuses some symbols and very long names. The random id keeps two
-  // files with the same name apart.
-  const safeName = file.name.replace(/[^\w.-]/g, "_").slice(-100);
-  return `${folder}/${crypto.randomUUID()}-${safeName}`;
-}
-
-// "single" gives an error if no row was saved. Without it, a blocked update would
-// look like it worked.
-function saveRow(row) {
-  const table = database.from("archive_items");
-  const request = editedItem ? table.update(row).eq("id", editedItem.id) : table.insert(row);
-  return request.select("id").single();
+  return `${folder}/${makeSafeName(file)}`;
 }
 
 function showSaveError() {
@@ -65,7 +54,7 @@ async function saveItem() {
     row.link = linkField.value;
   }
 
-  const { error } = await saveRow(row);
+  const { error } = await saveRow("archive_items", row, editedItem);
   if (error) {
     // Do not leave behind a file that no item uses.
     if (newFile) {

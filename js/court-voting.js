@@ -4,13 +4,15 @@ const openButton = document.querySelector("#open-button");
 const closeButton = document.querySelector("#close-button");
 
 function findEmptyTitles() {
-  return titles.filter((one) => !candidates.some((candidate) => candidate.title === one.title));
+  return titles.filter((courtTitle) =>
+    !candidates.some((candidate) => candidate.title === courtTitle.title));
 }
 
 // A grade can only vote when both of its lists have a name.
 function showEmptyLists() {
   const emptyTitles = findEmptyTitles();
-  const names = emptyTitles.map((one) => `${one.title} (grade ${one.grade})`);
+  const names = emptyTitles.map((courtTitle) =>
+    `${courtTitle.title} (grade ${courtTitle.grade})`);
   const box = document.querySelector("#empty-lists");
   box.hidden = names.length === 0;
   box.textContent = `Warning: nobody is on these lists: ${names.join(", ")}. ` +

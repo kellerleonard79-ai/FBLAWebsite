@@ -58,14 +58,14 @@ async function showTaskChanges(text) {
   clearMessage(openTaskMessage);
   showMessage(tasksMessage, "success", text);
   await loadTasks();
-  document.querySelector("#tasks-title").focus();
+  focusHeading(document.querySelector("#tasks-title"), tasksMessage);
 }
 
 async function showOpenTaskChanges(text) {
   clearMessage(tasksMessage);
   showMessage(openTaskMessage, "success", text);
   await loadTasks();
-  openTaskTitle.focus();
+  focusHeading(openTaskTitle, openTaskMessage);
 }
 
 // Every approved member may use this page. The database sends only the tasks that

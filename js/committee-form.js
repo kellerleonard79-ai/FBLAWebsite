@@ -13,15 +13,14 @@ let editedCommittee = null;
 
 function prepareForm(committee) {
   editedCommittee = committee;
-  nameField.value = committee ? committee.name : "";
-  descriptionField.value = committee ? committee.description : "";
+  resetForm(committeeForm, committeeMessage);
   document.querySelector("#committee-dialog-title").textContent =
     committee ? "Edit committee" : "Add a committee";
 
-  // Clear anything left from the last time the form was open.
-  clearMessage(committeeMessage);
-  nameField.removeAttribute("aria-invalid");
-  document.querySelector("#committee-name-error").textContent = "";
+  if (committee) {
+    nameField.value = committee.name;
+    descriptionField.value = committee.description;
+  }
 }
 
 function openEditForm(committee, button) {
@@ -32,21 +31,12 @@ function openEditForm(committee, button) {
 
 // ---------- Saving ----------
 
-// "single" gives an error if no row was saved. Without it, a blocked update would
-// look like it worked.
-function saveRow(row) {
-  const table = database.from("committees");
-  const request = editedCommittee
-    ? table.update(row).eq("id", editedCommittee.id)
-    : table.insert(row);
-  return request.select("id").single();
-}
-
 async function saveCommittee() {
-  const { error } = await saveRow({
+  const row = {
     name: nameField.value.trim(),
     description: descriptionField.value.trim(),
-  });
+  };
+  const { error } = await saveRow("committees", row, editedCommittee);
 
   // 23505 is the database's code for a value that must be unique but is not.
   if (error && error.code === "23505") {
@@ -68,25 +58,8 @@ async function saveCommittee() {
 
 // ---------- Setup ----------
 
-// Closing in the middle of a save could mix up two committees, so wait until it ends.
-function isSaving() {
-  return document.querySelector("#committee-save").disabled;
-}
-
 setUpForm(committeeForm, committeeMessage, saveCommittee);
+setUpClosing(committeeDialog, document.querySelector("#committee-cancel"));
 
 // js/dialogs.js opens the pop-up for this button.
 document.querySelector("#add-button").addEventListener("click", () => prepareForm(null));
-
-document.querySelector("#committee-cancel").addEventListener("click", function () {
-  if (!isSaving()) {
-    committeeDialog.close();
-  }
-});
-
-// The browser sends "cancel" when someone presses Escape.
-committeeDialog.addEventListener("cancel", function (event) {
-  if (isSaving()) {
-    event.preventDefault();
-  }
-});

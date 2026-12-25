@@ -15,14 +15,16 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/page-helpers.js" defer></script>
   <script src="/js/forms.js" defer></script>
   <script src="/js/dialogs.js" defer></script>
+  <script src="/js/delete-dialog.js" defer></script>
   <script src="/js/old-access.js" defer></script>
-  <script src="/js/account-list.js" defer></script>
-  <script src="/js/account-form.js" defer></script>
-  <script src="/js/account-delete.js" defer></script>
+  <script src="/js/sga-account-list.js" defer></script>
+  <script src="/js/sga-account-form.js" defer></script>
+  <script src="/js/sga-account-delete.js" defer></script>
   <!-- Last, because it uses the files above. -->
-  <script src="/js/accounts.js" defer></script>
+  <script src="/js/sga-accounts.js" defer></script>
 </head>
 <body class="dashboard-page">
   <!-- Lets keyboard and screen reader users jump past the menu -->
@@ -41,7 +43,7 @@
     <!-- js/old-access.js fills this in for officers whose term just ended -->
     <div id="old-access" role="status"></div>
 
-    <!-- js/accounts.js shows this to people who may change the list -->
+    <!-- js/sga-accounts.js shows this to people who may change the list -->
     <div id="add-account" class="section" hidden>
       <button class="button" type="button" id="add-button" data-opens="account-dialog">Add account</button>
     </div>
@@ -51,7 +53,7 @@
       <h2 id="accounts-title" tabindex="-1">Accounts</h2>
       <div id="accounts-message" role="alert"></div>
       <p id="no-accounts" hidden></p>
-      <!-- js/account-list.js adds one card for each account -->
+      <!-- js/sga-account-list.js adds one card for each account -->
       <div id="account-list" class="columns"></div>
     </section>
   </main>
@@ -86,7 +88,7 @@
 
       <div class="field">
         <label for="account-position">Position in charge</label>
-        <!-- js/account-form.js adds the positions -->
+        <!-- js/sga-account-form.js adds the positions -->
         <select id="account-position" required
           aria-describedby="account-position-hint account-position-error"
           data-error="choose a position.">
@@ -119,22 +121,21 @@
 
       <div id="account-message" role="alert"></div>
       <div class="button-row">
-        <button class="button" type="submit" id="account-save">Save account</button>
+        <button class="button" type="submit">Save account</button>
         <button class="button button-secondary" type="button" id="account-cancel">Cancel</button>
       </div>
     </form>
   </dialog>
 
-  <dialog id="delete-dialog" aria-labelledby="delete-title">
-    <h2 id="delete-title">Delete this account?</h2>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Delete?</h2>
     <p id="delete-name" style="overflow-wrap: anywhere"></p>
-    <p>This only removes it from this list. The real account stays open. You cannot undo
-      this.</p>
+    <p id="delete-warning"></p>
     <form id="delete-form">
       <div id="delete-message" role="alert"></div>
       <div class="button-row">
-        <button class="button button-secondary" type="button" id="delete-cancel">Keep account</button>
-        <button class="button" type="submit">Delete account</button>
+        <button class="button button-secondary" type="button" id="delete-cancel">Cancel</button>
+        <button class="button" type="submit">Delete</button>
       </div>
     </form>
   </dialog>

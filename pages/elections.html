@@ -16,10 +16,12 @@
   <script src="/vendor/supabase.js" defer></script>
   <script src="/js/supabase.js" defer></script>
   <script src="/js/permissions.js" defer></script>
+  <script src="/js/page-helpers.js" defer></script>
   <script src="/js/forms.js" defer></script>
   <script src="/js/dialogs.js" defer></script>
+  <script src="/js/files.js" defer></script>
   <script src="/js/election-helpers.js" defer></script>
-  <script src="/js/election-confirm.js" defer></script>
+  <script src="/js/confirm-dialog.js" defer></script>
   <script src="/js/election-details.js" defer></script>
   <script src="/js/election-form.js" defer></script>
   <script src="/js/election-candidates.js" defer></script>
@@ -294,7 +296,7 @@
     </form>
   </dialog>
 
-  <!-- js/election-confirm.js uses this before every big change -->
+  <!-- js/confirm-dialog.js uses this before every big change -->
   <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
     <h2 id="confirm-title">Are you sure?</h2>
     <p id="confirm-text" style="overflow-wrap: anywhere"></p>

@@ -33,16 +33,14 @@ async function loadSettings() {
 }
 
 // "changes" holds the settings to save. The table has one row, and its id is 1.
-function saveRow(changes) {
+function saveSettingsRow(changes) {
   return database.from("site_settings").update(changes).eq("id", 1).select("id").single();
 }
 
 async function saveSettings(changes, messageBox, successText) {
-  const { error } = await saveRow(changes);
+  const { error } = await saveSettingsRow(changes);
   if (error) {
-    showMessage(messageBox, "error",
-      "Error: this was not saved. Check your internet and try again. If it still does not " +
-      "work, reload the page.");
+    showMessage(messageBox, "error", saveErrorText);
   } else {
     showMessage(messageBox, "success", successText);
   }

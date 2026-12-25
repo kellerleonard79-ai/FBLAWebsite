@@ -1,4 +1,5 @@
-// Small jobs that the other files starting with "meeting-" share.
+// Small jobs that many pages share: showing dates, adding things to the page, and
+// saving rows. A page must load this before its own files.
 
 const saveErrorText = "Error: this was not saved. Check your internet and try again. " +
   "If it still does not work, reload the page.";
@@ -16,13 +17,15 @@ function formatTime(time) {
   return new Date(`2000-01-01T${time}`).toLocaleTimeString("en-US", { timeStyle: "short" });
 }
 
-// Today's date where the member is, written like 2026-01-31.
+// Today's date where the member is, written like 2026-01-31. Canadian dates are
+// already written that way.
 function getToday() {
   return new Date().toLocaleDateString("en-CA");
 }
 
 // ---------- Adding things to the page ----------
 
+// textContent shows typed code as plain text, so it cannot run.
 function addText(parent, tagName, text) {
   const element = document.createElement(tagName);
   element.textContent = text;
@@ -41,37 +44,40 @@ function addButton(parent, text, description, whenClicked) {
   return button;
 }
 
-// ---------- Pop-up forms ----------
-
-function resetForm(form, messageBox) {
-  form.reset();
-  clearMessage(messageBox);
-  form.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
-  form.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
+// A link that looks like a button. The database only accepts links that start with
+// https://, so none can run code.
+function addOpenLink(parent, text, address) {
+  const link = addText(parent, "a", text);
+  link.className = "button button-secondary button-small";
+  link.href = address;
+  return link;
 }
 
-// Closing in the middle of a save could mix up two rows, so wait until it ends.
-// js/forms.js turns the save button off during a save.
-function setUpClosing(dialog, cancelButton) {
-  const isSaving = () => dialog.querySelector("button[type='submit']").disabled;
-
-  cancelButton.addEventListener("click", function () {
-    if (!isSaving()) {
-      dialog.close();
-    }
-  });
-  // The browser sends "cancel" when someone presses Escape.
-  dialog.addEventListener("cancel", function (event) {
-    if (isSaving()) {
-      event.preventDefault();
-    }
-  });
+// Such as "Casey Class, Junior Class President, grade 11". Many members have no
+// position, and the adviser has no grade.
+function describePerson(person) {
+  const parts = [person.full_name];
+  if (person.member_position) {
+    parts.push(person.member_position);
+  }
+  if (person.grade) {
+    parts.push(`grade ${person.grade}`);
+  }
+  return parts.join(", ");
 }
 
-// "single" gives an error if no row was saved. Without it, a blocked update would
-// look like it worked.
+// ---------- Changing the database ----------
+
+// In both of these, "single" gives an error if no row changed. Without it, a blocked
+// change would look like it worked.
+
+// "editedRow" is null when adding a new row.
 function saveRow(tableName, row, editedRow) {
   const table = database.from(tableName);
   const request = editedRow ? table.update(row).eq("id", editedRow.id) : table.insert(row);
   return request.select("id").single();
+}
+
+function deleteRow(tableName, id) {
+  return database.from(tableName).delete().eq("id", id).select("id").single();
 }

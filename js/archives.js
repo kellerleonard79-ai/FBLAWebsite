@@ -1,4 +1,4 @@
-// Starts the archives page: checks permission, loads the items, and opens files.
+// Starts the archives page: checks permission and loads the items.
 // The rest is in archive-list.js, archive-form.js, archive-save.js, and
 // archive-delete.js.
 //
@@ -31,22 +31,7 @@ async function loadItems() {
 async function showChanges(messageType, messageText) {
   showMessage(archivesMessage, messageType, messageText);
   await loadItems();
-  // The button that was pressed may be gone, so move keyboard focus to the list.
-  document.querySelector("#items-title").focus();
-}
-
-// The link works for 60 seconds, which is only meant to be enough to open it.
-async function openFile(item) {
-  clearMessage(archivesMessage);
-  const { data, error } = await database.storage
-    .from("archives")
-    .createSignedUrl(item.file_path, 60);
-  if (error) {
-    showMessage(archivesMessage, "error",
-      `Error: "${item.title}" could not open. Check your internet, reload the page, and try again.`);
-    return;
-  }
-  location.assign(data.signedUrl);
+  focusHeading(document.querySelector("#items-title"), archivesMessage);
 }
 
 async function startArchives() {

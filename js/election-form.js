@@ -39,13 +39,7 @@ function readElectionForm() {
 }
 
 async function saveElection() {
-  const table = database.from("elections");
-  const row = readElectionForm();
-  const request = editedElection
-    ? table.update(row).eq("id", editedElection.id)
-    : table.insert(row);
-  // "single" gives an error if no row was saved.
-  const { data, error } = await request.select("id").single();
+  const { data, error } = await saveRow("elections", readElectionForm(), editedElection);
 
   // 23505 is the database's code for a value that must be unique but is not.
   if (error && error.code === "23505") {

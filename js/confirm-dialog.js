@@ -1,4 +1,6 @@
-// Asks "are you sure?" before a big change, then does it.
+// Asks "are you sure?" before a big change, then does it. A page that uses this needs the
+// same "confirm-dialog" that pages/elections.html has, and its own showChanges and
+// describeError functions.
 
 const confirmDialog = document.querySelector("#confirm-dialog");
 const confirmForm = document.querySelector("#confirm-form");
@@ -16,12 +18,6 @@ function askFirst(newQuestion, button) {
   clearMessage(confirmMessage);
   button.dataset.opens = "confirm-dialog";
   openDialog(button);
-}
-
-// "single" gives an error if no row was deleted. Without it, a blocked delete would
-// look like it worked.
-function deleteRow(tableName, id) {
-  return database.from(tableName).delete().eq("id", id).select("id").single();
 }
 
 async function doAction() {

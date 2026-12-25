@@ -56,7 +56,7 @@ async function saveConstitution() {
     return false;
   }
 
-  const { error } = await saveRow({ constitution_path: newPath });
+  const { error } = await saveSettingsRow({ constitution_path: newPath });
   if (error) {
     // Do not leave behind a file that the website does not use.
     await files.remove([newPath]);

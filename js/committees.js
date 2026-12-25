@@ -44,8 +44,7 @@ async function loadCommittees() {
 async function showChanges(messageText) {
   showMessage(committeesMessage, "success", messageText);
   await loadCommittees();
-  // The button that was pressed may be gone, so move keyboard focus to the list.
-  document.querySelector("#committees-title").focus();
+  focusHeading(document.querySelector("#committees-title"), committeesMessage);
 }
 
 async function startCommittees() {

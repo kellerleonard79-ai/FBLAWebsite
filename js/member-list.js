@@ -1,7 +1,6 @@
 // Shows the tables on the members page, and filters the list of members.
 
 const filterForm = document.querySelector("#filter-form");
-const statusNames = { pending: "Pending", active: "Active", graduated: "Graduated" };
 
 // ---------- Filters ----------
 
@@ -38,13 +37,6 @@ function findMembers() {
 
 // ---------- Tables ----------
 
-// textContent shows typed code as plain text, so it cannot run.
-function addCell(row, text) {
-  const cell = document.createElement("td");
-  cell.textContent = text;
-  row.append(cell);
-}
-
 // The name is the heading of its row, so screen readers say it with each cell.
 function addNameCell(row, member) {
   const cell = document.createElement("th");
@@ -63,44 +55,28 @@ function addNameCell(row, member) {
 function makeMemberRow(member) {
   const row = document.createElement("tr");
   addNameCell(row, member);
-  addCell(row, member.grade || "None");
-  addCell(row, member.position || "None");
+  addText(row, "td", member.grade || "None");
+  addText(row, "td", member.position || "None");
   if (isAdmin()) {
-    addCell(row, member.role);
-    addCell(row, member.student_number);
-    addCell(row, member.dues_paid ? "Paid" : "Not paid");
-    addCell(row, statusNames[member.status]);
+    addText(row, "td", member.role);
+    addText(row, "td", member.student_number);
+    addText(row, "td", member.dues_paid ? "Paid" : "Not paid");
+    addText(row, "td", statusNames[member.status]);
   }
   return row;
-}
-
-// The label includes the name, because "Approve" alone does not tell a screen
-// reader user who it is for.
-function makeButton(text, member, open) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "button button-secondary button-small";
-  button.textContent = text;
-  button.setAttribute("aria-label", `${text} ${member.full_name}`);
-  button.addEventListener("click", () => open(member, button));
-  return button;
 }
 
 function makeWaitingRow(member) {
   const row = document.createElement("tr");
   addNameCell(row, member);
-  addCell(row, member.student_number);
-  addCell(row, member.grade || "None");
-  addCell(row, member.email);
+  addText(row, "td", member.student_number);
+  addText(row, "td", member.grade || "None");
+  addText(row, "td", member.email);
 
-  const buttons = document.createElement("div");
+  const buttons = addText(addText(row, "td", ""), "div", "");
   buttons.className = "button-row";
-  buttons.append(
-    makeButton("Approve", member, openApproveForm),
-    makeButton("Reject", member, openDeleteQuestion));
-  const cell = document.createElement("td");
-  cell.append(buttons);
-  row.append(cell);
+  addButton(buttons, "Approve", member.full_name, (button) => openApproveForm(member, button));
+  addButton(buttons, "Reject", member.full_name, (button) => askToRejectSignUp(member, button));
   return row;
 }
 

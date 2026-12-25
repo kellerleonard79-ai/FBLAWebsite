@@ -6,9 +6,6 @@ const workMessage = document.querySelector("#work-message");
 const workText = document.querySelector("#work-text");
 const workFile = document.querySelector("#work-file");
 
-// The storage area has the same limit. Checking here saves a long upload.
-const largestFile = 20 * 1024 * 1024;
-
 let workTask = null;
 
 // ---------- Checking the fields ----------
@@ -41,10 +38,7 @@ function openWorkForm(task, button) {
 
 // The database only accepts files in this folder: the task's id, then the member's.
 function makeFilePath(file) {
-  // Storage refuses some symbols and very long names. The random id keeps two
-  // files with the same name apart.
-  const safeName = file.name.replace(/[^\w.-]/g, "_").slice(-100);
-  return `${workTask.id}/${currentMember.id}/${crypto.randomUUID()}-${safeName}`;
+  return `${workTask.id}/${currentMember.id}/${makeSafeName(file)}`;
 }
 
 function showWorkError() {
@@ -74,8 +68,7 @@ async function turnInWork() {
     }
   }
 
-  // "single" gives an error if nothing was saved.
-  const { error } = await database.from("task_submissions").insert(row).select("id").single();
+  const { error } = await saveRow("task_submissions", row, null);
   if (error) {
     if (file) {
       await undoSave(row.file_path);

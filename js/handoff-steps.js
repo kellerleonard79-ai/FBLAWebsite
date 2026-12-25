@@ -46,20 +46,13 @@ async function loadSteps(handoff) {
 
 // ---------- Marking a step ----------
 
-// Both of these return the database's answer. "single" gives an error if nothing was
-// changed. Without it, a blocked change would look like it worked.
 function markDone(handoff, step) {
-  return database.from("handoff_steps")
-    .insert({
-      handoff_id: handoff.id,
-      step: step.name,
-      account_id: step.account ? step.account.id : null,
-    })
-    .select("id").single();
-}
-
-function undoStep(step) {
-  return database.from("handoff_steps").delete().eq("id", step.doneId).select("id").single();
+  const row = {
+    handoff_id: handoff.id,
+    step: step.name,
+    account_id: step.account ? step.account.id : null,
+  };
+  return saveRow("handoff_steps", row, null);
 }
 
 function showStepsLeft(steps) {
@@ -73,12 +66,11 @@ async function saveStep(checkbox, handoff, steps, step) {
   checkbox.disabled = true;
   const { data, error } = checkbox.checked
     ? await markDone(handoff, step)
-    : await undoStep(step);
+    : await deleteRow("handoff_steps", step.doneId);
   checkbox.disabled = false;
 
   if (error) {
     checkbox.checked = !checkbox.checked;
-    // js/meeting-helpers.js has saveErrorText.
     showMessage(stepsMessage, "error", saveErrorText);
   } else {
     step.doneId = checkbox.checked ? data.id : null;

@@ -1,18 +1,18 @@
 // Saves the changes made in the members pop-up: adding and removing members, and
 // choosing the chair. js/committee-roster.js must load first.
 
-// True during a save. Until it ends, other buttons do nothing and the pop-up stays
-// open, so two changes cannot get mixed up.
-let isChanging = false;
+const rosterForm = document.querySelector("#roster-form");
+const addMemberButton = rosterForm.querySelector("button[type='submit']");
 
-// "sendChange" is a function that sends one change to the database.
+// "sendChange" is a function that sends one change to the database. The Add button is off
+// during every save, so two changes cannot get mixed up, and the pop-up stays open.
 async function changeRoster(sendChange, successText) {
-  if (isChanging) {
+  if (addMemberButton.disabled) {
     return;
   }
-  isChanging = true;
+  addMemberButton.disabled = true;
   await sendAndShow(sendChange, successText);
-  isChanging = false;
+  addMemberButton.disabled = false;
 }
 
 async function sendAndShow(sendChange, successText) {
@@ -35,8 +35,7 @@ async function sendAndShow(sendChange, successText) {
 
   showRoster();
   showMessage(rosterMessage, "success", successText);
-  // The button that was pressed is gone, so move keyboard focus to the title.
-  rosterTitle.focus();
+  focusHeading(rosterTitle, rosterMessage);
 }
 
 // ---------- The changes ----------
@@ -83,23 +82,12 @@ async function addMember() {
     .insert({ committee_id: openCommitteeId, member_id: member.member_id })
     .select("member_id")
     .single();
-  await changeRoster(sendChange, `Success: ${member.full_name} was added.`);
+  // js/forms.js already turned the Add button off.
+  await sendAndShow(sendChange, `Success: ${member.full_name} was added.`);
   return false;
 }
 
 // ---------- Setup ----------
 
-setUpForm(document.querySelector("#roster-form"), rosterMessage, addMember);
-
-document.querySelector("#roster-close").addEventListener("click", function () {
-  if (!isChanging) {
-    rosterDialog.close();
-  }
-});
-
-// The browser sends "cancel" when someone presses Escape.
-rosterDialog.addEventListener("cancel", function (event) {
-  if (isChanging) {
-    event.preventDefault();
-  }
-});
+setUpForm(rosterForm, rosterMessage, addMember);
+setUpClosing(rosterDialog, document.querySelector("#roster-close"));

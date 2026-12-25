@@ -22,7 +22,7 @@ function addOwnAttendance(card, meeting) {
   }
 }
 
-function addDetails(card, meeting) {
+function addMeetingDetails(card, meeting) {
   const lines = [formatDate(meeting.meeting_date), describeTimes(meeting)];
   if (meeting.led_by) {
     lines.push(`Led by ${meeting.led_by}`);
@@ -44,7 +44,7 @@ function makeMeetingCard(meeting) {
   const card = document.createElement("article");
   card.className = "card";
   addText(card, "h3", meeting.title);
-  addDetails(card, meeting);
+  addMeetingDetails(card, meeting);
   if (meeting.summary) {
     // Keeps the new lines that the officer typed.
     addText(card, "p", meeting.summary).style.whiteSpace = "pre-wrap";

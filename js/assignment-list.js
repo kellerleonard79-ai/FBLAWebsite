@@ -66,7 +66,7 @@ function addLabels(card, task) {
   }
 }
 
-function addDetails(card, task) {
+function addTaskDetails(card, task) {
   const lines = [
     task.due_date ? `Due ${formatDate(task.due_date)}` : "No due date",
     task.everyone_must_submit
@@ -107,7 +107,7 @@ function makeTaskCard(task) {
     // Keeps the new lines that the officer typed.
     addText(card, "p", task.description).style.whiteSpace = "pre-wrap";
   }
-  addDetails(card, task);
+  addTaskDetails(card, task);
   addCardButtons(card, task);
   return card;
 }

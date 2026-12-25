@@ -11,47 +11,6 @@ const transactionMessage = document.querySelector("#transaction-message");
 let editedAccount = null;
 let editedTransaction = null;
 
-// ---------- Shared by both forms ----------
-
-function resetForm(form, messageBox) {
-  form.reset();
-  clearMessage(messageBox);
-  form.querySelectorAll(".field-error").forEach((error) => error.textContent = "");
-  form.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
-}
-
-// Closing in the middle of a save could mix up two rows, so wait until it ends.
-// js/forms.js turns the save button off during a save.
-function setUpClosing(dialog, cancelButton) {
-  const isSaving = () => dialog.querySelector("button[type='submit']").disabled;
-
-  cancelButton.addEventListener("click", function () {
-    if (!isSaving()) {
-      dialog.close();
-    }
-  });
-  // The browser sends "cancel" when someone presses Escape.
-  dialog.addEventListener("cancel", function (event) {
-    if (isSaving()) {
-      event.preventDefault();
-    }
-  });
-}
-
-// "single" gives an error if no row was saved. Without it, a blocked update would
-// look like it worked.
-function saveRow(tableName, row, editedRow) {
-  const table = database.from(tableName);
-  const request = editedRow ? table.update(row).eq("id", editedRow.id) : table.insert(row);
-  return request.select("id").single();
-}
-
-function showSaveError(messageBox) {
-  showMessage(messageBox, "error",
-    "Error: this was not saved. Check your internet and try again. If it still does not " +
-    "work, reload the page.");
-}
-
 // ---------- Account form ----------
 
 function prepareAccountForm(account) {
@@ -81,7 +40,7 @@ async function saveAccount() {
   };
   const { error } = await saveRow("bookkeeping_accounts", row, editedAccount);
   if (error) {
-    showSaveError(accountMessage);
+    showMessage(accountMessage, "error", saveErrorText);
     return false;
   }
 
@@ -91,11 +50,6 @@ async function saveAccount() {
 }
 
 // ---------- Transaction form ----------
-
-// Today's date where the member is, written like 2026-01-31.
-function getToday() {
-  return new Date().toLocaleDateString("en-CA");
-}
 
 function prepareTransactionForm(transaction) {
   editedTransaction = transaction;
@@ -132,7 +86,7 @@ async function saveTransaction() {
 
   const { error } = await saveRow("bookkeeping_transactions", row, editedTransaction);
   if (error) {
-    showSaveError(transactionMessage);
+    showMessage(transactionMessage, "error", saveErrorText);
     return false;
   }
 

@@ -4,7 +4,6 @@
 // profile-password.js, member-delete.js, and member-actions.js.
 
 const profileMessage = document.querySelector("#profile-message");
-const statusNames = { pending: "Pending", active: "Active", graduated: "Graduated" };
 
 // The other profile files use this. It is the member whose profile is open.
 let shownMember = null;
@@ -25,15 +24,10 @@ function listDetails(member) {
   ];
 }
 
-// textContent shows typed code as plain text, so it cannot run.
 function makeDetailRow([name, value]) {
   const row = document.createElement("tr");
-  const heading = document.createElement("th");
-  heading.scope = "row";
-  heading.textContent = name;
-  const cell = document.createElement("td");
-  cell.textContent = value;
-  row.append(heading, cell);
+  addText(row, "th", name).scope = "row";
+  addText(row, "td", value);
   return row;
 }
 
@@ -71,10 +65,15 @@ async function loadProfile(memberId) {
 
 // Loads the profile again after a change was saved.
 async function showChanges(messageText) {
-  showMessage(profileMessage, "success", messageText);
-  await loadProfile(shownMember.id);
+  clearMessage(profileMessage);
+  if (!(await loadProfile(shownMember.id))) {
+    return;
+  }
   // A new role or status can change which meetings count.
   await showMeetingCounts(shownMember.id);
+  // Last, because the page moves while the parts above load. Safari would then leave the
+  // message off the screen.
+  showMessage(profileMessage, "success", messageText);
 }
 
 // js/member-delete.js calls this.

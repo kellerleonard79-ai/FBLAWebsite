@@ -61,7 +61,6 @@ async function saveEntry() {
     row.position = positionField.value;
   }
 
-  // js/meeting-helpers.js has saveRow and saveErrorText.
   const { error } = await saveRow("job_guide_entries", row, editedEntry);
   if (error) {
     showMessage(entryMessage, "error", saveErrorText);

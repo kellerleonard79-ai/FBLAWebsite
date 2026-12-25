@@ -83,8 +83,9 @@ async function showPage() {
 async function showChanges(text, part) {
   document.querySelectorAll("main [role='alert']").forEach(clearMessage);
   await showPage();
-  showMessage(document.querySelector(`#${part}-message`), "success", text);
-  document.querySelector(`#${part}-title`).focus();
+  const messageBox = document.querySelector(`#${part}-message`);
+  showMessage(messageBox, "success", text);
+  focusHeading(document.querySelector(`#${part}-title`), messageBox);
 }
 
 async function startVoting() {

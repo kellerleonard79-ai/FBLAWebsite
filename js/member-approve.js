@@ -19,7 +19,6 @@ function openApproveForm(member, button) {
 }
 
 async function approveMember() {
-  // Remember the member, in case another one is chosen before this finishes.
   const member = memberToApprove;
   const errorText = await saveMember(member.id, {
     student_number: approveForm.elements["approve-number"].value.trim(),
@@ -37,4 +36,4 @@ async function approveMember() {
 }
 
 setUpForm(approveForm, approveMessage, approveMember);
-document.querySelector("#approve-cancel").addEventListener("click", () => approveDialog.close());
+setUpClosing(approveDialog, document.querySelector("#approve-cancel"));

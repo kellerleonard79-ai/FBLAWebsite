@@ -1,5 +1,4 @@
-// Shows the newsletter list, and saves it as a CSV file, which opens in Google
-// Sheets and Excel.
+// Shows the newsletter list, and saves it as a file. js/csv.js makes the file.
 
 const newsletterMessage = document.querySelector("#newsletter-message");
 
@@ -37,9 +36,9 @@ function makeEmailRow(row) {
   heading.style.overflowWrap = "anywhere";
   heading.style.minWidth = "12rem";
 
-  addText(tableRow, "td", formatDate(row.added_at));
+  addText(tableRow, "td", formatShortDate(row.added_at));
   addButton(addText(tableRow, "td", ""), "Delete", row.email,
-    (button) => askToDeleteEmail(row, button));
+    (button) => askToDeleteEmail(row.email, button));
   return tableRow;
 }
 
@@ -64,34 +63,12 @@ async function loadNewsletter() {
 async function showNewsletterChanges(text) {
   showMessage(newsletterMessage, "success", text);
   await loadNewsletter();
-  // The button that was pressed is gone, so move keyboard focus to the heading.
-  document.querySelector("#newsletter-title").focus();
-}
-
-// ---------- CSV file ----------
-
-// Quotes keep each value in one cell. A quote inside is written twice.
-function makeCell(text) {
-  // A spreadsheet runs text that starts with one of these symbols as a formula. An
-  // apostrophe in front makes it stay as text.
-  const safeText = /^[=+\-@]/.test(text) ? `'${text}` : text;
-  return `"${safeText.replaceAll('"', '""')}"`;
+  focusHeading(document.querySelector("#newsletter-title"), newsletterMessage);
 }
 
 function downloadNewsletter() {
-  const lines = [
-    ["Email", "Added on"],
-    ...newsletterEmails.map((row) => [row.email, formatDate(row.added_at)]),
-  ];
-  const text = lines.map((cells) => cells.map(makeCell).join(",")).join("\r\n");
-
-  // Excel needs this invisible first character to show letters such as é.
-  const file = new Blob(["\ufeff", text], { type: "text/csv" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(file);
-  link.download = "newsletter emails.csv";
-  link.click();
-  URL.revokeObjectURL(link.href);
+  const rows = newsletterEmails.map((row) => [row.email, formatShortDate(row.added_at)]);
+  downloadCsv("newsletter emails.csv", [["Email", "Added on"], ...rows]);
 }
 
 document.querySelector("#newsletter-download").addEventListener("click", downloadNewsletter);

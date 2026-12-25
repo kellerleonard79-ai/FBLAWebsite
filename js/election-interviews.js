@@ -37,7 +37,7 @@ function askToDeleteTime(time, button) {
   askFirst({
     title: "Delete this interview time?",
     text: `${describeInterview(time)}.${warning}`,
-    buttonText: "Delete time",
+    buttonText: "Delete",
     action: () => deleteRow("interview_times", time.id),
     successText: "Success: the interview time was deleted.",
     part: "times",
@@ -54,12 +54,13 @@ function checkInterviewEnd() {
 }
 
 async function saveTime() {
-  const { error } = await database.from("interview_times").insert({
+  const row = {
     election_id: shownElection.id,
     interview_date: timeFields["time-date"].value,
     start_time: timeFields["time-start"].value,
     end_time: timeFields["time-end"].value,
-  });
+  };
+  const { error } = await saveRow("interview_times", row, null);
   // 23505 is the database's code for a value that must be unique but is not.
   if (error) {
     showMessage(timeFormMessage, "error", error.code === "23505"

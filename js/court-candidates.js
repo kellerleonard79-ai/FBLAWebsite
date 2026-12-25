@@ -1,15 +1,5 @@
 // Shows the candidates, with one card for each title.
 
-// The label includes the name, because "Edit" alone does not tell a screen reader
-// user which candidate it is for.
-function addCandidateButton(parent, text, candidate, whenClicked) {
-  const button = addText(parent, "button", text);
-  button.type = "button";
-  button.className = "button button-secondary button-small";
-  button.setAttribute("aria-label", `${text} ${candidate.name}`);
-  button.addEventListener("click", () => whenClicked(candidate, button));
-}
-
 function addCandidate(list, candidate) {
   const item = addText(list, "li", "");
   addText(item, "span", candidate.name);
@@ -17,8 +7,8 @@ function addCandidate(list, candidate) {
   const buttons = document.createElement("div");
   buttons.className = "button-row";
   buttons.style.margin = "0.25rem 0 1rem";
-  addCandidateButton(buttons, "Edit", candidate, openEditForm);
-  addCandidateButton(buttons, "Remove", candidate, askToRemoveCandidate);
+  addButton(buttons, "Edit", candidate.name, (button) => openEditForm(candidate, button));
+  addButton(buttons, "Remove", candidate.name, (button) => askToRemoveCandidate(candidate, button));
   item.append(buttons);
 }
 
@@ -41,4 +31,17 @@ function makeTitleCard(title) {
 
 function showCandidates() {
   document.querySelector("#candidate-lists").replaceChildren(...titles.map(makeTitleCard));
+}
+
+// js/confirm-dialog.js asks first, then calls showChanges in js/homecoming-court.js.
+function askToRemoveCandidate(candidate, button) {
+  askFirst({
+    title: "Remove this candidate?",
+    text: `${candidate.name} will no longer be on the ${candidate.title} list. Votes already ` +
+      "cast for them stay in the results.",
+    buttonText: "Remove candidate",
+    action: () => deleteRow("court_candidates", candidate.id),
+    successText: "Success: the candidate was removed.",
+    part: "candidates-title",
+  }, button);
 }

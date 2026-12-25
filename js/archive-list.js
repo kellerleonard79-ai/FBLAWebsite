@@ -56,12 +56,6 @@ function findItems() {
 
 // ---------- Cards ----------
 
-function addText(parent, tagName, text) {
-  const element = document.createElement(tagName);
-  element.textContent = text;
-  parent.append(element);
-}
-
 function addDetails(card, item) {
   const date = new Date(item.added_at).toLocaleDateString("en-US", { dateStyle: "medium" });
   // The name is empty if the person deleted their account.
@@ -83,31 +77,14 @@ function addDetails(card, item) {
   card.append(details);
 }
 
-// The label includes the title, because "Edit" alone does not tell a screen
-// reader user which item it is for.
-function makeButton(text, item) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "button button-secondary button-small";
-  button.textContent = text;
-  button.setAttribute("aria-label", `${text} ${item.title}`);
-  return button;
-}
-
-function makeOpenButton(item) {
+function addOpenButton(parent, item) {
   if (item.file_path) {
-    const button = makeButton("Open", item);
-    button.addEventListener("click", () => openFile(item));
-    return button;
+    addButton(parent, "Open", item.title, () =>
+      openStoredFile("archives", item.file_path, `"${item.title}"`, archivesMessage));
+    return;
   }
-
-  // The database only accepts links that start with https://, so none can run code.
-  const link = document.createElement("a");
-  link.className = "button button-secondary button-small";
-  link.href = item.link;
-  link.textContent = "Open";
-  link.setAttribute("aria-label", `Open ${item.title}`);
-  return link;
+  // "Open" alone does not tell a screen reader user what it opens.
+  addOpenLink(parent, "Open", item.link).setAttribute("aria-label", `Open: ${item.title}`);
 }
 
 // The database checks this too. Here it only decides which buttons to show. Old
@@ -127,17 +104,13 @@ function makeCard(item) {
   }
   addDetails(card, item);
 
-  const buttons = document.createElement("div");
+  const buttons = addText(card, "div", "");
   buttons.className = "button-row";
-  buttons.append(makeOpenButton(item));
+  addOpenButton(buttons, item);
   if (canEdit(item)) {
-    const editButton = makeButton("Edit", item);
-    editButton.addEventListener("click", () => openEditForm(item, editButton));
-    const deleteButton = makeButton("Delete", item);
-    deleteButton.addEventListener("click", () => openDeleteQuestion(item, deleteButton));
-    buttons.append(editButton, deleteButton);
+    addButton(buttons, "Edit", item.title, (button) => openEditForm(item, button));
+    addButton(buttons, "Delete", item.title, (button) => askToDeleteItem(item, button));
   }
-  card.append(buttons);
   return card;
 }
 

@@ -43,8 +43,7 @@ async function loadMembers() {
 async function showChanges(messageText) {
   showMessage(membersMessage, "success", messageText);
   await loadMembers();
-  // The button that was pressed is gone, so move keyboard focus to the top.
-  document.querySelector("#main-content").focus();
+  focusHeading(document.querySelector("#main-content"), membersMessage);
 }
 
 // js/member-delete.js calls this.

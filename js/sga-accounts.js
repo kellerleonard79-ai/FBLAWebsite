@@ -1,5 +1,5 @@
 // Starts the SGA Accounts page: checks who may use it and loads the accounts.
-// The rest is in account-list.js, account-form.js, and account-delete.js.
+// The rest is in sga-account-list.js, sga-account-form.js, and sga-account-delete.js.
 //
 // Officers typed what this page shows, so these files only use textContent for it,
 // never innerHTML. That way typed code cannot run.
@@ -36,8 +36,7 @@ async function loadAccounts() {
 async function showChanges(messageText) {
   showMessage(accountsMessage, "success", messageText);
   await loadAccounts();
-  // The button that was pressed may be gone, so move keyboard focus to the list.
-  document.querySelector("#accounts-title").focus();
+  focusHeading(document.querySelector("#accounts-title"), accountsMessage);
 }
 
 // Tells an old officer what they can still see, and until when. js/permissions.js

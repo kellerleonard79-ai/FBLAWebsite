@@ -33,14 +33,14 @@ async function showAccountChanges(text) {
   clearMessage(transactionsMessage);
   showMessage(accountsMessage, "success", text);
   await reloadEverything();
-  document.querySelector("#accounts-title").focus();
+  focusHeading(document.querySelector("#accounts-title"), accountsMessage);
 }
 
 async function showTransactionChanges(text) {
   clearMessage(accountsMessage);
   showMessage(transactionsMessage, "success", text);
   await reloadEverything();
-  document.querySelector("#transactions-title").focus();
+  focusHeading(document.querySelector("#transactions-title"), transactionsMessage);
 }
 
 async function startBookkeeping() {
