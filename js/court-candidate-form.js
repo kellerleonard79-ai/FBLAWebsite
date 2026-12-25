@@ -16,7 +16,7 @@ function showTitleChoices() {
   // Removes every choice except the first one, which is "Choose one".
   titleField.length = 1;
   titles.forEach((courtTitle) => titleField.add(
-    new Option(`Grade ${courtTitle.grade}: ${courtTitle.title}`, courtTitle.title)));
+    new Option(`${courtTitle.grade}th grade: ${courtTitle.title}`, courtTitle.title)));
 }
 
 function prepareForm(candidate) {
@@ -56,8 +56,7 @@ async function saveCandidate() {
   }
   if (error) {
     showMessage(candidateMessage, "error",
-      "Error: this candidate was not saved. Check your internet and try again. If it still " +
-      "does not work, reload the page.");
+      `Error: this candidate was not saved. ${retryFormText}`);
     return false;
   }
 

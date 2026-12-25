@@ -24,7 +24,7 @@ function addHeadings(table) {
 
 function makeGradeTable(grade, results) {
   const table = document.createElement("table");
-  addText(table, "caption", `Grade ${grade}`);
+  addText(table, "caption", `${grade}th grade`);
   addHeadings(table);
 
   const tableBody = addText(table, "tbody", "");

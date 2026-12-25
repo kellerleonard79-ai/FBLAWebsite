@@ -1,8 +1,16 @@
 // Small jobs that many pages share: showing dates, adding things to the page, and
 // saving rows. A page must load this before its own files.
 
-const saveErrorText = "Error: this was not saved. Check your internet and try again. " +
-  "If it still does not work, reload the page.";
+// How an error ends when nothing was changed. Logging in again helps if the login ran out
+// while the page was open.
+const retryText = "Check your internet and try again. If it still does not work, reload the " +
+  "page and log in again.";
+
+// The same for a form, where reloading the page would erase what they typed.
+const retryFormText = "Check your internet and try again. If it still does not work, copy " +
+  "your text, reload the page, and log in again.";
+
+const saveErrorText = `Error: this was not saved. ${retryFormText}`;
 
 // ---------- Dates and times ----------
 
@@ -53,7 +61,7 @@ function addOpenLink(parent, text, address) {
   return link;
 }
 
-// Such as "Casey Class, Junior Class President, grade 11". Many members have no
+// Such as "Casey Class, Junior Class President, 11th grade". Many members have no
 // position, and the adviser has no grade.
 function describePerson(person) {
   const parts = [person.full_name];
@@ -61,9 +69,17 @@ function describePerson(person) {
     parts.push(person.member_position);
   }
   if (person.grade) {
-    parts.push(`grade ${person.grade}`);
+    parts.push(`${person.grade}th grade`);
   }
   return parts.join(", ");
+}
+
+// Says how many cards or rows a search found. "what" is a word such as "items".
+function describeCount(foundCount, totalCount, what) {
+  if (foundCount === 0 && totalCount > 0) {
+    return "Nothing matches. Try another search.";
+  }
+  return `Showing ${foundCount} of ${totalCount} ${what}.`;
 }
 
 // ---------- Changing the database ----------

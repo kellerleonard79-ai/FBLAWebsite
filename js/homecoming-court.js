@@ -16,10 +16,9 @@ let voting = null;
 // 006_homecoming_court.sql. It can happen when another admin made a change first.
 function describeError(error) {
   if (error.code === "P0001") {
-    return `Error: ${error.message} Reload the page to see the newest changes.`;
+    return `Error: ${startLowercase(error.message)} Reload the page to see the newest changes.`;
   }
-  return "Error: nothing was changed. Check your internet and try again. If it still does " +
-    "not work, reload the page.";
+  return `Error: nothing was changed. ${retryText}`;
 }
 
 async function loadCourt() {

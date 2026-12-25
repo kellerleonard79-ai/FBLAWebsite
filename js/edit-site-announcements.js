@@ -101,8 +101,7 @@ async function saveAnnouncement() {
   const { error } = await saveRow("announcements", row, editedAnnouncement);
   if (error) {
     showMessage(announcementMessage, "error",
-      "Error: this announcement was not saved. Check your internet and try again. If it " +
-      "still does not work, reload the page.");
+      `Error: this announcement was not saved. ${retryFormText}`);
     return false;
   }
 

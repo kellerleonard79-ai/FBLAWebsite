@@ -16,8 +16,7 @@ async function saveMember(memberId, changes) {
   if (error.code === "23505") {
     return "Error: another member already has that student number.";
   }
-  return "Error: nothing was saved. Check your internet and try again. If it still " +
-    "does not work, reload the page.";
+  return `Error: nothing was saved. ${retryFormText}`;
 }
 
 // Action is "set-password" or "delete". Only the server can do these, because
@@ -35,6 +34,5 @@ async function manageAccount(action, memberId, password) {
     const answer = await error.context.json();
     return `Error: ${answer.error}`;
   }
-  return "Error: nothing was changed. Check your internet and try again. If it still " +
-    "does not work, reload the page.";
+  return `Error: nothing was changed. ${retryText}`;
 }

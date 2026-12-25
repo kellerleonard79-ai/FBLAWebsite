@@ -43,8 +43,7 @@ function makeFilePath(file) {
 
 function showWorkError() {
   showMessage(workMessage, "error",
-    "Error: your work was not turned in. Check your internet and try again. If it still " +
-    "does not work, reload the page.");
+    `Error: your work was not turned in. ${retryFormText}`);
 }
 
 // Leaves nothing behind after a failed save. The internet may have failed after the

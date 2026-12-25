@@ -12,6 +12,9 @@
        waits for layout.js before showing the page, so the colors do not flash. -->
   <script src="/js/site-config.js" defer></script>
   <script src="/js/layout.js" defer blocking="render"></script>
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/public-menu.js" defer></script>
 </head>
 <body class="public-page">
   <!-- Lets keyboard and screen reader users jump past the menu -->
@@ -61,7 +64,7 @@
         <ul>
           <!-- A service has terms instead of a license, because we do not copy its code -->
           <li><a href="https://calendar.google.com/">Google Calendar</a>, by Google. It shows the
-            calendar on the home page.
+            calendar on the home page and the dashboard.
             <a href="https://policies.google.com/terms">Google Terms of Service</a></li>
         </ul>
       </section>

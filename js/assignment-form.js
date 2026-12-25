@@ -44,10 +44,9 @@ function openTaskForm(task, button) {
 // 009_assignments.sql.
 function describeSaveError(error) {
   if (error.code === "P0001") {
-    return `Error: ${error.message} Reload the page to see the newest changes.`;
+    return `Error: ${startLowercase(error.message)} Reload the page to see the newest changes.`;
   }
-  return "Error: this task was not saved. Check your internet and try again. If it still " +
-    "does not work, reload the page.";
+  return `Error: this task was not saved. ${retryFormText}`;
 }
 
 // The database saves the task and its people together, so one is never saved

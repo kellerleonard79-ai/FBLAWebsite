@@ -91,8 +91,14 @@ function showOwnProfile() {
   showShirtSize();
 }
 
-async function showOtherProfile() {
+// Someone else's profile has their name as its heading. js/profile-edit.js uses this too.
+function showNameAsTitle() {
   document.querySelector("#profile-title").textContent = shownMember.full_name;
+  setTitle(shownMember.full_name);
+}
+
+async function showOtherProfile() {
+  showNameAsTitle();
   // The menu marks "My Profile" as open, but this is someone else's.
   document.querySelector("#menu [aria-current]")?.removeAttribute("aria-current");
   document.querySelector("#admin-tools").hidden = false;

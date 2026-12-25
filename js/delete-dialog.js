@@ -5,12 +5,12 @@ const deleteDialog = document.querySelector("#delete-dialog");
 const deleteForm = document.querySelector("#delete-form");
 const deleteMessage = document.querySelector("#delete-message");
 
-const deleteErrorText = "Error: this was not deleted. Check your internet and try again. " +
-  "If it still does not work, reload the page.";
+const deleteErrorText = `Error: this was not deleted. ${retryText}`;
 
 // What the pop-up is asking about: its title, name, and warning, and two functions.
 // "action" deletes it, and returns an error message, or an empty string if it worked.
-// "showChanges" then shows the change on the page.
+// "showChanges" then shows the change on the page. "buttonText" is only for a button that
+// should not say "Delete".
 let deleteQuestion = null;
 
 function openDeleteQuestion(newQuestion, button) {
@@ -18,6 +18,8 @@ function openDeleteQuestion(newQuestion, button) {
   document.querySelector("#delete-title").textContent = deleteQuestion.title;
   document.querySelector("#delete-name").textContent = deleteQuestion.name;
   document.querySelector("#delete-warning").textContent = deleteQuestion.warning;
+  deleteForm.querySelector("button[type='submit']").textContent =
+    deleteQuestion.buttonText || "Delete";
   clearMessage(deleteMessage);
   button.dataset.opens = "delete-dialog";
   openDialog(button);

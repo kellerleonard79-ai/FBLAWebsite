@@ -4,6 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { describeFailure } from "../functions/login/failure.js";
 
 const LOGIN_URL = "http://127.0.0.1:54321/functions/v1/login";
 
@@ -14,7 +15,7 @@ async function login(body) {
   return { status: response.status, text, milliseconds: Date.now() - startTime };
 }
 
-test("the right password signs a member in", async () => {
+test("the right password logs a member in", async () => {
   const result = await login({ studentNumber: "900005", password: "test-password" });
   assert.equal(result.status, 200);
   assert.deepEqual(Object.keys(JSON.parse(result.text)), ["access_token", "refresh_token"]);
@@ -49,9 +50,21 @@ test("missing or strange input gets the same answer", async () => {
   }
 });
 
+// The copy on your computer has no limit to reach, so this gives the function's own
+// code the same error that Supabase sends.
+test("a crowd gets its own answer, which does not mention the student number", () => {
+  const busy = describeFailure({ status: 429, message: "Request rate limit reached" });
+  assert.equal(busy.status, 429);
+  assert.equal(busy.message, "too many people are logging in. Wait a minute and try again.");
+
+  const wrongPassword = describeFailure({ status: 400, message: "Invalid login credentials" });
+  assert.equal(wrongPassword.status, 401);
+  assert.notEqual(wrongPassword.message, busy.message);
+});
+
 // Shows the function can handle a crowd. It does not test the live project's
-// sign-in limit, because the copy on your computer ignores that limit.
-test("a whole meeting of 100 people can sign in at once", async () => {
+// login limit, because the copy on your computer ignores that limit.
+test("a whole meeting of 100 people can log in at once", async () => {
   const logins = [];
   for (let i = 0; i < 100; i++) {
     logins.push(login({ studentNumber: "900005", password: "test-password" }));

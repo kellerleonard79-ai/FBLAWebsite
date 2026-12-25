@@ -28,7 +28,7 @@ function showPeopleChoices() {
     makeChoiceGroup("Everyone on a committee",
       committees.map((one) => new Option(one.name, `committee:${one.id}`))),
     makeChoiceGroup("Everyone in a grade",
-      [9, 10, 11, 12].map((grade) => new Option(`Grade ${grade}`, `grade:${grade}`))),
+      [9, 10, 11, 12].map((grade) => new Option(`${grade}th grade`, `grade:${grade}`))),
     makeChoiceGroup("One person",
       allPeople.map((person) => new Option(describePerson(person), `person:${person.member_id}`))),
   );

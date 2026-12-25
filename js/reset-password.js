@@ -1,5 +1,5 @@
 // Lets a member choose a new password. The link in the reset email opens this
-// page, and Supabase uses that link to sign them in.
+// page, and Supabase uses that link to log them in.
 
 const passwordForm = document.querySelector("#reset-form");
 const resetMessage = document.querySelector("#reset-message");

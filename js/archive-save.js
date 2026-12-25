@@ -33,8 +33,7 @@ function makeFilePath(file) {
 
 function showSaveError() {
   showMessage(itemMessage, "error",
-    "Error: this item was not saved. Check your internet and try again. If it still does " +
-    "not work, reload the page.");
+    `Error: this item was not saved. ${retryFormText}`);
 }
 
 // Uploads the new file, if there is one, and adds its place to the row. Returns true if

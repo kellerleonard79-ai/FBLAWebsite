@@ -19,8 +19,8 @@ const project = isThisComputer ? localProject : liveProject;
 
 const database = supabase.createClient(project.url, project.key);
 
-// The Back button can show a saved copy of a page, even after signing out.
-// Loading the page again checks who is signed in.
+// The Back button can show a saved copy of a page, even after logging out.
+// Loading the page again checks who is logged in.
 window.addEventListener("pageshow", function (event) {
   if (event.persisted) {
     location.reload();

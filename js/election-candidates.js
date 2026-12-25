@@ -13,8 +13,8 @@ function describeScore(candidate) {
 }
 
 function addCandidateDetails(item, candidate) {
-  const line = addText(item, "p", `${candidate.members.full_name}, grade ` +
-    `${candidate.members.grade || "none"} `);
+  const { full_name: name, grade } = candidate.members;
+  const line = addText(item, "p", `${name}, ${grade ? `${grade}th grade` : "no grade"} `);
   addStatusLabel(line, candidate.status);
   addText(item, "p", candidate.interview_times
     ? `Interview: ${describeInterview(candidate.interview_times)}`
@@ -33,10 +33,10 @@ function addJudgeTools(item, candidate) {
   addButton(buttons, "Open endorsement", name, () => openEndorsement(candidate));
   addButton(buttons, "Interview score", name, (button) => openScoreForm(candidate, button));
   if (isBeforeVoting() && candidate.status !== "Approved") {
-    addButton(buttons, "Approve", name, (button) => review(candidate, "Approved", button));
+    addButton(buttons, "Approve", name, (button) => approve(candidate, button));
   }
   if (isBeforeVoting() && candidate.status !== "Rejected") {
-    addButton(buttons, "Reject", name, (button) => review(candidate, "Rejected", button));
+    addButton(buttons, "Reject", name, (button) => askToReject(candidate, button));
   }
 }
 
@@ -60,13 +60,17 @@ function addCandidates(card, race) {
 
 // ---------- What the buttons do ----------
 
-async function review(candidate, newStatus, button) {
+function saveReview(candidate, newStatus) {
+  return database.rpc("review_candidate", {
+    which_candidate: candidate.id, new_status: newStatus,
+  });
+}
+
+async function approve(candidate, button) {
   clearPageMessages();
   // Stops a second press while the first one is still working.
   button.disabled = true;
-  const { error } = await database.rpc("review_candidate", {
-    which_candidate: candidate.id, new_status: newStatus,
-  });
+  const { error } = await saveReview(candidate, "Approved");
   if (error) {
     button.disabled = false;
     showMessage(racesMessage, "error", describeError(error));
@@ -74,8 +78,20 @@ async function review(candidate, newStatus, button) {
     return;
   }
 
-  const result = newStatus === "Approved" ? "approved" : "not approved";
-  await showChanges(`Success: ${candidate.members.full_name} is ${result}.`, "races");
+  await showChanges(`Success: ${candidate.members.full_name} is approved.`, "races");
+}
+
+function askToReject(candidate, button) {
+  const name = candidate.members.full_name;
+  askFirst({
+    title: "Reject this candidate?",
+    text: `${name} will not be on the ballot, and cannot change their application. You can ` +
+      "still approve them until voting opens.",
+    buttonText: "Reject",
+    action: () => saveReview(candidate, "Rejected"),
+    successText: `Success: ${name} is not approved.`,
+    part: "races",
+  }, button);
 }
 
 function openEndorsement(candidate) {

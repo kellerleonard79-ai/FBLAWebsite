@@ -58,8 +58,7 @@ async function saveAccount() {
   const { error } = await saveRow("sga_accounts", row, editedAccount);
   if (error) {
     showMessage(accountMessage, "error",
-      "Error: this account was not saved. Check your internet and try again. If it still " +
-      "does not work, reload the page.");
+      `Error: this account was not saved. ${retryFormText}`);
     return false;
   }
 

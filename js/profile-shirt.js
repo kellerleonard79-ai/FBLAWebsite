@@ -13,7 +13,7 @@ async function saveShirtSize() {
   });
   if (error) {
     showMessage(shirtMessage, "error",
-      "Error: your shirt size was not saved. Check your internet and try again.");
+      `Error: your shirt size was not saved. ${retryText}`);
     return false;
   }
 

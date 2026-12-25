@@ -27,8 +27,8 @@ async function saveMark() {
   });
   if (error) {
     showMessage(markMessage, "error",
-      "Error: this was not saved. They may have just checked in with the QR code. Check " +
-      "the list and your internet, then try again.");
+      "Error: this was not saved. They may have just checked in with the QR code, so look " +
+      `at the list first. ${retryText}`);
     return false;
   }
 

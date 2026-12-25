@@ -46,8 +46,7 @@ async function saveCommittee() {
   }
   if (error) {
     showMessage(committeeMessage, "error",
-      "Error: this committee was not saved. Check your internet and try again. If it still " +
-      "does not work, reload the page.");
+      `Error: this committee was not saved. ${retryFormText}`);
     return false;
   }
 

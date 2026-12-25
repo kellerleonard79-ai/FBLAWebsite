@@ -13,7 +13,7 @@ let editedRace = null;
 // ---------- Showing the races ----------
 
 function describeVoters(race) {
-  return race.voting_grade ? `Grade ${race.voting_grade} votes` : "Everyone votes";
+  return race.voting_grade ? `${race.voting_grade}th grade votes` : "Everyone votes";
 }
 
 function addRaceButtons(card, race) {

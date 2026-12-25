@@ -12,7 +12,7 @@ function findEmptyTitles() {
 function showEmptyLists() {
   const emptyTitles = findEmptyTitles();
   const names = emptyTitles.map((courtTitle) =>
-    `${courtTitle.title} (grade ${courtTitle.grade})`);
+    `${courtTitle.title} (${courtTitle.grade}th grade)`);
   const box = document.querySelector("#empty-lists");
   box.hidden = names.length === 0;
   box.textContent = `Warning: nobody is on these lists: ${names.join(", ")}. ` +
@@ -31,22 +31,30 @@ function showVoting() {
   showEmptyLists();
 }
 
-// "functionName" is the database function that opens or closes voting.
-async function changeVoting(button, functionName, successText) {
-  // Stops a second press while the first one is still working.
-  button.disabled = true;
-  const { error } = await database.rpc(functionName);
-  button.disabled = false;
-
-  if (error) {
-    showMessage(courtMessage, "error", describeError(error));
-    button.focus();
-    return;
-  }
-  await showChanges(successText, "voting-title");
+// js/confirm-dialog.js asks first, then calls showChanges in js/homecoming-court.js.
+function askToOpenVoting() {
+  askFirst({
+    title: "Open voting?",
+    text: "This makes a new voting code. Anyone who has the code can vote. Results stay " +
+      "hidden until you close voting.",
+    buttonText: "Open voting",
+    action: () => database.rpc("open_court_voting"),
+    successText: "Success: voting is open.",
+    part: "voting-title",
+  }, openButton);
 }
 
-openButton.addEventListener("click", () =>
-  changeVoting(openButton, "open_court_voting", "Success: voting is open."));
-closeButton.addEventListener("click", () =>
-  changeVoting(closeButton, "close_court_voting", "Success: voting is closed."));
+function askToCloseVoting() {
+  askFirst({
+    title: "Close voting?",
+    text: "Nobody can vote after this, and the results show to admins. If you open voting " +
+      "again, the voting laptop needs the new code.",
+    buttonText: "Close voting",
+    action: () => database.rpc("close_court_voting"),
+    successText: "Success: voting is closed.",
+    part: "voting-title",
+  }, closeButton);
+}
+
+openButton.addEventListener("click", askToOpenVoting);
+closeButton.addEventListener("click", askToCloseVoting);

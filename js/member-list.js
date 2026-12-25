@@ -84,7 +84,7 @@ function showMembers() {
   const found = findMembers();
   document.querySelector("#member-rows").replaceChildren(...found.map(makeMemberRow));
   document.querySelector("#member-count").textContent =
-    `Showing ${found.length} of ${members.length} members.`;
+    describeCount(found.length, members.length, "members");
 }
 
 // General members never get pending members, so they never see this table.

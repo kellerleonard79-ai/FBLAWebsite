@@ -50,7 +50,8 @@ js/
   files.js            Checks and opens uploaded files
   csv.js              Saves a table as a CSV file
   supabase.js         Connects to Supabase
-  permissions.js      Who is signed in, and which pages and links they see
+  public-menu.js      Shows Dashboard instead of Login to someone who is logged in
+  permissions.js      Who is logged in, and which pages and links they see
   old-access.js       Tells old officers the last day they can see their old pages
   login.js            Login page
   forgot-password.js  "Forgot password?" pop-up on the login page

@@ -54,7 +54,7 @@ async function saveDetails() {
 
   editDialog.close();
   await showChanges("Success: the changes were saved.");
-  document.querySelector("#profile-title").textContent = shownMember.full_name;
+  showNameAsTitle();
   return false;
 }
 

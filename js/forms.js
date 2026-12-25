@@ -31,6 +31,11 @@ function checkAllFields(form) {
   return wrongFields.length === 0;
 }
 
+// The database's messages start with a capital letter, but our errors do not.
+function startLowercase(text) {
+  return text[0].toLowerCase() + text.slice(1);
+}
+
 // The box needs role="alert", so screen readers read the message right away.
 // Type is "success" or "error".
 function showMessage(box, type, text) {

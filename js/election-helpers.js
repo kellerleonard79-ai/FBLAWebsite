@@ -3,7 +3,7 @@
 // P0001 is the database's code for an error message that we wrote ourselves in
 // 010_elections.sql.
 function describeError(error) {
-  return error.code === "P0001" ? `Error: ${error.message}` : saveErrorText;
+  return error.code === "P0001" ? `Error: ${startLowercase(error.message)}` : saveErrorText;
 }
 
 // ---------- Dates and times ----------

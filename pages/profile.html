@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Profile</title>
+  <title>My Profile</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/components.css">
@@ -128,8 +128,9 @@
     <form id="edit-form" novalidate>
       <div class="field">
         <label for="edit-name">Full name</label>
-        <input id="edit-name" type="text" autocomplete="off" required pattern=".*\S.*"
-          aria-describedby="edit-name-error" data-error="enter a full name.">
+        <input id="edit-name" type="text" autocomplete="off" maxlength="100"
+          required pattern=".*\S.*" aria-describedby="edit-name-error"
+          data-error="enter a full name.">
         <p class="field-error" id="edit-name-error"></p>
       </div>
 

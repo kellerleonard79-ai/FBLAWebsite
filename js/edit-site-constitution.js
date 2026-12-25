@@ -72,8 +72,7 @@ async function saveConstitution() {
 
 function showConstitutionError() {
   showMessage(constitutionMessage, "error",
-    "Error: the constitution was not saved. Check your internet and try again. If it still " +
-    "does not work, reload the page.");
+    `Error: the constitution was not saved. ${retryText}`);
 }
 
 async function removeOldConstitution(files, oldPath) {

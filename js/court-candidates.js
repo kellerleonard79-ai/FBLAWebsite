@@ -14,7 +14,7 @@ function addCandidate(list, candidate) {
 function makeTitleCard(title) {
   const card = document.createElement("article");
   card.className = "card";
-  addText(card, "h3", `Grade ${title.grade}: ${title.title}`);
+  addText(card, "h3", `${title.grade}th grade: ${title.title}`);
 
   const names = candidates.filter((candidate) => candidate.title === title.title);
   if (names.length === 0) {

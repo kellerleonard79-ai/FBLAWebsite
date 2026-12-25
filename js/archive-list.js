@@ -118,7 +118,7 @@ function showItems() {
   const found = findItems();
   document.querySelector("#item-list").replaceChildren(...found.map(makeCard));
   document.querySelector("#item-count").textContent =
-    `Showing ${found.length} of ${items.length} items.`;
+    describeCount(found.length, items.length, "items");
 }
 
 filterForm.addEventListener("input", showItems);

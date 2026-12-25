@@ -56,8 +56,9 @@ function describeElection() {
 async function showPage() {
   const status = document.querySelector("#election-status");
   if (!(await loadElection())) {
-    status.textContent =
-      "Error: the election could not load. Check your internet and reload the page.";
+    status.textContent = "";
+    showMessage(document.querySelector("#election-message"), "error",
+      "Error: the election could not load. Check your internet and reload the page.");
     return;
   }
 

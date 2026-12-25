@@ -18,7 +18,7 @@ async function openStoredFile(bucket, path, name, messageBox) {
   const { data, error } = await database.storage.from(bucket).createSignedUrl(path, 60);
   if (error) {
     showMessage(messageBox, "error",
-      `Error: ${name} could not open. Check your internet, reload the page, and try again.`);
+      `Error: could not open ${name}. Check your internet, reload the page, and try again.`);
     return;
   }
   location.assign(data.signedUrl);

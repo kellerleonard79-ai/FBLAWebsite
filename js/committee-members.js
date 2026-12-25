@@ -20,8 +20,7 @@ async function sendAndShow(sendChange, successText) {
   const { error } = await sendChange();
   if (error) {
     showMessage(rosterMessage, "error",
-      "Error: this change was not saved. Check your internet and try again. If it still " +
-      "does not work, reload the page.");
+      `Error: this change was not saved. ${retryText}`);
     return;
   }
 

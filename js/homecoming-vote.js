@@ -37,7 +37,7 @@ function clearAnswers() {
 // 006_homecoming_court.sql. Any other error means something went wrong.
 function describeError(error) {
   if (error.code === "P0001") {
-    return `Error: ${error.message}`;
+    return `Error: ${startLowercase(error.message)}`;
   }
   return "Error: could not reach the server. Check the internet and try again.";
 }
@@ -91,8 +91,8 @@ async function showChoices() {
   const grade = Number(numberForm.elements["grade"].value);
   if (!canGradeVote(grade)) {
     showMessage(voteMessage, "error",
-      `Error: grade ${grade} cannot vote yet, because a list has no names. Tell the person ` +
-      "running the voting.");
+      `Error: the ${grade}th grade cannot vote yet, because a list has no names. Tell the ` +
+      "person running the voting.");
     return false;
   }
 

@@ -1,4 +1,4 @@
-// Signs members in on the login page.
+// Logs members in on the login page.
 
 const loginForm = document.querySelector("#login-form");
 const loginMessage = document.querySelector("#login-message");
@@ -20,8 +20,8 @@ async function logIn() {
     },
   });
 
-  // 401 means the server answered and said no.
-  if (error && error.context.status === 401) {
+  // 401 means the server answered and said no. 429 means too many people are logging in.
+  if (error && [401, 429].includes(error.context.status)) {
     const answer = await error.context.json();
     showMessage(loginMessage, "error", `Error: ${answer.error}`);
     return false;
@@ -38,7 +38,7 @@ async function logIn() {
 }
 
 // The link in the "confirm your email" message also opens this page. If it
-// worked, Supabase has already signed the member in.
+// worked, Supabase has already logged the member in.
 async function checkArrival() {
   const { data } = await database.auth.getSession();
 
@@ -48,6 +48,9 @@ async function checkArrival() {
     showMessage(loginMessage, "error",
       "Error: that link is old or was already used. Try to log in. If you " +
       "cannot, sign up again with the same email to get a new link.");
+  } else if (sessionStorage.getItem("returnTo")) {
+    // They tried to open a page that needs a login, such as a meeting's QR code.
+    showMessage(loginMessage, "info", "Log in to keep going.");
   }
 }
 

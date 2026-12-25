@@ -34,7 +34,7 @@ async function startCheckIn() {
   }
 
   if (!member.permissions.includes("view_meetings")) {
-    showOnly(`<h1 class="page-title">Check in</h1>
+    showOnly(`<h1 class="page-title">Check In</h1>
       <p role="status">Your role cannot check in to meetings.</p>`);
     return;
   }

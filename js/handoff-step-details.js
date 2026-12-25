@@ -94,7 +94,7 @@ async function addMovedTasks(box, handoff) {
     const list = addText(box, "ul", "");
     unfinished.forEach((task) => addTaskLine(list, task));
   }
-  addLink(addText(box, "p", ""), "See all assignments", "/pages/assignments.html");
+  addLink(addText(box, "p", ""), "See all tasks", "/pages/assignments.html");
 }
 
 function addAccount(box, account) {

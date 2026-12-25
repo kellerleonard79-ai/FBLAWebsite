@@ -10,10 +10,17 @@ const publicLinks = [
   { text: "Login", address: "/pages/login.html" },
 ];
 
+// Someone who is logged in does not need Join or Login.
+const loggedInLinks = [
+  ...publicLinks.filter((link) => !["Join", "Login"].includes(link.text)),
+  { text: "Dashboard", address: "/pages/dashboard.html" },
+];
+
 // A link with a permission shows only to members who have it. The other links
 // show to every approved member. Someone whose officer term just ended still sees the
 // links for that term.
 const dashboardLinks = [
+  { text: "Home", address: "/" },
   { text: "Dashboard", address: "/pages/dashboard.html" },
   { text: "Archives", address: "/pages/archives.html", permission: "view_archives" },
   { text: "Member Directory", address: "/pages/members.html", permission: "view_directory" },
@@ -54,9 +61,9 @@ function makeImage(image, className) {
     width="${image.width}" height="${image.height}">`;
 }
 
-// Pages hold only their own name, such as "Archives".
-function addTitle() {
-  document.title = `${document.title} | ${siteConfig.shortName}`;
+// "name" is the heading of the page, such as "Archives".
+function setTitle(name) {
+  document.title = `${name} | ${siteConfig.shortName}`;
 }
 
 function addFavicon() {
@@ -124,20 +131,25 @@ function findUsableLinks(member) {
   return dashboardLinks.filter((link) => canUseLink(link, member));
 }
 
-async function signOut() {
-  // "local" signs out this device only, and it works without internet.
+async function logOut() {
+  // "local" logs out this device only, and it works without internet.
   await database.auth.signOut({ scope: "local" });
   location.replace("/");
 }
 
-// js/permissions.js calls this once it knows who is signed in.
+function showLoggedInFooter() {
+  document.querySelector("#site-footer nav").innerHTML = makeList(loggedInLinks);
+}
+
+// js/permissions.js calls this once it knows who is logged in.
 function showDashboardPage(links) {
   const menu = document.querySelector("#menu");
   menu.innerHTML = `
     ${makeList(links)}
-    <button class="sign-out" type="button">Sign Out</button>
+    <button class="log-out" type="button">Log Out</button>
   `;
-  menu.querySelector(".sign-out").addEventListener("click", signOut);
+  menu.querySelector(".log-out").addEventListener("click", logOut);
+  showLoggedInFooter();
 
   // The CSS hides the page until it has this class.
   document.body.classList.add("ready");
@@ -172,7 +184,8 @@ function setUpMenuButton() {
   });
 }
 
-addTitle();
+// Each page's file holds only its own name.
+setTitle(document.title);
 addFavicon();
 addColors();
 addBanner();

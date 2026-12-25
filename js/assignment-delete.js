@@ -31,8 +31,7 @@ async function showProgress(deleteFiles) {
   if (await deleteFiles()) {
     return "";
   }
-  return "Error: this was not fully deleted. Check your internet and try again. If it still " +
-    "does not work, reload the page.";
+  return `Error: this was not fully deleted. ${retryText}`;
 }
 
 // The file goes first. If the next step fails, the work is still in the list, so

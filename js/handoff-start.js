@@ -74,7 +74,7 @@ function askToStart() {
   const member = activeMembers.find((one) => one.id === startMember.value);
   if (member.position === position) {
     showMessage(startMessage, "error",
-      `Error: ${member.full_name} already is ${position}. Choose someone else.`);
+      `Error: choose someone else. ${member.full_name} is already ${position}.`);
     return false;
   }
 

@@ -12,6 +12,7 @@ function askToRejectSignUp(member, button) {
     title: "Reject this sign-up?",
     name: describeAccount(member),
     warning: "This deletes their account. They can sign up again.",
+    buttonText: "Reject",
     action: () => manageAccount("delete", member.id),
     showChanges: () => showDeleted(member),
   }, button);
