@@ -55,7 +55,9 @@ function makeResultRow(race, result, mostVotes) {
   }
 
   addText(row, "td", result.votes).className = "number";
-  addResultButton(addText(row, "td", ""), race, result, mostVotes);
+  const buttonCell = addText(row, "td", "");
+  buttonCell.className = "screen-only";
+  addResultButton(buttonCell, race, result, mostVotes);
   return row;
 }
 
@@ -65,6 +67,7 @@ function makeResultTable(race, results) {
   const headings = addText(addText(table, "thead", ""), "tr", "");
   ["Candidate", "Votes", "Change"].forEach((text) => addText(headings, "th", text).scope = "col");
   headings.children[1].className = "number";
+  headings.children[2].className = "screen-only";
 
   const mostVotes = results[0].votes;
   const rows = results.map((result) => makeResultRow(race, result, mostVotes));

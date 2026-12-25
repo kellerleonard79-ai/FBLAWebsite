@@ -34,7 +34,9 @@ function makeEmailRow(row) {
   heading.className = "wrap-cell wide-cell";
 
   addText(tableRow, "td", formatShortDate(row.added_at));
-  addButton(addText(tableRow, "td", ""), "Delete", row.email,
+  const buttonCell = addText(tableRow, "td", "");
+  buttonCell.className = "screen-only";
+  addButton(buttonCell, "Delete", row.email,
     (button) => askToDeleteEmail(row.email, button));
   return tableRow;
 }

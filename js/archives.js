@@ -7,9 +7,11 @@
 
 const archivesMessage = document.querySelector("#archives-message");
 
-// The other archive files use these two.
+// The other archive files use these three.
 let currentMember = null;
 let items = [];
+// The add and edit forms need the list of roles, so their buttons stay hidden without it.
+let hasRoleChoices = false;
 
 async function loadItems() {
   const { data, error } = await database
@@ -47,8 +49,12 @@ async function startArchives() {
   }
 
   if (currentMember.permissions.includes("upload_archives")) {
-    await showRoleChoices();
-    document.querySelector("#add-item").hidden = false;
+    hasRoleChoices = await showRoleChoices();
+    document.querySelector("#add-item").hidden = !hasRoleChoices;
+    if (!hasRoleChoices) {
+      showMessage(archivesMessage, "error",
+        "Error: the add and edit forms could not load. Check your internet and reload the page.");
+    }
   }
   // An old officer may have a lower role now than the one they had.
   const oldTerm = currentMember.oldTerms.find((term) => term.role_rank > currentMember.roles.rank);

@@ -108,7 +108,9 @@ function makeCard(item) {
   buttons.className = "button-row";
   addOpenButton(buttons, item);
   if (canEdit(item)) {
-    addButton(buttons, "Edit", item.title, (button) => openEditForm(item, button));
+    if (hasRoleChoices) {
+      addButton(buttons, "Edit", item.title, (button) => openEditForm(item, button));
+    }
     addButton(buttons, "Delete", item.title, (button) => askToDeleteItem(item, button));
   }
   return card;

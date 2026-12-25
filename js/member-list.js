@@ -73,7 +73,9 @@ function makeWaitingRow(member) {
   addText(row, "td", member.grade || "None");
   addText(row, "td", member.email);
 
-  const buttons = addText(addText(row, "td", ""), "div", "");
+  const buttonCell = addText(row, "td", "");
+  buttonCell.className = "screen-only";
+  const buttons = addText(buttonCell, "div", "");
   buttons.className = "button-row";
   addButton(buttons, "Approve", member.full_name, (button) => openApproveForm(member, button));
   addButton(buttons, "Reject", member.full_name, (button) => askToRejectSignUp(member, button));

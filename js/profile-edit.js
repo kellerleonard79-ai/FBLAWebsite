@@ -5,7 +5,9 @@ const editForm = document.querySelector("#edit-form");
 const editMessage = document.querySelector("#edit-message");
 const editFields = editForm.elements;
 
-// Fills the role and position lists from the database, so they always match it.
+// Fills the role and position lists from the database, so they always match it. The Edit
+// button stays hidden until then. Without the lists, the form would show the wrong role
+// and position, and saving it would change them.
 async function showEditChoices() {
   const [roles, positions] = await Promise.all([
     database.from("roles").select("name").order("rank"),
@@ -14,13 +16,13 @@ async function showEditChoices() {
   if (roles.error || positions.error) {
     showMessage(profileMessage, "error",
       "Error: the edit form could not load. Check your internet and reload the page.");
-    document.querySelector("#edit-button").disabled = true;
     return;
   }
 
   roles.data.forEach((role) => editFields["edit-role"].add(new Option(role.name, role.name)));
   positions.data.forEach((position) =>
     editFields["edit-position"].add(new Option(position.title, position.title)));
+  document.querySelector("#edit-tool").hidden = false;
 }
 
 function fillEditForm() {

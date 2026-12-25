@@ -56,7 +56,9 @@ function makeTransactionRow(transaction) {
     addButton(buttons, "Edit", description, (button) => openTransactionForm(transaction, button));
     addButton(buttons, "Delete", description,
       (button) => askToDeleteTransaction(transaction, button));
-    addText(row, "td", "").append(buttons);
+    const cell = addText(row, "td", "");
+    cell.className = "screen-only";
+    cell.append(buttons);
   }
   return row;
 }

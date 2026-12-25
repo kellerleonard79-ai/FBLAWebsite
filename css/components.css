@@ -355,14 +355,32 @@ dialog::backdrop {
 /* ---------- Printing ---------- */
 
 /* Paper cannot scroll, so tables must fit the page. Menus, buttons, and forms do
-   nothing on paper. */
+   nothing on paper. "screen-only" is for headings and columns that would be empty
+   without them. */
 @media print {
   .menu-button,
   #menu,
   #site-footer,
   main button,
-  main form {
+  main form,
+  .screen-only {
     display: none !important;
+  }
+
+  /* The menu is gone, so the page can use its space. */
+  .dashboard-page {
+    display: block;
+  }
+
+  .dashboard-page #site-header {
+    position: static;
+    height: auto;
+    padding: 0 0 1rem;
+    border: 0;
+  }
+
+  .dashboard-page main {
+    padding: 0;
   }
 
   .table-box {
@@ -373,9 +391,12 @@ dialog::backdrop {
     font-size: 0.75rem;
   }
 
+  /* Columns are at least as wide as their longest word, so normal words never break.
+     max-width stops a very long word from making its column too wide, so it breaks. */
   .table-box :is(th, td) {
+    max-width: 12rem;
     padding: 0.25rem;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }

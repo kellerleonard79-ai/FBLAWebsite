@@ -14,16 +14,15 @@ let editedItem = null;
 // ---------- Filling in the form ----------
 
 // Members may only choose their own role or a lower one. Roles that cannot use
-// the archives are left out, because choosing them would do nothing.
+// the archives are left out, because choosing them would do nothing. Returns true if it
+// worked.
 async function showRoleChoices() {
   const { data: roles, error } = await database
     .from("roles")
     .select("name, rank, permissions")
     .order("rank");
   if (error) {
-    // The list is loaded next, and it shows a message if the internet is down.
-    console.error(error);
-    return;
+    return false;
   }
 
   const ownRole = roles.find((role) => role.name === currentMember.role);
@@ -31,6 +30,7 @@ async function showRoleChoices() {
     role.rank <= ownRole.rank && role.permissions.includes("view_archives"));
   itemFields["item-lowest-role"].replaceChildren(
     ...choices.map((role) => new Option(role.name, role.name)));
+  return true;
 }
 
 function showSuggestions(datalist, values) {

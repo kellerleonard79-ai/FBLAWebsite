@@ -99,6 +99,12 @@ function showPicked(text) {
   checkPeople();
 }
 
+// Compares ids, because the list of people can load again while the form is open. Each
+// load makes a new list, so the same person would not match.
+function isPicked(person) {
+  return pickedPeople.some((one) => one.member_id === person.member_id);
+}
+
 function addPeople() {
   if (peoplePicker.value === "") {
     peopleStatus.textContent = "Choose a committee, a grade, or a person first.";
@@ -107,10 +113,10 @@ function addPeople() {
   }
 
   const newPeople = findPeople(peoplePicker.value)
-    .filter((person) => !pickedPeople.includes(person));
+    .filter((person) => !isPicked(person));
   // allPeople is in ABC order, so filtering it keeps that order.
   pickedPeople = allPeople.filter((person) =>
-    pickedPeople.includes(person) || newPeople.includes(person));
+    isPicked(person) || newPeople.includes(person));
   peoplePicker.value = "";
   // Clear the error left from trying to save with nobody picked.
   peoplePicker.removeAttribute("aria-invalid");

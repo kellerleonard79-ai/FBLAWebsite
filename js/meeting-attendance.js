@@ -52,7 +52,9 @@ function makeRosterRow(person) {
 
   // Old officers do not get this column, because they can only look.
   if (can("create_meetings")) {
-    addMarkButton(addText(row, "td", ""), person);
+    const buttonCell = addText(row, "td", "");
+    buttonCell.className = "screen-only";
+    addMarkButton(buttonCell, person);
   }
 
   addText(row, "td", describeMethod(person));

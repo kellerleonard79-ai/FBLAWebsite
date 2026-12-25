@@ -109,8 +109,11 @@
       <!-- Hidden for the adviser's account -->
       <div id="change-tools" hidden>
         <div class="button-row">
-          <button class="button" type="button" id="edit-button" data-opens="edit-dialog">Edit
-            details</button>
+          <!-- js/profile-edit.js shows this after the positions and roles load -->
+          <div id="edit-tool" hidden>
+            <button class="button" type="button" id="edit-button" data-opens="edit-dialog">Edit
+              details</button>
+          </div>
           <button class="button button-secondary" type="button" id="password-button"
             data-opens="password-dialog">Set temporary password</button>
           <button class="button button-secondary" type="button" id="delete-button">Delete

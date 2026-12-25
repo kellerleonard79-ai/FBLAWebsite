@@ -15,7 +15,9 @@ function makeTimeRow(time) {
 
   const name = addText(row, "td", time.candidates ? time.candidates.members.full_name : "Open");
   name.className = "wrap-cell";
-  addButton(addText(row, "td", ""), "Delete", describeInterview(time),
+  const buttonCell = addText(row, "td", "");
+  buttonCell.className = "screen-only";
+  addButton(buttonCell, "Delete", describeInterview(time),
     (button) => askToDeleteTime(time, button));
   return row;
 }

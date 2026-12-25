@@ -53,7 +53,7 @@
               <th scope="col">Student number</th>
               <th scope="col">Grade</th>
               <th scope="col">Email</th>
-              <th scope="col">Actions</th>
+              <th scope="col" class="screen-only">Actions</th>
             </tr>
           </thead>
           <tbody id="waiting-rows"></tbody>
@@ -61,7 +61,8 @@
       </div>
     </section>
 
-    <section class="section">
+    <!-- screen-only leaves this off the paper when someone prints the page -->
+    <section class="section screen-only">
       <h2>Search and filter</h2>
       <form id="filter-form" role="search">
         <div class="columns">
